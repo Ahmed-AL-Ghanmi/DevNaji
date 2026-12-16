@@ -282,6 +282,7 @@
         <div class="nav-menu">
             <a class="nav-item active" data-target="dashboardTab"><i class="fa-solid fa-chart-pie"></i> لوحة القيادة</a>
             <a class="nav-item" data-target="projectsTab"><i class="fa-solid fa-briefcase"></i> إدارة المشاريع</a>
+            <a class="nav-item" data-target="tasksTab"><i class="fa-solid fa-list-check"></i> المهام والمتابعة <span class="nav-badge" id="badgeTasks">0</span></a>
             <a class="nav-item" data-target="inquiriesTab"><i class="fa-solid fa-inbox"></i> طلبات العملاء <span class="nav-badge" id="badgeInquiries">0</span></a>
             <a class="nav-item" data-target="reviewsTab"><i class="fa-solid fa-comments"></i> إدارة التقييمات <span class="nav-badge" id="badgePendingReviews">0</span></a>
             <a class="nav-item" data-target="clientsTab"><i class="fa-solid fa-users"></i> العملاء (CRM)</a>
@@ -333,7 +334,22 @@
 
             <div class="panel-box">
                 <h2 style="margin-top:0; margin-bottom:10px; font-size:1.3rem;">مرحباً بك في لوحة تحكم DevNaji 👋</h2>
-                <p style="color: var(--text-muted); line-height: 1.7; margin:0;">يمكنك الآن رفع المشاريع وصورها مباشرة من جهازك، إدارة طلبات العملاء وعروض الأسعار، التحكم الكامل ببيانات الموقع وروابط التواصل، ومتابعة سجل الأمان من أي جهاز.</p>
+                <p style="color: var(--text-muted); line-height: 1.7; margin:0;">يمكنك الآن رفع المشاريع وصورها مباشرة من جهازك، إدارة طلبات العملاء وعروض الأسعار، متابعة المهام، التحكم الكامل ببيانات الموقع وروابط التواصل، ومتابعة سجل الأمان من أي جهاز.</p>
+            </div>
+
+            <div class="form-grid" style="gap:18px;">
+                <div class="panel-box" style="margin-bottom:0;">
+                    <h3 style="margin-top:0; margin-bottom:14px; font-size:1.05rem;"><i class="fa-solid fa-chart-simple" style="color:var(--primary,#06c4ce);"></i> تحليل الطلبات الحقيقي</h3>
+                    <div id="inquiriesBreakdown" style="display:flex; flex-direction:column; gap:10px;">
+                        <p style="color:var(--text-muted); margin:0;">جاري التحليل...</p>
+                    </div>
+                </div>
+                <div class="panel-box" style="margin-bottom:0;">
+                    <h3 style="margin-top:0; margin-bottom:14px; font-size:1.05rem;"><i class="fa-solid fa-layer-group" style="color:var(--primary,#06c4ce);"></i> توزيع المشاريع والمهام</h3>
+                    <div id="projectsBreakdown" style="display:flex; flex-direction:column; gap:10px;">
+                        <p style="color:var(--text-muted); margin:0;">جاري التحليل...</p>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -342,11 +358,23 @@
             <div class="top-bar">
                 <h1 class="page-title">إدارة المشاريع</h1>
                 <div class="top-actions">
+                    <input type="search" id="adminProjectSearch" class="form-input" placeholder="ابحث عن مشروع..." style="width:210px;">
                     <button class="btn-action btn-secondary" id="migrateProjectsBtn"><i class="fa-solid fa-cloud-arrow-up"></i> استيراد المشاريع المحلية</button>
                     <button class="btn-action btn-add" id="openAddProjectModal"><i class="fa-solid fa-plus"></i> إضافة مشروع جديد</button>
                 </div>
             </div>
             <div class="projects-grid" id="projectsGrid">
+                <p>جاري التحميل...</p>
+            </div>
+        </div>
+
+        <!-- Tasks Tab -->
+        <div id="tasksTab" class="tab-content">
+            <div class="top-bar">
+                <h1 class="page-title">المهام ومتابعة المشاريع</h1>
+                <button class="btn-action btn-add" id="openAddTaskModal"><i class="fa-solid fa-plus"></i> مهمة جديدة</button>
+            </div>
+            <div id="tasksContainer">
                 <p>جاري التحميل...</p>
             </div>
         </div>
@@ -455,6 +483,22 @@
                     <i class="fa-solid fa-floppy-disk"></i> حفظ إعدادات الموقع
                 </button>
                 <span id="settingsSaveMsg" style="margin-right:14px; color:#4ade80; font-weight:700;"></span>
+            </form>
+
+            <!-- Change Admin Password -->
+            <form id="changePasswordForm" class="panel-box" style="margin-top:20px;">
+                <h2 style="margin-top:0; margin-bottom:14px; font-size:1.2rem;"><i class="fa-solid fa-key" style="color:var(--primary,#06c4ce);"></i> تغيير كلمة مرور الإدارة</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور الحالية</label>
+                        <input type="password" id="currentAdminPass" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور الجديدة (10 أحرف فأكثر)</label>
+                        <input type="password" id="newAdminPass" class="form-input" minlength="10" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-action btn-secondary" id="changePassBtn"><i class="fa-solid fa-shield"></i> تحديث كلمة المرور</button>
             </form>
         </div>
 
@@ -565,6 +609,27 @@
             </form>
         </div>
     </div>
+
+    <!-- Task Modal -->
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal-content" style="max-width: 540px;">
+            <button class="modal-close" id="closeTaskModal"><i class="fa-solid fa-xmark"></i></button>
+            <h2 style="margin-top:0; margin-bottom:20px;">إضافة مهمة جديدة</h2>
+            <form id="taskForm">
+                <div class="form-grid">
+                    <div class="form-group full"><label class="form-label">المشروع</label><select id="tProjectId" class="form-input" required></select></div>
+                    <div class="form-group full"><label class="form-label">عنوان المهمة</label><input type="text" id="tTitle" class="form-input" required></div>
+                    <div class="form-group"><label class="form-label">الأولوية</label><select id="tPriority" class="form-input"><option value="low">منخفضة</option><option value="medium" selected>متوسطة</option><option value="high">عالية</option><option value="urgent">عاجلة</option></select></div>
+                    <div class="form-group"><label class="form-label">تاريخ التسليم</label><input type="date" id="tDueDate" class="form-input"></div>
+                    <div class="form-group full"><label class="form-label">الوصف</label><textarea id="tDesc" class="form-input" rows="2"></textarea></div>
+                </div>
+                <button type="submit" class="btn-action btn-add" style="width:100%; justify-content:center;" id="saveTaskBtn">حفظ المهمة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" style="position:fixed; bottom:20px; left:20px; z-index:99999; display:flex; flex-direction:column; gap:10px;"></div>
 
     <script src="projects.js"></script>
     <script type="module" src="js/admin.js"></script>

@@ -18,6 +18,11 @@ import {
     getAdminSettings,
     updateAdminSettings,
     getAdminAuditLogs,
+    getAdminTasks,
+    createAdminTask,
+    updateAdminTask,
+    deleteAdminTask,
+    resetPassword,
     escapeHTML,
     sanitizeURL
 } from './api-client.js';
@@ -58,11 +63,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Toast Notification Helper
+    function showToast(message, isError = false) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+            background: ${isError ? '#7f1d1d' : '#0f172a'};
+            color: #fff;
+            border: 1px solid ${isError ? '#ef4444' : 'var(--primary,#06c4ce)'};
+            padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: opacity 0.3s;
+        `;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3200);
+    }
+
     // State
     let allReviews = [];
     let currentReviewFilter = 'all';
     let allProjects = [];
     let allInquiries = [];
+    let allTasks = [];
+    let projectSearchQuery = '';
 
     // Auth Check
     observeAuth((isAuthenticated) => {
@@ -81,8 +105,24 @@ document.addEventListener('DOMContentLoaded', () => {
         loadReviews();
         loadInquiries();
         loadClients();
+        loadTasks();
         loadSiteSettings();
         loadAuditLogs();
+    }
+
+    function renderBreakdownBar(label, count, total, color = 'var(--primary,#06c4ce)') {
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+            <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+                    <span>${escapeHTML(label)}</span>
+                    <span style="color:var(--text-muted);">${count} (${pct}%)</span>
+                </div>
+                <div style="height:8px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden;">
+                    <div style="width:${pct}%; height:100%; background:${color}; border-radius:999px;"></div>
+                </div>
+            </div>
+        `;
     }
 
     function updateDashboardStats() {
@@ -98,6 +138,30 @@ document.addEventListener('DOMContentLoaded', () => {
         if (badgeInq) badgeInq.textContent = allInquiries.filter(i => i.status === 'new').length;
         const badgeRev = document.getElementById('badgePendingReviews');
         if (badgeRev) badgeRev.textContent = pendingReviews;
+        const badgeTasks = document.getElementById('badgeTasks');
+        if (badgeTasks) badgeTasks.textContent = allTasks.filter(t => t.status !== 'done').length;
+
+        const inqBox = document.getElementById('inquiriesBreakdown');
+        if (inqBox) {
+            const totalI = allInquiries.length;
+            inqBox.innerHTML = totalI === 0
+                ? '<p style="color:var(--text-muted); margin:0;">لا توجد طلبات بعد.</p>'
+                : [
+                    renderBreakdownBar('جديد (New)', allInquiries.filter(i => i.status === 'new').length, totalI, '#38bdf8'),
+                    renderBreakdownBar('تم التواصل / عرض سعر', allInquiries.filter(i => i.status === 'contacted' || i.status === 'quoted').length, totalI, '#fbbf24'),
+                    renderBreakdownBar('مقبول / مكتمل (Won)', allInquiries.filter(i => i.status === 'won').length, totalI, '#4ade80'),
+                ].join('');
+        }
+
+        const projBox = document.getElementById('projectsBreakdown');
+        if (projBox) {
+            const totalP = allProjects.length;
+            projBox.innerHTML = [
+                renderBreakdownBar('منصات الويب (Web)', allProjects.filter(p => (p.category || '').includes('web')).length, totalP, '#06c4ce'),
+                renderBreakdownBar('تطبيقات الجوال (App)', allProjects.filter(p => (p.category || '').includes('app')).length, totalP, '#a855f7'),
+                renderBreakdownBar('أنظمة متكاملة (Sys)', allProjects.filter(p => (p.category || '').includes('sys')).length, totalP, '#22c55e'),
+            ].join('');
+        }
     }
 
     // ==========================================
@@ -270,14 +334,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    document.getElementById('adminProjectSearch')?.addEventListener('input', (e) => {
+        projectSearchQuery = e.target.value.trim().toLowerCase();
+        renderProjects();
+    });
+
     function renderProjects() {
         projectsGrid.innerHTML = '';
-        if (allProjects.length === 0) {
-            projectsGrid.innerHTML = '<p style="color:var(--text-muted); grid-column: 1/-1;">لا توجد مشاريع مضافة بعد.</p>';
+        const list = allProjects.filter(p => {
+            if (!projectSearchQuery) return true;
+            const hay = `${p.title || ''} ${p.title_en || ''} ${p.category || ''} ${(p.technologies || []).join(' ')}`.toLowerCase();
+            return hay.includes(projectSearchQuery);
+        });
+        if (list.length === 0) {
+            projectsGrid.innerHTML = '<p style="color:var(--text-muted); grid-column: 1/-1;">لا توجد مشاريع مطابقة.</p>';
             return;
         }
 
-        allProjects.forEach(project => {
+        list.forEach(project => {
             const safeId = escapeHTML(String(project.id));
             const safeTitle = escapeHTML(project.title);
             const safeCat = escapeHTML(project.category || 'عام');
@@ -494,7 +568,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p style="color:var(--text-muted); font-size:0.85rem; margin:0 0 8px;">${escapeHTML(inq.email)} ${inq.phone ? '• ' + escapeHTML(inq.phone) : ''} • ${escapeHTML(dateStr)}</p>
                     <p style="color:#ddd; font-size:0.92rem; white-space:pre-line; margin:0;">${escapeHTML(inq.message)}</p>
                 </div>
-                <div style="min-width:140px;">
+                <div style="display:flex; flex-direction:column; gap:8px; min-width:155px;">
                     <select class="form-input inquiry-status-select" data-id="${escapeHTML(String(inq.id))}">
                         <option value="new" ${inq.status === 'new' ? 'selected' : ''}>جديد</option>
                         <option value="contacted" ${inq.status === 'contacted' ? 'selected' : ''}>تم التواصل</option>
@@ -502,6 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <option value="won" ${inq.status === 'won' ? 'selected' : ''}>مكتمل / مقبول</option>
                         <option value="closed" ${inq.status === 'closed' ? 'selected' : ''}>مغلق</option>
                     </select>
+                    <button class="btn-sm btn-edit convert-inquiry-btn" data-id="${escapeHTML(String(inq.id))}"><i class="fa-solid fa-user-plus"></i> تحويل لعميل</button>
                 </div>
             `;
             inquiriesContainer.appendChild(card);
@@ -511,8 +586,30 @@ document.addEventListener('DOMContentLoaded', () => {
             sel.addEventListener('change', async (e) => {
                 try {
                     await updateInquiryStatus(e.currentTarget.getAttribute('data-id'), e.currentTarget.value);
+                    showToast('✅ تم تحديث حالة الطلب');
                     await loadInquiries();
-                } catch (err) { alert('خطأ: ' + err.message); }
+                } catch (err) { showToast('خطأ: ' + err.message, true); }
+            });
+        });
+
+        inquiriesContainer.querySelectorAll('.convert-inquiry-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = e.currentTarget.getAttribute('data-id');
+                const inq = allInquiries.find(x => String(x.id) === String(id));
+                if (!inq) return;
+                try {
+                    await createAdminClient({
+                        name: inq.name,
+                        company: inq.company || '',
+                        email: inq.email,
+                        phone: inq.phone || '',
+                        notes: `Converted from inquiry #${inq.id} (${inq.service}): ${inq.message}`
+                    });
+                    await updateInquiryStatus(id, 'contacted');
+                    showToast('✅ تم تحويل الطلب إلى عميل في CRM');
+                    await loadClients();
+                    await loadInquiries();
+                } catch (err) { showToast('خطأ في التحويل: ' + err.message, true); }
             });
         });
     }
@@ -632,10 +729,121 @@ document.addEventListener('DOMContentLoaded', () => {
                 stat_experience: document.getElementById('setStatExperience').value,
             });
             msgEl.textContent = '✅ تم حفظ إعدادات الموقع بنجاح!';
+            showToast('✅ تم حفظ إعدادات الموقع');
         } catch (err) {
-            alert('خطأ في حفظ الإعدادات: ' + err.message);
+            showToast('خطأ في حفظ الإعدادات: ' + err.message, true);
         } finally {
             btn.disabled = false;
+        }
+    });
+
+    // Change Admin Password Form
+    document.getElementById('changePasswordForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cur = document.getElementById('currentAdminPass').value;
+        const nextPass = document.getElementById('newAdminPass').value;
+        try {
+            await resetPassword(cur, nextPass);
+            e.target.reset();
+            showToast('✅ تم تحديث كلمة المرور بنجاح');
+        } catch (err) {
+            showToast('❌ ' + err.message, true);
+        }
+    });
+
+    // ==========================================
+    // PROJECT TASKS MANAGEMENT
+    // ==========================================
+    const tasksContainer = document.getElementById('tasksContainer');
+    const taskModal = document.getElementById('taskModal');
+    const taskForm = document.getElementById('taskForm');
+
+    async function loadTasks() {
+        if (!tasksContainer) return;
+        try {
+            allTasks = await getAdminTasks();
+            renderTasks();
+            updateDashboardStats();
+        } catch {
+            tasksContainer.innerHTML = '<p style="color:#ff5f56;">خطأ في جلب المهام.</p>';
+        }
+    }
+
+    function renderTasks() {
+        tasksContainer.innerHTML = '';
+        if (!allTasks.length) {
+            tasksContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px;">لا توجد مهام مسجلة حالياً.</p>';
+            return;
+        }
+        allTasks.forEach(t => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            const due = t.due_date ? new Date(t.due_date).toLocaleDateString('ar-EG') : 'غير محدد';
+            card.innerHTML = `
+                <div style="flex:1;">
+                    <span class="status-badge status-${t.status === 'done' ? 'approved' : 'pending'}">${escapeHTML(t.priority)} • ${escapeHTML(t.status)}</span>
+                    <span style="font-size:0.82rem; color:var(--primary,#06c4ce); margin-right:8px;">${escapeHTML(t.project_title || 'مشروع #' + t.project_id)}</span>
+                    <h3 style="color:#fff; margin:0 0 4px;">${escapeHTML(t.title)}</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0 0 6px;">التسليم: ${escapeHTML(due)}</p>
+                    ${t.description ? `<p style="color:#ddd; font-size:0.9rem; margin:0;">${escapeHTML(t.description)}</p>` : ''}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px; min-width:140px;">
+                    <select class="form-input task-status-select" data-id="${escapeHTML(String(t.id))}">
+                        <option value="todo" ${t.status === 'todo' ? 'selected' : ''}>قيد الانتظار</option>
+                        <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>قيد التنفيذ</option>
+                        <option value="review" ${t.status === 'review' ? 'selected' : ''}>مراجعة</option>
+                        <option value="done" ${t.status === 'done' ? 'selected' : ''}>مكتمل</option>
+                    </select>
+                    <button class="btn-sm btn-delete delete-task-btn" data-id="${escapeHTML(String(t.id))}"><i class="fa-solid fa-trash"></i> حذف</button>
+                </div>
+            `;
+            tasksContainer.appendChild(card);
+        });
+
+        tasksContainer.querySelectorAll('.task-status-select').forEach(sel => {
+            sel.addEventListener('change', async (e) => {
+                await updateAdminTask(e.currentTarget.getAttribute('data-id'), { status: e.currentTarget.value });
+                showToast('✅ تم تحديث المهمة');
+                await loadTasks();
+            });
+        });
+
+        tasksContainer.querySelectorAll('.delete-task-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                if (!confirm('حذف المهمة؟')) return;
+                await deleteAdminTask(e.currentTarget.getAttribute('data-id'));
+                showToast('تم حذف المهمة');
+                await loadTasks();
+            });
+        });
+    }
+
+    document.getElementById('openAddTaskModal')?.addEventListener('click', () => {
+        taskForm.reset();
+        const select = document.getElementById('tProjectId');
+        select.innerHTML = allProjects
+            .filter(p => !p.isLocalOnly)
+            .map(p => `<option value="${escapeHTML(String(p.id))}">${escapeHTML(p.title)}</option>`)
+            .join('');
+        taskModal.style.display = 'flex';
+    });
+    document.getElementById('closeTaskModal')?.addEventListener('click', () => { taskModal.style.display = 'none'; });
+
+    taskForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+            await createAdminTask({
+                project_id: parseInt(document.getElementById('tProjectId').value, 10),
+                title: document.getElementById('tTitle').value.trim(),
+                priority: document.getElementById('tPriority').value,
+                due_date: document.getElementById('tDueDate').value || null,
+                description: document.getElementById('tDesc').value.trim(),
+            });
+            taskModal.style.display = 'none';
+            showToast('✅ تم إضافة المهمة');
+            await loadTasks();
+        } catch (err) {
+            showToast('❌ ' + err.message, true);
         }
     });
 

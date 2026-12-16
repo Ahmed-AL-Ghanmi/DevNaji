@@ -248,6 +248,34 @@ export const getAdminAuditLogs = async (limit = 30) => {
 };
 
 // ==============================
+// Project Tasks Management
+// ==============================
+export const getAdminTasks = async () => {
+    const res = await apiRequest('/admin/tasks');
+    return res.data || [];
+};
+
+export const createAdminTask = async (payload) => {
+    const res = await apiRequest('/admin/tasks', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    });
+    return res.data;
+};
+
+export const updateAdminTask = async (id, payload) => {
+    const res = await apiRequest(`/admin/tasks/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+    });
+    return res.data;
+};
+
+export const deleteAdminTask = async (id) => {
+    await apiRequest(`/admin/tasks/${encodeURIComponent(id)}`, { method: 'DELETE' });
+};
+
+// ==============================
 // Inquiries Management
 // ==============================
 export const submitInquiry = async (payload) => {
