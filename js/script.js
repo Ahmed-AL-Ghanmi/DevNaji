@@ -865,6 +865,63 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    /* --- WebMCP Tools Registration (In-Browser Agent Support) --- */
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+        try {
+            navigator.modelContext.registerTool({
+                name: 'list_projects',
+                description: 'List or search DevNaji software engineering portfolio projects.',
+                inputSchema: {
+                    type: 'object',
+                    properties: {
+                        category: { type: 'string', description: 'Optional filter: all, web, app, sys' },
+                        query: { type: 'string', description: 'Optional search keyword' }
+                    }
+                },
+                execute: async ({ category = 'all', query = '' } = {}) => {
+                    const list = Array.isArray(window.portfolioProjects) ? window.portfolioProjects : [];
+                    const q = String(query || '').toLowerCase();
+                    const filtered = list.filter(p => {
+                        const catOk = category === 'all' || (p.category || '').includes(category);
+                        const qOk = !q || `${p.title} ${p.title_en} ${p.description_en}`.toLowerCase().includes(q);
+                        return catOk && qOk;
+                    });
+                    return { content: [{ type: 'text', text: JSON.stringify(filtered) }] };
+                }
+            });
+
+            navigator.modelContext.registerTool({
+                name: 'request_quotation',
+                description: 'Submit a structured project quotation request to DevNaji.',
+                inputSchema: {
+                    type: 'object',
+                    required: ['name', 'email', 'service', 'message'],
+                    properties: {
+                        name: { type: 'string' },
+                        email: { type: 'string' },
+                        phone: { type: 'string' },
+                        company: { type: 'string' },
+                        service: { type: 'string' },
+                        budget: { type: 'string' },
+                        message: { type: 'string' }
+                    }
+                },
+                execute: async (input) => {
+                    const apiBase = (window.DEVNAJI_API_BASE || '/api/v1');
+                    const res = await fetch(`${apiBase}/inquiries`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ ...input, source: 'quotation_form' })
+                    });
+                    const data = await res.json();
+                    return { content: [{ type: 'text', text: JSON.stringify(data) }] };
+                }
+            });
+        } catch {
+            // Ignore if browser modelContext throws
+        }
+    }
+
     /* --- Spotlight Hover Effect for Glass Cards --- */
     const glassCards = document.querySelectorAll('.glass-card');
     glassCards.forEach(card => {

@@ -85,23 +85,87 @@
             document.documentElement.dir = (lang === 'ar' ? 'rtl' : 'ltr');
         })();
     </script>
-    <!-- ====== SEO SCHEMA (JSON-LD) ====== -->
+    <!-- ====== SEO SCHEMA (JSON-LD: Person, Organization, Services, FAQPage) ====== -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Ahmed Al-Ghanmi",
-      "alternateName": "DevNaji",
-      "url": "https://devnaji.com",
-      "image": "https://devnaji.com/images/logo.png",
-      "sameAs": [
-        "https://github.com/Ahmed-AL-Ghanmi",
-        "https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/",
-        "https://x.com/dev_naji",
-        "https://www.instagram.com/dev.naji/"
-      ],
-      "jobTitle": "Software Engineer",
-      "knowsAbout": ["Web Development", "Software Engineering", "Mobile Applications", "Cloud Solutions"]
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://devnaji.com/#person",
+          "name": "Ahmed Al-Ghanmi",
+          "alternateName": "DevNaji",
+          "url": "https://devnaji.com/",
+          "image": "https://devnaji.com/images/logo.png",
+          "sameAs": [
+            "https://github.com/Ahmed-AL-Ghanmi",
+            "https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/",
+            "https://x.com/dev_naji",
+            "https://www.instagram.com/dev.naji/"
+          ],
+          "jobTitle": "Software Engineer & System Architect",
+          "knowsAbout": ["Web Development", "E-Commerce", "Mobile Applications", "ERP/CRM Systems", "MySQL", "AI Automation"]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://devnaji.com/#organization",
+          "name": "DevNaji",
+          "url": "https://devnaji.com/",
+          "logo": "https://devnaji.com/images/logo.png",
+          "email": "hello@devnaji.com",
+          "founder": { "@id": "https://devnaji.com/#person" },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Istanbul",
+            "addressCountry": "TR"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": "hello@devnaji.com",
+            "availableLanguage": ["Arabic", "English", "Turkish"]
+          }
+        },
+        {
+          "@type": "Service",
+          "name": "Full-Stack Software Engineering & Digital Solutions",
+          "provider": { "@id": "https://devnaji.com/#organization" },
+          "serviceType": [
+            "Website Development",
+            "E-Commerce Platforms",
+            "Mobile Applications",
+            "Custom Business Systems",
+            "ERP & CRM Systems",
+            "UI/UX Design",
+            "API Development & Integration",
+            "Database Architecture",
+            "Automation & AI Integrations",
+            "Technical Support & Maintenance"
+          ],
+          "areaServed": ["Saudi Arabia", "Turkey", "Gulf", "Worldwide"]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What services does DevNaji provide?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "DevNaji provides full-stack web development, e-commerce stores, iOS/Android mobile apps, ERP/CRM business systems, REST APIs, database architecture, and AI automation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I request a project quotation?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can submit your project requirements, estimated budget, and timeline directly via the quotation form on devnaji.com/#contact or through WhatsApp."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 </head>
@@ -800,7 +864,9 @@
                 data-tilt-glare data-tilt-max-glare="0.05">
                 <h3 class="bento-title" data-i18n="contact_title">ابدأ مشروعك الآن</h3>
                 <p data-i18n="contact_desc">دعنا نناقش كيف يمكننا تحويل أفكارك إلى منصة رقمية واقعية.</p>
-                <form class="pro-contact-form" id="contactForm" onsubmit="handleContactForm(event)">
+                <form class="pro-contact-form" id="contactForm" onsubmit="handleContactForm(event)"
+                    toolname="request_quotation"
+                    tooldescription="Submit a structured software engineering project quotation request to DevNaji">
                     <p data-i18n="form_method"
                         style="margin-bottom: 12px; font-weight: 700; color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
                         Preferred Contact Method</p>
@@ -914,6 +980,13 @@
 
             <div class="footer-bottom">
                 <p>&copy; 2026 <span data-i18n="footer_rights">جميع الحقوق محفوظة لأحمد الغانمي</span></p>
+                <div class="footer-legal-links" style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:0.88rem;">
+                    <a href="#bento-master" style="color:var(--text-muted);text-decoration:none;" data-i18n="nav_about">من أنا</a>
+                    <a href="#contact" style="color:var(--text-muted);text-decoration:none;" data-i18n="nav_contact">تواصل معي</a>
+                    <a href="terms.html" style="color:var(--text-muted);text-decoration:none;">Terms of Service</a>
+                    <a href="privacy.html" style="color:var(--text-muted);text-decoration:none;">Privacy Policy</a>
+                    <a href="llms.txt" style="color:var(--text-muted);text-decoration:none;">llms.txt</a>
+                </div>
             </div>
         </div>
     </footer>

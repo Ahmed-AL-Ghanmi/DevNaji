@@ -1,0 +1,29 @@
+# DevNaji — Software Engineering & Digital Solutions
+
+> DevNaji (Ahmed Al-Ghanmi) is a Full-Stack Software Engineer and System Architect based in Istanbul, Turkey, building web platforms, e-commerce systems, mobile apps, ERP/CRM dashboards, APIs, and AI integrations.
+
+## Key Pages
+- [Homepage & Portfolio](https://devnaji.com/): Overview, 10 software engineering services, 8+ featured projects, and quotation request form.
+- [About](https://devnaji.com/#bento-master): Technical background, tech stack, and engineering methodology.
+- [Contact & Quotation](https://devnaji.com/#contact): Structured project quotation intake and direct contact channels.
+- [Terms of Service](https://devnaji.com/terms.html): Legal terms governing platform use and software engagements.
+- [Privacy Policy](https://devnaji.com/privacy.html): Data handling and privacy notice.
+
+## Services
+1. Website Development (React, Next.js, Laravel, Node.js)
+2. E-Commerce Platforms (Stripe, iyzico, MySQL)
+3. Mobile Applications (Flutter, React Native, Swift, Kotlin)
+4. Custom Business Systems (Node.js, Express, Docker)
+5. ERP & CRM Systems & Dashboards
+6. UI/UX Experience Design (Figma, Prototyping)
+7. API Development & Integration (REST, Webhooks, OAuth2, JWT)
+8. Database Architecture (MySQL 8, PostgreSQL, Redis)
+9. Automation & AI Integrations (OpenAI, n8n, Python)
+10. Technical Support & Maintenance
+
+## Machine-Readable Endpoints
+- [MCP Server Card](https://devnaji.com/.well-known/mcp/server-card.json)
+- [Public Projects JSON API](https://devnaji.com/api/v1/projects)
+- [Public Reviews JSON API](https://devnaji.com/api/v1/reviews)
+- [Quotation & Inquiry Submission API (POST)](https://devnaji.com/api/v1/inquiries)
+- [Markdown Representation](https://devnaji.com/index.md)

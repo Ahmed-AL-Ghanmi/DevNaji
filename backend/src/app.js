@@ -85,8 +85,30 @@ app.use((req, res, next) => {
     return next();
 });
 
-// Serve frontend static assets on same origin
 const publicRoot = path.resolve(__dirname, '../..');
+
+// Serve .well-known (e.g. MCP Server Card SEP-1649) explicitly before dotfiles:'deny'
+app.use('/.well-known', express.static(path.join(publicRoot, '.well-known')));
+
+// Serve Markdown directly at /index.md
+app.get('/index.md', (_req, res) => {
+    res.type('text/markdown; charset=utf-8').sendFile(path.join(publicRoot, 'index.md'));
+});
+
+// Homepage RFC 8288 Link headers + Accept: text/markdown content negotiation
+app.get(['/', '/index.html'], (req, res, next) => {
+    res.setHeader(
+        'Link',
+        '</llms.txt>; rel="alternate"; type="text/plain"; title="LLMs.txt", </index.md>; rel="alternate"; type="text/markdown"'
+    );
+    const accept = String(req.headers.accept || '');
+    if (accept.includes('text/markdown')) {
+        return res.type('text/markdown; charset=utf-8').sendFile(path.join(publicRoot, 'index.md'));
+    }
+    return next();
+});
+
+// Serve frontend static assets on same origin
 app.use(express.static(publicRoot, {
     dotfiles: 'deny',
     index: ['index.html'],
