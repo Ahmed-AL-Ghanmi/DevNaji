@@ -383,9 +383,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const linkAttrs = safeLink !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '';
 
             const cardHTML = `
-                <div class="project-bento-card mix-item glass-card tilt-card" data-category="${safeCat}" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
+                <div class="project-bento-card mix-item glass-card tilt-card" data-category="${safeCat}">
                     <div class="project-img">
-                        <div class="img-bg" style="background-image: url('${safeImg}');"></div>
+                        <img class="img-bg" src="${safeImg}" alt="${title}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">
                         <div class="project-overlay"><a href="${safeLink}" ${linkAttrs} aria-label="${title}" class="circle-btn magnetic-item"><i class="fa-solid fa-arrow-left"></i></a></div>
                     </div>
                     <div class="project-info">
@@ -403,9 +403,12 @@ document.addEventListener('DOMContentLoaded', () => {
         
         mixItems = document.querySelectorAll('.mix-item');
         
-        // V21 Disable physics on mobile
+        // Restrict VanillaTilt to Hero IDE card only to avoid heavy GPU/mouse listeners on 20+ cards
         if (typeof VanillaTilt !== 'undefined' && window.matchMedia('(min-width: 769px)').matches) {
-            VanillaTilt.init(document.querySelectorAll(".tilt-card"), { max: 4, speed: 400, glare: true, "max-glare": 0.1 });
+            const heroTilt = document.querySelectorAll(".hero-graphic-side .tilt-card");
+            if (heroTilt.length) {
+                VanillaTilt.init(heroTilt, { max: 4, speed: 400, glare: true, "max-glare": 0.1 });
+            }
         }
         
         if (window.matchMedia('(min-width: 1025px)').matches) {
@@ -523,19 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', initFilter);
     setTimeout(initFilter, 500); // Guard for late layout
 
-    /* --- Lenis Smooth Scroll Init --- */
-    if (typeof Lenis !== 'undefined') {
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true,
-        });
-        function lenisRaf(time) {
-            lenis.raf(time);
-            requestAnimationFrame(lenisRaf);
-        }
-        requestAnimationFrame(lenisRaf);
-    }
+    /* Native CSS scroll-behavior: smooth is used instead of continuous Lenis RAF loop */
 
     /* --- V28 Mouse Drag to Scroll (Desktop) --- */
     let isDown = false;
