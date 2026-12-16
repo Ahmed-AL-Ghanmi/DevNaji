@@ -18,6 +18,7 @@ const ALLOWED_KEYS = [
     'stat_satisfaction',
     'stat_projects',
     'stat_experience',
+    'admin_scratchpad',
 ];
 
 exports.getPublic = async (_req, res, next) => {
@@ -25,7 +26,7 @@ exports.getPublic = async (_req, res, next) => {
         const rows = await db.query('SELECT setting_key, setting_value FROM site_settings');
         const settings = {};
         for (const r of rows) {
-            if (ALLOWED_KEYS.includes(r.setting_key) && r.setting_key !== 'notify_email') {
+            if (ALLOWED_KEYS.includes(r.setting_key) && r.setting_key !== 'notify_email' && r.setting_key !== 'admin_scratchpad') {
                 settings[r.setting_key] = r.setting_value;
             }
         }

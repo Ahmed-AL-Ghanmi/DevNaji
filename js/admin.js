@@ -26,10 +26,6 @@ import {
     createAccountingRecord,
     updateAccountingRecord,
     deleteAccountingRecord,
-    getAdminQuotations,
-    createAdminQuotation,
-    updateAdminQuotation,
-    deleteAdminQuotation,
     resetPassword,
     escapeHTML,
     sanitizeURL
@@ -135,7 +131,6 @@ document.addEventListener('DOMContentLoaded', () => {
         loadClients();
         loadTasks();
         loadAccounting();
-        loadQuotations();
         loadSiteSettings();
         loadAuditLogs();
     }
@@ -598,7 +593,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p style="color:var(--text-muted); font-size:0.85rem; margin:0 0 8px;">${escapeHTML(inq.email)} ${inq.phone ? '• ' + escapeHTML(inq.phone) : ''} • ${escapeHTML(dateStr)}</p>
                     <p style="color:#ddd; font-size:0.92rem; white-space:pre-line; margin:0;">${escapeHTML(inq.message)}</p>
                 </div>
-                <div style="display:flex; flex-direction:column; gap:8px; min-width:155px;">
+                <div style="display:flex; flex-direction:column; gap:8px; min-width:165px;">
                     <select class="form-input inquiry-status-select" data-id="${escapeHTML(String(inq.id))}">
                         <option value="new" ${inq.status === 'new' ? 'selected' : ''}>جديد</option>
                         <option value="contacted" ${inq.status === 'contacted' ? 'selected' : ''}>تم التواصل</option>
@@ -607,6 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <option value="closed" ${inq.status === 'closed' ? 'selected' : ''}>مغلق</option>
                     </select>
                     <button class="btn-sm btn-edit convert-inquiry-btn" data-id="${escapeHTML(String(inq.id))}"><i class="fa-solid fa-user-plus"></i> تحويل لعميل</button>
+                    ${inq.phone ? `<a class="btn-sm btn-approve" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${escapeHTML(String(inq.phone).replace(/[^0-9]/g, ''))}"><i class="fa-brands fa-whatsapp"></i> رد واتساب</a>` : `<a class="btn-sm btn-secondary" style="text-decoration:none;" href="mailto:${escapeHTML(inq.email)}"><i class="fa-solid fa-envelope"></i> رد إيميل</a>`}
                 </div>
             `;
             inquiriesContainer.appendChild(card);
@@ -731,10 +727,22 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('setStatSatisfaction').value = s.stat_satisfaction || '98';
             document.getElementById('setStatProjects').value = s.stat_projects || '10';
             document.getElementById('setStatExperience').value = s.stat_experience || '5';
+            const pad = document.getElementById('adminScratchpad');
+            if (pad && s.admin_scratchpad !== undefined) pad.value = s.admin_scratchpad || '';
         } catch {
             // Settings table may not exist yet if 002 migration hasn't run
         }
     }
+
+    document.getElementById('saveScratchpadBtn')?.addEventListener('click', async () => {
+        const val = document.getElementById('adminScratchpad')?.value || '';
+        try {
+            await updateAdminSettings({ admin_scratchpad: val });
+            showToast('✅ تم حفظ الملاحظات السريعة');
+        } catch (err) {
+            showToast('❌ ' + err.message, true);
+        }
+    });
 
     siteSettingsForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -878,12 +886,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // ACCOUNTING & PROFIT TRACKING
+    // PERSONAL ACCOUNTING LEDGER
     // ==========================================
     const accountingContainer = document.getElementById('accountingContainer');
     const accountingModal = document.getElementById('accountingModal');
     const accountingForm = document.getElementById('accountingForm');
     let allAccounting = [];
+    let currentAccFilter = 'all';
+    let accSearchQuery = '';
 
     async function loadAccounting() {
         if (!accountingContainer) return;
@@ -897,23 +907,85 @@ document.addEventListener('DOMContentLoaded', () => {
             const netVal = summary.netProfit || 0;
             netEl.textContent = netVal.toLocaleString();
             netEl.style.color = netVal >= 0 ? '#4ade80' : '#f87171';
+
+            // Multi-currency breakdown
+            const curBar = document.getElementById('currencySummaryBar');
+            if (curBar) {
+                const byCur = {};
+                allAccounting.forEach(r => {
+                    const c = r.currency || 'USD';
+                    if (!byCur[c]) byCur[c] = { collected: 0, expenses: 0, profit: 0 };
+                    byCur[c].collected += Number(r.collected_amount || 0);
+                    byCur[c].expenses += Number(r.expenses_amount || 0);
+                    byCur[c].profit += Number(r.net_profit || 0);
+                });
+                const keys = Object.keys(byCur);
+                if (keys.length > 0) {
+                    curBar.style.display = 'block';
+                    curBar.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.88rem;">` +
+                        keys.map(c => `<span><strong style="color:var(--primary,#06c4ce);">${escapeHTML(c)}:</strong> محصّل ${byCur[c].collected.toLocaleString()} | مصاريف ${byCur[c].expenses.toLocaleString()} | صافي <strong style="color:${byCur[c].profit >= 0 ? '#4ade80' : '#f87171'}">${byCur[c].profit.toLocaleString()}</strong></span>`).join(' • ') +
+                        `</div>`;
+                } else {
+                    curBar.style.display = 'none';
+                }
+            }
             renderAccounting();
         } catch {
-            accountingContainer.innerHTML = '<p style="color:var(--text-muted);">قم بتشغيل ترحيل قاعدة البيانات (003_accounting.sql) لتفعيل المحاسبة.</p>';
+            accountingContainer.innerHTML = '<p style="color:var(--text-muted);">جاري تفعيل جدول الحسابات تلقائياً.</p>';
         }
     }
 
+    document.getElementById('accSearchInput')?.addEventListener('input', (e) => {
+        accSearchQuery = e.target.value.trim().toLowerCase();
+        renderAccounting();
+    });
+
+    document.querySelectorAll('.acc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.acc-filter-btn').forEach(b => b.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+            currentAccFilter = e.currentTarget.getAttribute('data-acc-filter');
+            renderAccounting();
+        });
+    });
+
+    document.getElementById('exportAccountingCsvBtn')?.addEventListener('click', () => {
+        if (!allAccounting.length) return showToast('لا توجد سجلات للتصدير', true);
+        const header = ['الموقع/المشروع', 'العميل', 'العملة', 'السعر المتفق عليه', 'المحصّل', 'المتبقي', 'المصاريف/الخسائر', 'صافي الربح', 'ملاحظات'];
+        const rows = allAccounting.map(r => [
+            r.project_name, r.client_name || '', r.currency, r.agreed_price,
+            r.collected_amount, r.remaining_amount, r.expenses_amount, r.net_profit, (r.notes || '').replace(/\n/g, ' ')
+        ]);
+        const csv = '\uFEFF' + [header, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `devnaji-ledger-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        showToast('✅ تم تصدير كشف الحساب بنجاح');
+    });
+
     function renderAccounting() {
         accountingContainer.innerHTML = '';
-        if (!allAccounting.length) {
-            accountingContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px;">لا توجد سجلات مالية مضافة بعد.</p>';
+        const list = allAccounting.filter(rec => {
+            const matchSearch = !accSearchQuery || `${rec.project_name} ${rec.client_name || ''}`.toLowerCase().includes(accSearchQuery);
+            if (!matchSearch) return false;
+            if (currentAccFilter === 'due') return rec.remaining_amount > 0;
+            if (currentAccFilter === 'paid') return rec.remaining_amount <= 0;
+            if (currentAccFilter === 'loss') return rec.net_profit < 0;
+            return true;
+        });
+
+        if (!list.length) {
+            accountingContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px;">لا توجد سجلات مطابقة.</p>';
             return;
         }
-        allAccounting.forEach(rec => {
+        list.forEach(rec => {
             const card = document.createElement('div');
             card.className = 'review-card';
             const isProfit = rec.net_profit >= 0;
             const cur = escapeHTML(rec.currency || 'USD');
+            const safeId = escapeHTML(String(rec.id));
             card.innerHTML = `
                 <div style="flex:1;">
                     <span class="status-badge ${isProfit ? 'status-approved' : 'status-pending'}" style="${isProfit ? '' : 'background:rgba(248,113,113,0.2);color:#f87171;'}">
@@ -928,12 +1000,40 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     ${rec.notes ? `<p style="color:var(--text-muted); font-size:0.85rem; margin:0;">${escapeHTML(rec.notes)}</p>` : ''}
                 </div>
-                <div style="display:flex; flex-direction:column; gap:8px; min-width:120px;">
-                    <button class="btn-sm btn-edit edit-acc-btn" data-id="${escapeHTML(String(rec.id))}"><i class="fa-solid fa-pen"></i> تعديل</button>
-                    <button class="btn-sm btn-delete delete-acc-btn" data-id="${escapeHTML(String(rec.id))}"><i class="fa-solid fa-trash"></i> حذف</button>
+                <div style="display:flex; flex-direction:column; gap:8px; min-width:140px;">
+                    <button class="btn-sm btn-approve quick-pay-btn" data-id="${safeId}"><i class="fa-solid fa-plus"></i> دفعة محصّلة</button>
+                    <button class="btn-sm" style="background:#b45309;" data-id="${safeId}" data-quick-exp="1"><i class="fa-solid fa-minus"></i> مصروف جديد</button>
+                    <button class="btn-sm btn-edit edit-acc-btn" data-id="${safeId}"><i class="fa-solid fa-pen"></i> تعديل</button>
+                    <button class="btn-sm btn-delete delete-acc-btn" data-id="${safeId}"><i class="fa-solid fa-trash"></i> حذف</button>
                 </div>
             `;
             accountingContainer.appendChild(card);
+        });
+
+        accountingContainer.querySelectorAll('.quick-pay-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const rec = allAccounting.find(r => String(r.id) === String(e.currentTarget.getAttribute('data-id')));
+                if (!rec) return;
+                const addStr = prompt(`أدخل مبلغ الدفعة المحصّلة الجديدة (${rec.currency}):`, '0');
+                const addVal = parseFloat(addStr);
+                if (!Number.isFinite(addVal) || addVal <= 0) return;
+                await updateAccountingRecord(rec.id, { collected_amount: rec.collected_amount + addVal });
+                showToast('✅ تم تسجيل الدفعة المحصّلة');
+                await loadAccounting();
+            });
+        });
+
+        accountingContainer.querySelectorAll('[data-quick-exp="1"]').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const rec = allAccounting.find(r => String(r.id) === String(e.currentTarget.getAttribute('data-id')));
+                if (!rec) return;
+                const expStr = prompt(`أدخل مبلغ المصروف/التكلفة الإضافية (${rec.currency}):`, '0');
+                const expVal = parseFloat(expStr);
+                if (!Number.isFinite(expVal) || expVal <= 0) return;
+                await updateAccountingRecord(rec.id, { expenses_amount: rec.expenses_amount + expVal });
+                showToast('✅ تم تسجيل المصروف');
+                await loadAccounting();
+            });
         });
 
         accountingContainer.querySelectorAll('.edit-acc-btn').forEach(btn => {
@@ -1006,170 +1106,6 @@ document.addEventListener('DOMContentLoaded', () => {
             accountingModal.style.display = 'none';
             showToast('✅ تم حفظ السجل المالي بنجاح');
             await loadAccounting();
-        } catch (err) {
-            showToast('❌ ' + err.message, true);
-        }
-    });
-
-    // ==========================================
-    // QUOTATIONS & PRINTABLE PROPOSALS
-    // ==========================================
-    const quotationsContainer = document.getElementById('quotationsContainer');
-    const quotationModal = document.getElementById('quotationModal');
-    const quotationForm = document.getElementById('quotationForm');
-    let allQuotations = [];
-
-    async function loadQuotations() {
-        if (!quotationsContainer) return;
-        try {
-            allQuotations = await getAdminQuotations();
-            renderQuotations();
-        } catch {
-            quotationsContainer.innerHTML = '<p style="color:var(--text-muted);">جاري تفعيل جدول عروض الأسعار تلقائياً عند إعادة تشغيل السيرفر.</p>';
-        }
-    }
-
-    function printQuotation(q) {
-        const win = window.open('', '_blank', 'width=850,height=900');
-        if (!win) return showToast('يرجى السماح بالنوافذ المنبثقة للطباعة', true);
-        const rowsHtml = (q.items || []).map((it, idx) => `
-            <tr>
-                <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${idx + 1}</td>
-                <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${escapeHTML(it.title)}</td>
-                <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${it.qty || 1}</td>
-                <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${it.unit_price} ${escapeHTML(q.currency)}</td>
-            </tr>
-        `).join('');
-        win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHTML(q.quote_number)}</title></head><body style="font-family:Arial,sans-serif;padding:40px;color:#111;max-width:800px;margin:auto;">
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #06c4ce;padding-bottom:16px;">
-                <div><h1 style="margin:0;color:#0891b2;">DevNaji</h1><p style="margin:4px 0 0;color:#555;">Software Engineering & Digital Solutions</p></div>
-                <div style="text-align:left;"><strong>عرض سعر / Quotation</strong><br>${escapeHTML(q.quote_number)}</div>
-            </div>
-            <div style="margin:24px 0;background:#f8fafc;padding:16px;border-radius:8px;">
-                <p style="margin:4px 0;"><strong>العميل:</strong> ${escapeHTML(q.client_name)} ${q.client_email ? '(' + escapeHTML(q.client_email) + ')' : ''}</p>
-                <p style="margin:4px 0;"><strong>المشروع:</strong> ${escapeHTML(q.project_title)}</p>
-                ${q.valid_until ? `<p style="margin:4px 0;"><strong>صالح حتى:</strong> ${new Date(q.valid_until).toLocaleDateString('ar-EG')}</p>` : ''}
-            </div>
-            <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
-                <thead><tr style="background:#0891b2;color:#fff;text-align:right;"><th style="padding:10px;">#</th><th style="padding:10px;">البند</th><th style="padding:10px;">الكمية</th><th style="padding:10px;">السعر</th></tr></thead>
-                <tbody>${rowsHtml}</tbody>
-            </table>
-            <div style="text-align:left;font-size:1.1rem;">
-                <p>المجموع الفرعي: ${q.subtotal} ${escapeHTML(q.currency)}</p>
-                ${q.discount > 0 ? `<p>الخصم: -${q.discount} ${escapeHTML(q.currency)}</p>` : ''}
-                <p style="font-size:1.3rem;color:#0891b2;"><strong>الإجمالي النهائي: ${q.total_amount} ${escapeHTML(q.currency)}</strong></p>
-            </div>
-            ${q.notes ? `<div style="margin-top:24px;padding-top:12px;border-top:1px solid #ddd;"><strong>ملاحظات وشروط:</strong><p style="white-space:pre-line;">${escapeHTML(q.notes)}</p></div>` : ''}
-            <script>window.onload=()=>window.print();<\/script>
-        </body></html>`);
-        win.document.close();
-    }
-
-    function renderQuotations() {
-        quotationsContainer.innerHTML = '';
-        if (!allQuotations.length) {
-            quotationsContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px;">لا توجد عروض أسعار بعد.</p>';
-            return;
-        }
-        allQuotations.forEach(q => {
-            const card = document.createElement('div');
-            card.className = 'review-card';
-            const cur = escapeHTML(q.currency || 'USD');
-            card.innerHTML = `
-                <div style="flex:1;">
-                    <span class="status-badge status-${q.status === 'accepted' ? 'approved' : 'pending'}">${escapeHTML(q.quote_number)} • ${escapeHTML(q.status)}</span>
-                    <h3 style="color:#fff; margin:0 0 4px;">${escapeHTML(q.project_title)} — <span style="color:var(--primary,#06c4ce);">${q.total_amount} ${cur}</span></h3>
-                    <p style="color:var(--text-muted); font-size:0.86rem; margin:0 0 6px;">العميل: ${escapeHTML(q.client_name)} ${q.client_email ? '• ' + escapeHTML(q.client_email) : ''}</p>
-                    <p style="color:#ccc; font-size:0.86rem; margin:0;">${(q.items || []).map(i => `${escapeHTML(i.title)} (${i.unit_price} ${cur})`).join(' | ')}</p>
-                </div>
-                <div style="display:flex; flex-direction:column; gap:8px; min-width:145px;">
-                    <select class="form-input quote-status-select" data-id="${escapeHTML(String(q.id))}">
-                        <option value="draft" ${q.status === 'draft' ? 'selected' : ''}>مسودة</option>
-                        <option value="sent" ${q.status === 'sent' ? 'selected' : ''}>مُرسل للعميل</option>
-                        <option value="accepted" ${q.status === 'accepted' ? 'selected' : ''}>مقبول (Accepted)</option>
-                        <option value="rejected" ${q.status === 'rejected' ? 'selected' : ''}>مرفوض</option>
-                    </select>
-                    <button class="btn-sm btn-edit print-quote-btn" data-id="${escapeHTML(String(q.id))}"><i class="fa-solid fa-print"></i> طباعة / PDF</button>
-                    <button class="btn-sm btn-delete delete-quote-btn" data-id="${escapeHTML(String(q.id))}"><i class="fa-solid fa-trash"></i> حذف</button>
-                </div>
-            `;
-            quotationsContainer.appendChild(card);
-        });
-
-        quotationsContainer.querySelectorAll('.print-quote-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const q = allQuotations.find(x => String(x.id) === String(e.currentTarget.getAttribute('data-id')));
-                if (q) printQuotation(q);
-            });
-        });
-
-        quotationsContainer.querySelectorAll('.quote-status-select').forEach(sel => {
-            sel.addEventListener('change', async (e) => {
-                const id = e.currentTarget.getAttribute('data-id');
-                const status = e.currentTarget.value;
-                await updateAdminQuotation(id, { status });
-                if (status === 'accepted') {
-                    const q = allQuotations.find(x => String(x.id) === String(id));
-                    if (q && confirm('تم قبول العرض! هل تريد إضافته تلقائياً إلى سجل المحاسبة والأرباح؟')) {
-                        await createAccountingRecord({
-                            project_name: q.project_title,
-                            client_name: q.client_name,
-                            currency: q.currency,
-                            agreed_price: q.total_amount,
-                            collected_amount: 0,
-                            expenses_amount: 0,
-                            notes: `تم التحويل من عرض السعر ${q.quote_number}`,
-                        });
-                        await loadAccounting();
-                    }
-                }
-                showToast('✅ تم تحديث حالة عرض السعر');
-                await loadQuotations();
-            });
-        });
-
-        quotationsContainer.querySelectorAll('.delete-quote-btn').forEach(btn => {
-            btn.addEventListener('click', async (e) => {
-                if (!confirm('حذف عرض السعر؟')) return;
-                await deleteAdminQuotation(e.currentTarget.getAttribute('data-id'));
-                showToast('تم حذف عرض السعر');
-                await loadQuotations();
-            });
-        });
-    }
-
-    document.getElementById('openAddQuotationModal')?.addEventListener('click', () => {
-        quotationForm.reset();
-        quotationModal.style.display = 'flex';
-    });
-    document.getElementById('closeQuotationModal')?.addEventListener('click', () => { quotationModal.style.display = 'none'; });
-
-    quotationForm?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const lines = document.getElementById('qItemsText').value.split('\n').map(l => l.trim()).filter(Boolean);
-        const items = lines.map(line => {
-            const parts = line.split('|');
-            return {
-                title: (parts[0] || '').trim(),
-                qty: 1,
-                unit_price: parseFloat((parts[1] || '0').trim()) || 0,
-            };
-        }).filter(i => i.title);
-
-        try {
-            await createAdminQuotation({
-                client_name: document.getElementById('qClientName').value.trim(),
-                client_email: document.getElementById('qClientEmail').value.trim(),
-                project_title: document.getElementById('qProjectTitle').value.trim(),
-                currency: document.getElementById('qCurrency').value,
-                discount: parseFloat(document.getElementById('qDiscount').value) || 0,
-                valid_until: document.getElementById('qValidUntil').value || null,
-                items,
-                notes: document.getElementById('qNotes').value.trim(),
-            });
-            quotationModal.style.display = 'none';
-            showToast('✅ تم إنشاء عرض السعر بنجاح');
-            await loadQuotations();
         } catch (err) {
             showToast('❌ ' + err.message, true);
         }
