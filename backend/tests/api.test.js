@@ -23,6 +23,10 @@ function createMockStore() {
         clients: [],
         tasks: [],
         audit_logs: [],
+        site_settings: [
+            { setting_key: 'site_name', setting_value: 'DevNaji' },
+            { setting_key: 'notify_email', setting_value: 'hello@devnaji.com' },
+        ],
         nextId: { users: 1, projects: 1, reviews: 1, inquiries: 1, clients: 1, tasks: 1, audit_logs: 1 },
     };
 }
@@ -141,6 +145,21 @@ function createMockPool(store) {
                 return [{ insertId: id }];
             }
 
+            // SITE SETTINGS
+            if (q.startsWith('SELECT setting_key, setting_value FROM site_settings')) {
+                return [store.site_settings];
+            }
+            if (q.startsWith("SELECT setting_value FROM site_settings WHERE setting_key = 'notify_email'")) {
+                const row = store.site_settings.find(x => x.setting_key === 'notify_email');
+                return [row ? [row] : []];
+            }
+            if (q.startsWith('INSERT INTO site_settings')) {
+                const idx = store.site_settings.findIndex(x => x.setting_key === params[0]);
+                if (idx >= 0) store.site_settings[idx].setting_value = params[1];
+                else store.site_settings.push({ setting_key: params[0], setting_value: params[1] });
+                return [{ affectedRows: 1 }];
+            }
+
             // AUDIT LOGS
             if (q.startsWith('INSERT INTO audit_logs')) {
                 const id = store.nextId.audit_logs++;
@@ -152,6 +171,15 @@ function createMockPool(store) {
             }
 
             throw new Error('Unhandled mock SQL: ' + q);
+        },
+        async getConnection() {
+            return {
+                execute: (...args) => this.execute(...args),
+                async beginTransaction() {},
+                async commit() {},
+                async rollback() {},
+                release() {},
+            };
         },
         async end() {},
     };
@@ -348,5 +376,42 @@ describe('DEVNAJI Backend API & Migration (Mocked MySQL Pool)', () => {
             if (prevExpected === undefined) delete process.env.EXPECTED_STAGING_DB;
             else process.env.EXPECTED_STAGING_DB = prevExpected;
         }
+    });
+
+    it('Admin can upload project image and update site_settings (with CSRF)', async () => {
+        const fs = require('node:fs');
+        const admin = await loginAs('admin@example.com', 'StrongPass123!');
+
+        // 1. Upload 1x1 PNG
+        const pngBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+        const form = new FormData();
+        form.append('image', new Blob([pngBytes], { type: 'image/png' }), 'test.png');
+
+        const upRes = await fetch(`${baseUrl}/projects/upload-image`, {
+            method: 'POST',
+            headers: { Cookie: admin.cookies, 'X-CSRF-Token': admin.csrfToken },
+            body: form,
+        });
+        assert.equal(upRes.status, 201);
+        const upJson = await upRes.json();
+        assert.ok(upJson.data.path.startsWith('images/uploads/'));
+
+        // Clean up uploaded test file
+        const absPath = path.resolve(__dirname, '../../', upJson.data.path);
+        if (fs.existsSync(absPath)) fs.unlinkSync(absPath);
+
+        // 2. Update site_settings & verify public /settings hides notify_email
+        const putRes = await fetch(`${baseUrl}/admin/settings`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', Cookie: admin.cookies, 'X-CSRF-Token': admin.csrfToken },
+            body: JSON.stringify({ site_name: 'DevNaji Pro', notify_email: 'alerts@devnaji.com' }),
+        });
+        assert.equal(putRes.status, 200);
+
+        const pubRes = await fetch(`${baseUrl}/settings`);
+        assert.equal(pubRes.status, 200);
+        const pubJson = await pubRes.json();
+        assert.equal(pubJson.data.site_name, 'DevNaji Pro');
+        assert.equal(pubJson.data.notify_email, undefined);
     });
 });

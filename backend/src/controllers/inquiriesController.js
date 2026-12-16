@@ -3,6 +3,7 @@ const { AppError } = require('../middleware/errorHandler');
 const { getClientIp } = require('../middleware/auth');
 const { cleanString, isValidEmail } = require('../utils/validators');
 const { logAudit } = require('../utils/audit');
+const { sendInquiryAlert } = require('../utils/mailer');
 
 exports.createPublic = async (req, res, next) => {
     try {
@@ -44,6 +45,9 @@ exports.createPublic = async (req, res, next) => {
              VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?)`,
             [name, email, phone, company, service, budget, message, source]
         );
+
+        // Send non-blocking email alert if SMTP is configured
+        sendInquiryAlert({ name, email, phone, company, service, budget, message, source }).catch(() => {});
 
         res.status(201).json({
             success: true,

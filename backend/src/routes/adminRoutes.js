@@ -4,6 +4,7 @@ const inquiriesController = require('../controllers/inquiriesController');
 const clientsController = require('../controllers/clientsController');
 const tasksController = require('../controllers/tasksController');
 const auditController = require('../controllers/auditController');
+const settingsController = require('../controllers/settingsController');
 const { requireAuth, requireRole, csrfProtection } = require('../middleware/auth');
 
 const router = express.Router();
@@ -32,5 +33,9 @@ router.delete('/tasks/:id', requireRole('admin'), csrfProtection, tasksControlle
 
 // Audit Logs (Admin only)
 router.get('/audit-logs', requireRole('admin'), auditController.list);
+
+// Site Settings (Admin only)
+router.get('/settings', requireRole('admin', 'editor', 'viewer'), settingsController.getAdmin);
+router.put('/settings', requireRole('admin'), csrfProtection, settingsController.updateAdmin);
 
 module.exports = router;

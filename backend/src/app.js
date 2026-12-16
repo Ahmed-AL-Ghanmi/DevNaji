@@ -12,6 +12,7 @@ const projectsRoutes = require('./routes/projectsRoutes');
 const reviewsRoutes = require('./routes/reviewsRoutes');
 const inquiriesRoutes = require('./routes/inquiriesRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const settingsRoutes = require('./routes/settingsRoutes');
 
 const app = express();
 
@@ -73,6 +74,7 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/projects', projectsRoutes);
 app.use('/api/v1/reviews', reviewsRoutes);
 app.use('/api/v1/inquiries', inquiriesRoutes);
+app.use('/api/v1/settings', settingsRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
 // Block sensitive paths before static serving

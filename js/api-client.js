@@ -191,6 +191,62 @@ export const deleteProject = async (id) => {
     });
 };
 
+export const uploadProjectImage = async (file) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    const res = await apiRequest('/projects/upload-image', {
+        method: 'POST',
+        body: formData,
+    });
+    return res.data?.path;
+};
+
+// ==============================
+// Site Settings (Full Site Control)
+// ==============================
+export const getPublicSettings = async () => {
+    const res = await apiRequest('/settings');
+    return res.data || {};
+};
+
+export const getAdminSettings = async () => {
+    const res = await apiRequest('/admin/settings');
+    return res.data || {};
+};
+
+export const updateAdminSettings = async (settings) => {
+    const res = await apiRequest('/admin/settings', {
+        method: 'PUT',
+        body: JSON.stringify(settings),
+    });
+    return res.data || {};
+};
+
+// ==============================
+// Clients CRM & Audit Logs
+// ==============================
+export const getAdminClients = async () => {
+    const res = await apiRequest('/admin/clients');
+    return res.data || [];
+};
+
+export const createAdminClient = async (payload) => {
+    const res = await apiRequest('/admin/clients', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    });
+    return res.data;
+};
+
+export const deleteAdminClient = async (id) => {
+    await apiRequest(`/admin/clients/${encodeURIComponent(id)}`, { method: 'DELETE' });
+};
+
+export const getAdminAuditLogs = async (limit = 30) => {
+    const res = await apiRequest(`/admin/audit-logs?limit=${limit}`);
+    return res.data || [];
+};
+
 // ==============================
 // Inquiries Management
 // ==============================

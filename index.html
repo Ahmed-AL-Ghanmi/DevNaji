@@ -1207,7 +1207,7 @@
     <script type="module" src="js/reviews.js?v=1.0"></script>
     
     <script type="module">
-        import { getProjects } from './js/api-client.js';
+        import { getProjects, getPublicSettings, sanitizeURL } from './js/api-client.js';
         
         // Fetch Live Projects from MySQL REST API
         async function fetchLiveProjects() {
@@ -1238,8 +1238,48 @@
             }
         }
 
-        // Fetch live projects immediately without artificial delay
+        // Apply Dynamic Site Settings from Admin CMS
+        async function applySiteSettings() {
+            try {
+                const s = await getPublicSettings();
+                if (!s || Object.keys(s).length === 0) return;
+                if (s.contact_email) {
+                    document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+                        a.href = `mailto:${s.contact_email}`;
+                        if (a.textContent.includes('@')) {
+                            a.innerHTML = `<i class="fa-solid fa-envelope"></i>${s.contact_email}`;
+                        }
+                    });
+                }
+                if (s.whatsapp_number) {
+                    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
+                        a.href = `https://wa.me/${s.whatsapp_number.replace(/[^0-9]/g, '')}`;
+                    });
+                }
+                const socialMap = {
+                    github_url: 'a[title="GitHub"], a.gh',
+                    linkedin_url: 'a[title="LinkedIn"], a.li',
+                    twitter_url: 'a[title="Twitter"], a.tw',
+                    instagram_url: 'a[title="Instagram"], a.ig',
+                    facebook_url: 'a[title="Facebook"], a.fb',
+                };
+                Object.entries(socialMap).forEach(([key, sel]) => {
+                    if (s[key]) {
+                        document.querySelectorAll(sel).forEach(a => { a.href = sanitizeURL(s[key], '#'); });
+                    }
+                });
+                const pulseDot = document.querySelector('.bio-status .pulse-dot');
+                if (pulseDot && s.hero_available === 'false') {
+                    pulseDot.style.background = '#f59e0b';
+                }
+            } catch {
+                // Keep static defaults if settings endpoint unavailable
+            }
+        }
+
+        // Fetch live projects & site settings immediately
         fetchLiveProjects();
+        applySiteSettings();
     </script>
 
 </body>

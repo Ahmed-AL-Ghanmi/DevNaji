@@ -188,6 +188,25 @@ exports.update = async (req, res, next) => {
     }
 };
 
+exports.uploadImage = async (req, res, next) => {
+    try {
+        if (!req.file) {
+            return next(new AppError('Please select an image file to upload.', 400));
+        }
+        const relativePath = `images/uploads/${req.file.filename}`;
+        await logAudit({
+            userId: req.user.id,
+            action: 'PROJECT_IMAGE_UPLOAD',
+            entityType: 'project',
+            details: { path: relativePath, size: req.file.size },
+            ipAddress: getClientIp(req),
+        });
+        res.status(201).json({ success: true, data: { path: relativePath } });
+    } catch (err) {
+        next(err);
+    }
+};
+
 exports.remove = async (req, res, next) => {
     try {
         const id = parseInt(req.params.id, 10);

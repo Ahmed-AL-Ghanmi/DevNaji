@@ -1,26 +1,70 @@
-import { observeAuth, logoutAdmin, getAllReviews, updateReviewStatus, deleteReview, updateReviewTranslations, getProjects, addProject, updateProject, deleteProject, getAdminInquiries, updateInquiryStatus, escapeHTML, sanitizeURL } from './api-client.js';
+import {
+    observeAuth,
+    logoutAdmin,
+    getAllReviews,
+    updateReviewStatus,
+    deleteReview,
+    updateReviewTranslations,
+    getProjects,
+    addProject,
+    updateProject,
+    deleteProject,
+    uploadProjectImage,
+    getAdminInquiries,
+    updateInquiryStatus,
+    getAdminClients,
+    createAdminClient,
+    deleteAdminClient,
+    getAdminSettings,
+    updateAdminSettings,
+    getAdminAuditLogs,
+    escapeHTML,
+    sanitizeURL
+} from './api-client.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     const authOverlay = document.getElementById('authOverlay');
     const logoutBtn = document.getElementById('logoutBtn');
-    
-    // UI Elements: Tabs
+
+    // Mobile Sidebar Drawer
+    const sidebar = document.getElementById('adminSidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+
+    const closeDrawer = () => {
+        sidebar?.classList.remove('open');
+        backdrop?.classList.remove('open');
+    };
+    mobileMenuBtn?.addEventListener('click', () => {
+        sidebar?.classList.add('open');
+        backdrop?.classList.add('open');
+    });
+    sidebarCloseBtn?.addEventListener('click', closeDrawer);
+    backdrop?.addEventListener('click', closeDrawer);
+
+    // Navigation Tabs
     const navItems = document.querySelectorAll('.nav-item[data-target]');
     const tabContents = document.querySelectorAll('.tab-content');
-    
-    // UI Elements: Reviews
-    const reviewsContainer = document.getElementById('reviewsContainer');
-    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            navItems.forEach(n => n.classList.remove('active'));
+            tabContents.forEach(t => t.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+            const targetId = e.currentTarget.getAttribute('data-target');
+            document.getElementById(targetId)?.classList.add('active');
+            closeDrawer();
+        });
+    });
+
+    // State
     let allReviews = [];
     let currentReviewFilter = 'all';
-
-    // UI Elements: Projects
-    const projectsGrid = document.getElementById('projectsGrid');
-    const projectModal = document.getElementById('projectModal');
-    const projectForm = document.getElementById('projectForm');
     let allProjects = [];
+    let allInquiries = [];
 
-    // --- Authentication ---
+    // Auth Check
     observeAuth((isAuthenticated) => {
         if (isAuthenticated) {
             authOverlay.style.display = 'none';
@@ -30,69 +74,60 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    logoutBtn.addEventListener('click', () => {
-        logoutAdmin();
-    });
+    logoutBtn?.addEventListener('click', () => logoutAdmin());
 
     function initDashboard() {
-        loadReviews();
         loadProjects();
+        loadReviews();
         loadInquiries();
+        loadClients();
+        loadSiteSettings();
+        loadAuditLogs();
     }
 
     function updateDashboardStats() {
-        // Projects Stats
         document.getElementById('statTotalProjects').textContent = allProjects.length;
-        const webProjects = allProjects.filter(p => p.category && p.category.toLowerCase().includes('web')).length;
-        document.getElementById('statWebProjects').textContent = webProjects;
+        document.getElementById('statTotalInquiries').textContent = allInquiries.length;
 
-        // Reviews Stats
         const pendingReviews = allReviews.filter(r => r.status === 'pending').length;
         const approvedReviews = allReviews.filter(r => r.status === 'approved').length;
         document.getElementById('statPendingReviews').textContent = pendingReviews;
         document.getElementById('statApprovedReviews').textContent = approvedReviews;
-    }
 
-    // --- Navigation ---
-    navItems.forEach(item => {
-        item.addEventListener('click', (e) => {
-            navItems.forEach(n => n.classList.remove('active'));
-            tabContents.forEach(t => t.classList.remove('active'));
-            
-            e.currentTarget.classList.add('active');
-            const targetId = e.currentTarget.getAttribute('data-target');
-            document.getElementById(targetId).classList.add('active');
-        });
-    });
+        const badgeInq = document.getElementById('badgeInquiries');
+        if (badgeInq) badgeInq.textContent = allInquiries.filter(i => i.status === 'new').length;
+        const badgeRev = document.getElementById('badgePendingReviews');
+        if (badgeRev) badgeRev.textContent = pendingReviews;
+    }
 
     // ==========================================
     // REVIEWS MANAGEMENT
     // ==========================================
-    
+    const reviewsContainer = document.getElementById('reviewsContainer');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
     async function loadReviews() {
         try {
             allReviews = await getAllReviews();
-            allReviews.sort((a, b) => new Date(b.date) - new Date(a.date));
+            allReviews.sort((a, b) => new Date(b.date || b.created_at) - new Date(a.date || a.created_at));
             renderReviews();
             updateDashboardStats();
-        } catch (error) {
-            console.error("Failed to load reviews:", error);
+        } catch {
             reviewsContainer.innerHTML = `<p style="text-align:center; color:#ff5f56;">خطأ في جلب بيانات التقييمات.</p>`;
         }
     }
 
     const statusMap = {
-        'pending': { label: 'قيد المراجعة', class: 'status-pending' },
-        'approved': { label: 'معتمد', class: 'status-approved' },
-        'hidden': { label: 'مخفي', class: 'status-hidden' }
+        pending: { label: 'قيد المراجعة', class: 'status-pending' },
+        approved: { label: 'معتمد', class: 'status-approved' },
+        hidden: { label: 'مخفي', class: 'status-hidden' }
     };
 
     function renderReviews() {
         reviewsContainer.innerHTML = '';
         const filtered = allReviews.filter(r => currentReviewFilter === 'all' ? true : r.status === currentReviewFilter);
-
         if (filtered.length === 0) {
-            reviewsContainer.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 50px;">لا توجد تقييمات.</p>`;
+            reviewsContainer.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 40px;">لا توجد تقييمات.</p>`;
             return;
         }
 
@@ -100,65 +135,53 @@ document.addEventListener('DOMContentLoaded', () => {
             const rawDate = review.date || review.created_at;
             const dateStr = rawDate ? new Date(rawDate).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
             const safeRating = Math.min(5, Math.max(0, parseInt(review.rating, 10) || 0));
-            let starsHtml = '';
-            for(let i=0; i<safeRating; i++) starsHtml += '★';
-            for(let i=safeRating; i<5; i++) starsHtml += '☆';
-
-            const statusInfo = statusMap[review.status] || statusMap['pending'];
-            const safeId = escapeHTML(review.id);
-            const safeName = escapeHTML(review.name);
-            const safeComment = escapeHTML(review.comment);
+            const starsHtml = '★'.repeat(safeRating) + '☆'.repeat(5 - safeRating);
+            const statusInfo = statusMap[review.status] || statusMap.pending;
+            const safeId = escapeHTML(String(review.id));
 
             const card = document.createElement('div');
             card.className = 'review-card';
             card.innerHTML = `
                 <div style="flex:1;">
                     <span class="status-badge ${statusInfo.class}">${statusInfo.label}</span>
-                    <h3 style="color:#fff; margin-bottom:5px;">${safeName}</h3>
-                    <div style="color:#FFD700; margin-bottom:10px;">${starsHtml}</div>
-                    <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.5;">${safeComment}</p>
-                    <span style="display:block; font-size:0.8rem; color:#666; margin-top:10px;">${escapeHTML(dateStr)}</span>
+                    <h3 style="color:#fff; margin:0 0 5px;">${escapeHTML(review.name)}</h3>
+                    <div style="color:#FFD700; margin-bottom:8px;">${starsHtml}</div>
+                    <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.5; margin:0;">${escapeHTML(review.comment)}</p>
+                    <span style="display:block; font-size:0.8rem; color:#888; margin-top:8px;">${escapeHTML(dateStr)}</span>
                 </div>
-                <div style="display:flex; flex-direction:column; gap:8px; min-width:130px;">
+                <div style="display:flex; flex-direction:column; gap:8px; min-width:125px;">
                     ${review.status !== 'approved' ? `<button class="btn-sm btn-approve" data-id="${safeId}" data-action="approve"><i class="fa-solid fa-check"></i> اعتماد</button>` : ''}
                     ${review.status !== 'hidden' ? `<button class="btn-sm" style="background:#6c757d;" data-id="${safeId}" data-action="hide"><i class="fa-solid fa-eye-slash"></i> إخفاء</button>` : ''}
-                    <button class="btn-sm" style="background:#17a2b8;" data-id="${safeId}" data-action="translate"><i class="fa-solid fa-language"></i> ترجمة</button>
+                    <button class="btn-sm" style="background:#0891b2;" data-id="${safeId}" data-action="translate"><i class="fa-solid fa-language"></i> ترجمة</button>
                     <button class="btn-sm btn-delete" data-id="${safeId}" data-action="delete"><i class="fa-solid fa-trash"></i> حذف</button>
                 </div>
             `;
             reviewsContainer.appendChild(card);
         });
 
-        document.querySelectorAll('#reviewsContainer button').forEach(btn => {
+        reviewsContainer.querySelectorAll('button').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 const id = e.currentTarget.getAttribute('data-id');
                 const action = e.currentTarget.getAttribute('data-action');
-                
+                const originalHtml = e.currentTarget.innerHTML;
                 try {
-                    const originalHtml = e.currentTarget.innerHTML;
+                    if (action === 'translate') {
+                        const rev = allReviews.find(r => String(r.id) === String(id));
+                        if (rev) openTranslateModal(rev);
+                        return;
+                    }
                     e.currentTarget.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-                    
-                    if (action === 'approve') {
-                        await updateReviewStatus(id, 'approved');
-                        await loadReviews();
-                    }
-                    else if (action === 'hide') {
-                        await updateReviewStatus(id, 'hidden');
-                        await loadReviews();
-                    }
+                    if (action === 'approve') await updateReviewStatus(id, 'approved');
+                    else if (action === 'hide') await updateReviewStatus(id, 'hidden');
                     else if (action === 'delete') {
-                        if(confirm('هل أنت متأكد من الحذف؟')) {
-                            await deleteReview(id);
-                            await loadReviews();
-                        }
-                        else { e.currentTarget.innerHTML = originalHtml; return; }
+                        if (!confirm('هل أنت متأكد من الحذف؟')) { e.currentTarget.innerHTML = originalHtml; return; }
+                        await deleteReview(id);
                     }
-                    else if (action === 'translate') {
-                        e.currentTarget.innerHTML = originalHtml; // Reset button text
-                        const reviewToTranslate = allReviews.find(r => r.id === id);
-                        if(reviewToTranslate) openTranslateModal(reviewToTranslate);
-                    }
-                } catch (error) { alert('حدث خطأ: ' + error.message); }
+                    await loadReviews();
+                } catch (err) {
+                    alert('حدث خطأ: ' + err.message);
+                    e.currentTarget.innerHTML = originalHtml;
+                }
             });
         });
     }
@@ -172,7 +195,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Review Translation Modal Logic ---
     const reviewTranslateModal = document.getElementById('reviewTranslateModal');
     const closeReviewTranslateModalBtn = document.getElementById('closeReviewTranslateModal');
     const reviewTranslateForm = document.getElementById('reviewTranslateForm');
@@ -181,68 +203,51 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('translateReviewId').value = review.id;
         document.getElementById('originalReviewName').textContent = review.name;
         document.getElementById('originalReviewComment').textContent = `"${review.comment}"`;
-        
         document.getElementById('translateNameAr').value = review.name_ar || '';
         document.getElementById('translateCommentAr').value = review.comment_ar || '';
-        
         document.getElementById('translateNameEn').value = review.name_en || '';
         document.getElementById('translateCommentEn').value = review.comment_en || '';
-        
         document.getElementById('translateNameTr').value = review.name_tr || '';
         document.getElementById('translateCommentTr').value = review.comment_tr || '';
-        
         reviewTranslateModal.style.display = 'flex';
     }
 
-    if(closeReviewTranslateModalBtn) {
-        closeReviewTranslateModalBtn.addEventListener('click', () => {
+    closeReviewTranslateModalBtn?.addEventListener('click', () => { reviewTranslateModal.style.display = 'none'; });
+
+    reviewTranslateForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('saveReviewTranslateBtn');
+        const originalHtml = btn.innerHTML;
+        try {
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.disabled = true;
+            const id = document.getElementById('translateReviewId').value;
+            const translations = {
+                name_ar: document.getElementById('translateNameAr').value,
+                comment_ar: document.getElementById('translateCommentAr').value,
+                name_en: document.getElementById('translateNameEn').value,
+                comment_en: document.getElementById('translateCommentEn').value,
+                name_tr: document.getElementById('translateNameTr').value,
+                comment_tr: document.getElementById('translateCommentTr').value,
+            };
+            await updateReviewTranslations(id, translations);
             reviewTranslateModal.style.display = 'none';
-        });
-    }
-
-    if(reviewTranslateForm) {
-        reviewTranslateForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('saveReviewTranslateBtn');
-            const originalHtml = btn.innerHTML;
-            
-            try {
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
-                btn.disabled = true;
-                
-                const id = document.getElementById('translateReviewId').value;
-                const translations = {
-                    name_ar: document.getElementById('translateNameAr').value,
-                    comment_ar: document.getElementById('translateCommentAr').value,
-                    name_en: document.getElementById('translateNameEn').value,
-                    comment_en: document.getElementById('translateCommentEn').value,
-                    name_tr: document.getElementById('translateNameTr').value,
-                    comment_tr: document.getElementById('translateCommentTr').value
-                };
-                
-                // Clean up empty fields
-                Object.keys(translations).forEach(k => {
-                    if(!translations[k]) delete translations[k];
-                });
-                
-                await updateReviewTranslations(id, translations);
-                
-                reviewTranslateModal.style.display = 'none';
-                await loadReviews(); // Refresh the list to get new data
-            } catch(error) {
-                console.error("Error updating translations", error);
-                alert("حدث خطأ أثناء حفظ الترجمة");
-            } finally {
-                btn.innerHTML = originalHtml;
-                btn.disabled = false;
-            }
-        });
-    }
+            await loadReviews();
+        } catch {
+            alert('حدث خطأ أثناء حفظ الترجمة');
+        } finally {
+            btn.innerHTML = originalHtml;
+            btn.disabled = false;
+        }
+    });
 
     // ==========================================
-    // PROJECTS MANAGEMENT
+    // PROJECTS MANAGEMENT + DIRECT IMAGE UPLOAD
     // ==========================================
-    
+    const projectsGrid = document.getElementById('projectsGrid');
+    const projectModal = document.getElementById('projectModal');
+    const projectForm = document.getElementById('projectForm');
+
     async function loadProjects() {
         try {
             const apiProjects = await getProjects();
@@ -250,27 +255,24 @@ document.addEventListener('DOMContentLoaded', () => {
             const merged = [...apiProjects];
 
             localProjects.forEach(localP => {
-                const exists = merged.some(mp => 
+                const exists = merged.some(mp =>
                     (mp.title && localP.title && mp.title.trim() === localP.title.trim()) ||
                     (mp.link && localP.link && localP.link !== '#' && mp.link === localP.link)
                 );
-                if (!exists) {
-                    merged.push({ ...localP, isLocalOnly: true });
-                }
+                if (!exists) merged.push({ ...localP, isLocalOnly: true });
             });
 
             allProjects = merged;
             renderProjects();
             updateDashboardStats();
-        } catch (error) {
-            console.error("Failed to load projects:", error);
+        } catch {
             projectsGrid.innerHTML = `<p style="color:#ff5f56;">خطأ في جلب المشاريع.</p>`;
         }
     }
 
     function renderProjects() {
         projectsGrid.innerHTML = '';
-        if(allProjects.length === 0) {
+        if (allProjects.length === 0) {
             projectsGrid.innerHTML = '<p style="color:var(--text-muted); grid-column: 1/-1;">لا توجد مشاريع مضافة بعد.</p>';
             return;
         }
@@ -280,21 +282,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const safeTitle = escapeHTML(project.title);
             const safeCat = escapeHTML(project.category || 'عام');
             const safeImage = escapeHTML(sanitizeURL(project.image, 'images/logo.png'));
-            const safeTech = Array.isArray(project.technologies)
-                ? project.technologies.map(t => escapeHTML(t)).join(', ')
-                : '';
+            const safeTech = Array.isArray(project.technologies) ? project.technologies.map(t => escapeHTML(t)).join(', ') : '';
             const localBadge = project.isLocalOnly
-                ? '<span style="font-size:0.75rem; background:rgba(255,193,7,0.2); color:#ffc107; padding:2px 8px; border-radius:10px; margin-right:6px;">محلي</span>'
+                ? '<span style="font-size:0.72rem; background:rgba(255,193,7,0.2); color:#ffc107; padding:2px 8px; border-radius:10px; margin-right:6px;">محلي</span>'
                 : '';
 
             const card = document.createElement('div');
             card.className = 'project-card';
             card.innerHTML = `
-                <img src="${safeImage}" class="project-img" alt="${safeTitle}">
+                <img src="${safeImage}" class="project-img" alt="${safeTitle}" loading="lazy">
                 <div class="project-info">
                     <div class="project-cat">${safeCat} ${localBadge}</div>
-                    <h3 style="color:#fff; margin-bottom:10px;">${safeTitle}</h3>
-                    <p style="color:var(--text-muted); font-size:0.9rem;">${safeTech}</p>
+                    <h3 style="color:#fff; margin:0 0 8px; font-size:1.1rem;">${safeTitle}</h3>
+                    <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">${safeTech}</p>
                 </div>
                 <div class="project-actions">
                     <button class="btn-sm btn-edit edit-project-btn" data-id="${safeId}" style="flex:1;"><i class="fa-solid fa-pen"></i> تعديل</button>
@@ -304,42 +304,36 @@ document.addEventListener('DOMContentLoaded', () => {
             projectsGrid.appendChild(card);
         });
 
-        document.querySelectorAll('.edit-project-btn').forEach(btn => {
+        projectsGrid.querySelectorAll('.edit-project-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const id = e.currentTarget.getAttribute('data-id');
-                const project = allProjects.find(p => String(p.id) === String(id));
-                if(project) openProjectModal(project);
+                const proj = allProjects.find(p => String(p.id) === String(id));
+                if (proj) openProjectModal(proj);
             });
         });
 
-        document.querySelectorAll('.delete-project-btn').forEach(btn => {
+        projectsGrid.querySelectorAll('.delete-project-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 const id = e.currentTarget.getAttribute('data-id');
-                if(confirm('تحذير: سيتم حذف هذا المشروع نهائياً. هل أنت متأكد؟')) {
+                if (confirm('تحذير: سيتم حذف هذا المشروع نهائياً. هل أنت متأكد؟')) {
                     try {
-                        const originalHtml = e.currentTarget.innerHTML;
                         e.currentTarget.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
                         await deleteProject(id);
                         await loadProjects();
-                    } catch(err) { alert('خطأ في الحذف: ' + err.message); }
+                    } catch (err) { alert('خطأ في الحذف: ' + err.message); }
                 }
             });
         });
     }
 
-    // Modal Handling
-    document.getElementById('openAddProjectModal').addEventListener('click', () => {
-        openProjectModal(null);
-    });
-
-    document.getElementById('closeProjectModal').addEventListener('click', () => {
-        projectModal.style.display = 'none';
-    });
+    document.getElementById('openAddProjectModal')?.addEventListener('click', () => openProjectModal(null));
+    document.getElementById('closeProjectModal')?.addEventListener('click', () => { projectModal.style.display = 'none'; });
 
     function openProjectModal(project = null) {
         projectForm.reset();
         document.getElementById('imagePreview').style.display = 'none';
-        
+        document.getElementById('uploadStatusText').textContent = 'PNG, JPG, WEBP, GIF — الحد الأقصى 5MB';
+
         if (project) {
             document.getElementById('projectModalTitle').textContent = project.isLocalOnly ? 'استيراد وتعديل المشروع المحلي' : 'تعديل المشروع';
             document.getElementById('projectId').value = project.isLocalOnly ? '' : project.id;
@@ -350,43 +344,55 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('pYear').value = project.year || '';
             document.getElementById('pType').value = project.type || '';
             document.getElementById('pCategory').value = project.category || '';
-            document.getElementById('pTech').value = project.technologies ? project.technologies.join(', ') : '';
+            document.getElementById('pTech').value = Array.isArray(project.technologies) ? project.technologies.join(', ') : '';
             document.getElementById('pDescAr').value = project.description || '';
             document.getElementById('pDescEn').value = project.description_en || '';
             document.getElementById('pDescTr').value = project.description_tr || '';
-            
-            if(project.image) {
+
+            if (project.image) {
                 document.getElementById('pImageUrl').value = project.image;
-                const imgPreview = document.querySelector('#imagePreview img');
-                imgPreview.src = sanitizeURL(project.image, 'images/logo.png');
+                document.querySelector('#imagePreview img').src = sanitizeURL(project.image, 'images/logo.png');
                 document.getElementById('imagePreview').style.display = 'block';
             }
         } else {
             document.getElementById('projectModalTitle').textContent = 'إضافة مشروع جديد';
             document.getElementById('projectId').value = '';
-            document.getElementById('pType').value = '';
-            document.getElementById('pDescTr').value = '';
-            document.getElementById('pImageUrl').value = '';
         }
-        
         projectModal.style.display = 'flex';
     }
 
-    // Dynamic Image Preview when typing URL
-    document.getElementById('pImageUrl').addEventListener('input', (e) => {
+    // Direct Image Upload from Device
+    document.getElementById('pImageFile')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const statusEl = document.getElementById('uploadStatusText');
+        try {
+            statusEl.textContent = 'جاري رفع الصورة إلى السيرفر...';
+            statusEl.style.color = 'var(--primary, #06c4ce)';
+            const uploadedPath = await uploadProjectImage(file);
+            document.getElementById('pImageUrl').value = uploadedPath;
+            document.querySelector('#imagePreview img').src = uploadedPath;
+            document.getElementById('imagePreview').style.display = 'block';
+            statusEl.textContent = '✅ تم رفع الصورة بنجاح: ' + uploadedPath;
+            statusEl.style.color = '#4ade80';
+        } catch (err) {
+            statusEl.textContent = '❌ فشل رفع الصورة: ' + err.message;
+            statusEl.style.color = '#f87171';
+        }
+    });
+
+    document.getElementById('pImageUrl')?.addEventListener('input', (e) => {
         const url = e.target.value;
         const preview = document.getElementById('imagePreview');
-        const img = preview.querySelector('img');
         if (url) {
-            img.src = url;
+            preview.querySelector('img').src = sanitizeURL(url, 'images/logo.png');
             preview.style.display = 'block';
         } else {
             preview.style.display = 'none';
         }
     });
 
-    // Form Submit (Add / Edit)
-    projectForm.addEventListener('submit', async (e) => {
+    projectForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById('saveProjectBtn');
         const originalText = submitBtn.innerHTML;
@@ -395,8 +401,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const id = document.getElementById('projectId').value;
-            const imageUrl = document.getElementById('pImageUrl').value;
-
             const projectData = {
                 title: document.getElementById('pTitleAr').value.trim(),
                 title_en: document.getElementById('pTitleEn').value.trim(),
@@ -405,77 +409,56 @@ document.addEventListener('DOMContentLoaded', () => {
                 year: document.getElementById('pYear').value.trim(),
                 type: document.getElementById('pType').value.trim(),
                 category: document.getElementById('pCategory').value.trim(),
-                technologies: document.getElementById('pTech').value.split(',').map(t => t.trim()).filter(t => t),
+                technologies: document.getElementById('pTech').value.split(',').map(t => t.trim()).filter(Boolean),
                 description: document.getElementById('pDescAr').value.trim(),
                 description_en: document.getElementById('pDescEn').value.trim(),
                 description_tr: document.getElementById('pDescTr').value.trim(),
-                image: sanitizeURL(imageUrl, 'images/logo.png')
+                image: sanitizeURL(document.getElementById('pImageUrl').value, 'images/logo.png'),
             };
 
-            if (id) {
-                await updateProject(id, projectData);
-            } else {
-                await addProject(projectData);
-            }
+            if (id) await updateProject(id, projectData);
+            else await addProject(projectData);
 
             projectModal.style.display = 'none';
             await loadProjects();
-            
-        } catch (error) {
-            console.error("Save error:", error);
-            alert("حدث خطأ أثناء حفظ المشروع.");
+        } catch (err) {
+            alert('حدث خطأ أثناء حفظ المشروع: ' + err.message);
         } finally {
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
         }
     });
 
-    // Migration Logic
-    const migrateBtn = document.getElementById('migrateProjectsBtn');
-    if (migrateBtn) {
-        migrateBtn.addEventListener('click', async () => {
-            if (!window.portfolioProjects || window.portfolioProjects.length === 0) {
-                alert('لا توجد مشاريع قديمة لاستيرادها، أو لم يتم تحميل ملف projects.js.');
-                return;
-            }
-            if (!confirm('هل تريد فعلاً استيراد ' + window.portfolioProjects.length + ' مشروع إلى قاعدة البيانات؟ (ستظهر المشاريع المكررة إذا قمت بذلك مسبقاً)')) {
-                return;
-            }
-            
-            const originalText = migrateBtn.innerHTML;
-            migrateBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الاستيراد...';
-            migrateBtn.disabled = true;
-            
-            try {
-                let count = 0;
-                for (const p of window.portfolioProjects) {
+    document.getElementById('migrateProjectsBtn')?.addEventListener('click', async () => {
+        const btn = document.getElementById('migrateProjectsBtn');
+        if (!window.portfolioProjects?.length) return alert('لا توجد مشاريع محلية.');
+        if (!confirm('هل تريد استيراد المشاريع المحلية غير الموجودة في قاعدة البيانات؟')) return;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الاستيراد...';
+        btn.disabled = true;
+        try {
+            let count = 0;
+            for (const p of window.portfolioProjects) {
+                const exists = allProjects.some(ap => !ap.isLocalOnly && ap.title === p.title);
+                if (!exists) {
                     await addProject({
-                        title: p.title || '',
-                        title_en: p.title_en || '',
-                        title_tr: p.title_tr || '',
-                        description: p.description || '',
-                        description_en: p.description_en || '',
-                        description_tr: p.description_tr || '',
-                        category: p.category || '',
-                        year: p.year || '',
-                        type: p.type || '',
-                        image: p.image || '',
-                        technologies: p.technologies || [],
-                        link: p.link || ''
+                        title: p.title || '', title_en: p.title_en || '', title_tr: p.title_tr || '',
+                        description: p.description || '', description_en: p.description_en || '', description_tr: p.description_tr || '',
+                        category: p.category || '', year: p.year || '', type: p.type || '',
+                        image: p.image || '', technologies: p.technologies || [], link: p.link || '#'
                     });
                     count++;
                 }
-                alert('تم استيراد ' + count + ' مشروع بنجاح!');
-                await loadProjects();
-            } catch (err) {
-                console.error("Migration error:", err);
-                alert("حدث خطأ أثناء الاستيراد.");
-            } finally {
-                migrateBtn.innerHTML = originalText;
-                migrateBtn.disabled = false;
             }
-        });
-    }
+            alert(`تم استيراد ${count} مشروع بنجاح!`);
+            await loadProjects();
+        } catch {
+            alert('حدث خطأ أثناء الاستيراد.');
+        } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    });
 
     // ==========================================
     // INQUIRIES MANAGEMENT
@@ -485,35 +468,35 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadInquiries() {
         if (!inquiriesContainer) return;
         try {
-            const inquiries = await getAdminInquiries();
-            renderInquiries(inquiries);
-        } catch (err) {
+            allInquiries = await getAdminInquiries();
+            renderInquiries();
+            updateDashboardStats();
+        } catch {
             inquiriesContainer.innerHTML = `<p style="color:#ff5f56;">خطأ في جلب طلبات العملاء.</p>`;
         }
     }
 
-    function renderInquiries(inquiries) {
-        if (!inquiriesContainer) return;
+    function renderInquiries() {
         inquiriesContainer.innerHTML = '';
-        if (!inquiries || inquiries.length === 0) {
+        if (!allInquiries.length) {
             inquiriesContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:40px;">لا توجد طلبات حالياً.</p>`;
             return;
         }
-        inquiries.forEach(inq => {
+        allInquiries.forEach(inq => {
             const card = document.createElement('div');
             card.className = 'review-card';
             const dateStr = inq.created_at ? new Date(inq.created_at).toLocaleDateString('ar-EG') : '';
             card.innerHTML = `
                 <div style="flex:1;">
                     <span class="status-badge status-${inq.status === 'won' ? 'approved' : 'pending'}">${escapeHTML(inq.status)}</span>
-                    <span style="font-size:0.8rem; color:var(--primary); margin-right:8px;">${escapeHTML(inq.service)} ${inq.budget ? '• ' + escapeHTML(inq.budget) : ''}</span>
-                    <h3 style="color:#fff; margin-bottom:4px;">${escapeHTML(inq.name)} ${inq.company ? `(${escapeHTML(inq.company)})` : ''}</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:8px;">${escapeHTML(inq.email)} ${inq.phone ? '• ' + escapeHTML(inq.phone) : ''} • ${escapeHTML(dateStr)}</p>
-                    <p style="color:#ddd; font-size:0.92rem; white-space:pre-line;">${escapeHTML(inq.message)}</p>
+                    <span style="font-size:0.82rem; color:var(--primary,#06c4ce); margin-right:8px;">${escapeHTML(inq.service)} ${inq.budget ? '• ' + escapeHTML(inq.budget) : ''}</span>
+                    <h3 style="color:#fff; margin:0 0 4px;">${escapeHTML(inq.name)} ${inq.company ? `(${escapeHTML(inq.company)})` : ''}</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0 0 8px;">${escapeHTML(inq.email)} ${inq.phone ? '• ' + escapeHTML(inq.phone) : ''} • ${escapeHTML(dateStr)}</p>
+                    <p style="color:#ddd; font-size:0.92rem; white-space:pre-line; margin:0;">${escapeHTML(inq.message)}</p>
                 </div>
-                <div style="display:flex; flex-direction:column; gap:6px; min-width:130px;">
+                <div style="min-width:140px;">
                     <select class="form-input inquiry-status-select" data-id="${escapeHTML(String(inq.id))}">
-                        <option value="new" ${inq.status === 'new' ? 'selected' : ''}>جديد (new)</option>
+                        <option value="new" ${inq.status === 'new' ? 'selected' : ''}>جديد</option>
                         <option value="contacted" ${inq.status === 'contacted' ? 'selected' : ''}>تم التواصل</option>
                         <option value="quoted" ${inq.status === 'quoted' ? 'selected' : ''}>تم إرسال عرض</option>
                         <option value="won" ${inq.status === 'won' ? 'selected' : ''}>مكتمل / مقبول</option>
@@ -524,17 +507,158 @@ document.addEventListener('DOMContentLoaded', () => {
             inquiriesContainer.appendChild(card);
         });
 
-        document.querySelectorAll('.inquiry-status-select').forEach(sel => {
+        inquiriesContainer.querySelectorAll('.inquiry-status-select').forEach(sel => {
             sel.addEventListener('change', async (e) => {
-                const id = e.currentTarget.getAttribute('data-id');
-                const status = e.currentTarget.value;
                 try {
-                    await updateInquiryStatus(id, status);
-                } catch (err) {
-                    alert('خطأ في تحديث حالة الطلب: ' + err.message);
-                }
+                    await updateInquiryStatus(e.currentTarget.getAttribute('data-id'), e.currentTarget.value);
+                    await loadInquiries();
+                } catch (err) { alert('خطأ: ' + err.message); }
             });
         });
     }
 
+    // ==========================================
+    // CLIENTS CRM
+    // ==========================================
+    const clientsContainer = document.getElementById('clientsContainer');
+    const clientModal = document.getElementById('clientModal');
+    const clientForm = document.getElementById('clientForm');
+
+    async function loadClients() {
+        if (!clientsContainer) return;
+        try {
+            const clients = await getAdminClients();
+            clientsContainer.innerHTML = '';
+            if (!clients.length) {
+                clientsContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:40px;">لا يوجد عملاء مسجلون بعد.</p>`;
+                return;
+            }
+            clients.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <div style="flex:1;">
+                        <h3 style="color:#fff; margin:0 0 4px;">${escapeHTML(c.name)} ${c.company ? `<span style="color:var(--primary,#06c4ce);font-size:0.88rem;">(${escapeHTML(c.company)})</span>` : ''}</h3>
+                        <p style="color:var(--text-muted); font-size:0.85rem; margin:0 0 6px;">${escapeHTML(c.email || '—')} • ${escapeHTML(c.phone || '—')} • ${escapeHTML(c.country || '—')}</p>
+                        ${c.notes ? `<p style="color:#ccc; font-size:0.88rem; margin:0;">${escapeHTML(c.notes)}</p>` : ''}
+                    </div>
+                    <button class="btn-sm btn-delete delete-client-btn" data-id="${escapeHTML(String(c.id))}"><i class="fa-solid fa-trash"></i> حذف</button>
+                `;
+                clientsContainer.appendChild(card);
+            });
+            clientsContainer.querySelectorAll('.delete-client-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    if (!confirm('حذف العميل؟')) return;
+                    await deleteAdminClient(e.currentTarget.getAttribute('data-id'));
+                    await loadClients();
+                });
+            });
+        } catch {
+            clientsContainer.innerHTML = `<p style="color:#ff5f56;">خطأ في جلب العملاء.</p>`;
+        }
+    }
+
+    document.getElementById('openAddClientModal')?.addEventListener('click', () => {
+        clientForm.reset();
+        clientModal.style.display = 'flex';
+    });
+    document.getElementById('closeClientModal')?.addEventListener('click', () => { clientModal.style.display = 'none'; });
+
+    clientForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+            await createAdminClient({
+                name: document.getElementById('cName').value.trim(),
+                company: document.getElementById('cCompany').value.trim(),
+                email: document.getElementById('cEmail').value.trim(),
+                phone: document.getElementById('cPhone').value.trim(),
+                country: document.getElementById('cCountry').value.trim(),
+                notes: document.getElementById('cNotes').value.trim(),
+            });
+            clientModal.style.display = 'none';
+            await loadClients();
+        } catch (err) {
+            alert('خطأ: ' + err.message);
+        }
+    });
+
+    // ==========================================
+    // SITE SETTINGS (FULL SITE CONTROL)
+    // ==========================================
+    const siteSettingsForm = document.getElementById('siteSettingsForm');
+
+    async function loadSiteSettings() {
+        if (!siteSettingsForm) return;
+        try {
+            const s = await getAdminSettings();
+            document.getElementById('setSiteName').value = s.site_name || 'DevNaji';
+            document.getElementById('setHeroAvailable').value = s.hero_available || 'true';
+            document.getElementById('setContactEmail').value = s.contact_email || '';
+            document.getElementById('setNotifyEmail').value = s.notify_email || '';
+            document.getElementById('setWhatsapp').value = s.whatsapp_number || '';
+            document.getElementById('setGithub').value = s.github_url || '';
+            document.getElementById('setLinkedin').value = s.linkedin_url || '';
+            document.getElementById('setTwitter').value = s.twitter_url || '';
+            document.getElementById('setInstagram').value = s.instagram_url || '';
+            document.getElementById('setFacebook').value = s.facebook_url || '';
+            document.getElementById('setStatSatisfaction').value = s.stat_satisfaction || '98';
+            document.getElementById('setStatProjects').value = s.stat_projects || '10';
+            document.getElementById('setStatExperience').value = s.stat_experience || '5';
+        } catch {
+            // Settings table may not exist yet if 002 migration hasn't run
+        }
+    }
+
+    siteSettingsForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('saveSettingsBtn');
+        const msgEl = document.getElementById('settingsSaveMsg');
+        btn.disabled = true;
+        msgEl.textContent = '';
+        try {
+            await updateAdminSettings({
+                site_name: document.getElementById('setSiteName').value.trim(),
+                hero_available: document.getElementById('setHeroAvailable').value,
+                contact_email: document.getElementById('setContactEmail').value.trim(),
+                notify_email: document.getElementById('setNotifyEmail').value.trim(),
+                whatsapp_number: document.getElementById('setWhatsapp').value.trim(),
+                github_url: document.getElementById('setGithub').value.trim(),
+                linkedin_url: document.getElementById('setLinkedin').value.trim(),
+                twitter_url: document.getElementById('setTwitter').value.trim(),
+                instagram_url: document.getElementById('setInstagram').value.trim(),
+                facebook_url: document.getElementById('setFacebook').value.trim(),
+                stat_satisfaction: document.getElementById('setStatSatisfaction').value,
+                stat_projects: document.getElementById('setStatProjects').value,
+                stat_experience: document.getElementById('setStatExperience').value,
+            });
+            msgEl.textContent = '✅ تم حفظ إعدادات الموقع بنجاح!';
+        } catch (err) {
+            alert('خطأ في حفظ الإعدادات: ' + err.message);
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    // ==========================================
+    // AUDIT LOGS
+    // ==========================================
+    const auditLogsContainer = document.getElementById('auditLogsContainer');
+    async function loadAuditLogs() {
+        if (!auditLogsContainer) return;
+        try {
+            const logs = await getAdminAuditLogs(30);
+            if (!logs.length) {
+                auditLogsContainer.innerHTML = '<p style="color:var(--text-muted);">لا توجد سجلات بعد.</p>';
+                return;
+            }
+            auditLogsContainer.innerHTML = logs.map(l => `
+                <div style="padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.88rem;">
+                    <span><strong style="color:var(--primary,#06c4ce);">${escapeHTML(l.action)}</strong> — ${escapeHTML(l.entity_type)} ${l.entity_id ? '#' + escapeHTML(String(l.entity_id)) : ''}</span>
+                    <span style="color:var(--text-muted);">${escapeHTML(l.user_email || 'system')} • ${escapeHTML(l.ip_address || '')} • ${new Date(l.created_at).toLocaleString('ar-EG')}</span>
+                </div>
+            `).join('');
+        } catch {
+            auditLogsContainer.innerHTML = '<p style="color:var(--text-muted);">يتطلب صلاحية المدير لعرض السجلات.</p>';
+        }
+    }
 });
