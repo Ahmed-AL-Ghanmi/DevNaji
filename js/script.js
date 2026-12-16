@@ -1,16 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- V13 Elite Splash Screen Fadeout --- */
+    /* --- V13 Elite Splash Screen Fadeout (Optimized: no artificial LCP block) --- */
     const hidePreloader = () => {
         const preloader = document.querySelector('.preloader');
         if (preloader && preloader.style.display !== 'none') {
             preloader.classList.add('fade-out');
-            setTimeout(() => preloader.style.display = 'none', 800);
+            setTimeout(() => { preloader.style.display = 'none'; }, 350);
         }
     };
-    // Custom preloader delay: shorter on mobile for snappiness, full on desktop for premium feel
-    const preloaderDelay = window.matchMedia('(max-width: 768px)').matches ? 1500 : 3000;
-    setTimeout(hidePreloader, preloaderDelay);
+    requestAnimationFrame(hidePreloader);
 
     /* --- V16 Hamburger Menu logic --- */
     const hamburger = document.querySelector('.hamburger');
@@ -141,9 +139,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const progressBar = document.querySelector('.top-scroll-progress');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
     const scrollRingFill = document.getElementById('scrollRingFill');
+    const mobileBottomNav = document.querySelector('.mobile-bottom-nav');
 
     window.addEventListener('scroll', () => {
         const scrollY = window.scrollY;
+        
         // Header
         if (header) {
             if (scrollY > 50) header.classList.add('scrolled');
@@ -196,16 +196,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const cursorDot = document.querySelector('.cursor-dot');
     const cursorOutline = document.querySelector('.cursor-outline');
     if (cursorDot && cursorOutline && window.matchMedia('(min-width: 1025px)').matches) {
+        let cursorX = 0, cursorY = 0;
+        let isCursorMoving = false;
         window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-            cursorDot.style.left = `${posX}px`;
-            cursorDot.style.top = `${posY}px`;
-            // Subtle delay
-            setTimeout(() => {
-                cursorOutline.style.left = `${posX}px`;
-                cursorOutline.style.top = `${posY}px`;
-            }, 50);
+            cursorX = e.clientX;
+            cursorY = e.clientY;
+            if (!isCursorMoving) {
+                requestAnimationFrame(() => {
+                    cursorDot.style.left = `${cursorX}px`;
+                    cursorDot.style.top = `${cursorY}px`;
+                    // Subtle delay
+                    setTimeout(() => {
+                        cursorOutline.style.left = `${cursorX}px`;
+                        cursorOutline.style.top = `${cursorY}px`;
+                    }, 50);
+                    isCursorMoving = false;
+                });
+                isCursorMoving = true;
+            }
         });
 
         const hoverElements = document.querySelectorAll('a, button, .magnetic-item, .filter-btn');
@@ -217,15 +225,25 @@ document.addEventListener('DOMContentLoaded', () => {
         // Global Magnetic Button Physics
         const magneticElements = document.querySelectorAll('.magnetic-item');
         magneticElements.forEach(item => {
+            let isMagneticMoving = false;
+            let magX = 0, magY = 0;
             item.addEventListener('mousemove', (e) => {
                 const rect = item.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                // Add physical spring damping
-                item.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px) scale(1.05)`;
+                magX = e.clientX - rect.left - rect.width / 2;
+                magY = e.clientY - rect.top - rect.height / 2;
+                if (!isMagneticMoving) {
+                    requestAnimationFrame(() => {
+                        // Add physical spring damping
+                        item.style.transform = `translate(${magX * 0.4}px, ${magY * 0.4}px) scale(1.05)`;
+                        item.style.willChange = 'transform';
+                        isMagneticMoving = false;
+                    });
+                    isMagneticMoving = true;
+                }
             });
             item.addEventListener('mouseleave', () => {
                 item.style.transform = `translate(0px, 0px) scale(1)`;
+                item.style.willChange = 'auto';
             });
         });
     }
@@ -252,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* --- V7 Apple-Style Staggered Blur Reveals --- */
-    const revealElements = document.querySelectorAll('.reveal');
+    const revealElements = document.querySelectorAll('.reveal, .stagger-reveal');
     const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
     const revealOnScroll = new IntersectionObserver(function(entries, observer) {
         entries.forEach(entry => {
@@ -321,23 +339,58 @@ document.addEventListener('DOMContentLoaded', () => {
         filterIndicator.style.left = `${btn.offsetLeft}px`;
     }
 
+    function escapeHTML(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeURL(url, fallback = '#') {
+        if (!url || typeof url !== 'string') return fallback;
+        const trimmed = url.trim();
+        if (trimmed === '#' || trimmed.startsWith('/') || trimmed.startsWith('images/')) {
+            return trimmed;
+        }
+        try {
+            const parsed = new URL(trimmed, window.location.origin);
+            if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                return trimmed;
+            }
+        } catch (e) {
+            return fallback;
+        }
+        return fallback;
+    }
+
     function renderProjects() {
         if (!gridContainer) return;
         gridContainer.innerHTML = '';
         
         allProjects.forEach(proj => {
-            const techHTML = proj.technologies.map(t => `<span>${t}</span>`).join('');
-            const title = proj['title_' + currentLang] || proj.title;
-            const desc = proj['description_' + currentLang] || proj.description;
+            const techs = Array.isArray(proj.technologies) ? proj.technologies : [];
+            const techHTML = techs.map(t => `<span>${escapeHTML(t)}</span>`).join('');
+            const title = escapeHTML(proj['title_' + currentLang] || proj.title);
+            const desc = escapeHTML(proj['description_' + currentLang] || proj.description);
+            const safeCat = escapeHTML(proj.category || '');
+            const safeYear = escapeHTML(proj.year || '');
+            const safeType = escapeHTML(proj.type || 'Web Platform');
+            const safeImg = escapeHTML(sanitizeURL(proj.image, 'images/logo.png'));
+            const safeLink = escapeHTML(sanitizeURL(proj.link, '#'));
+            const linkAttrs = safeLink !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '';
+
             const cardHTML = `
-                <div class="project-bento-card mix-item glass-card tilt-card" data-category="${proj.category}" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
+                <div class="project-bento-card mix-item glass-card tilt-card" data-category="${safeCat}" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
                     <div class="project-img">
-                        <div class="img-bg" style="background-image: url('${proj.image}');"></div>
-                        <div class="project-overlay"><a href="${proj.link || '#'}" class="circle-btn magnetic-item"><i class="fa-solid fa-arrow-left"></i></a></div>
+                        <div class="img-bg" style="background-image: url('${safeImg}');"></div>
+                        <div class="project-overlay"><a href="${safeLink}" ${linkAttrs} aria-label="${title}" class="circle-btn magnetic-item"><i class="fa-solid fa-arrow-left"></i></a></div>
                     </div>
                     <div class="project-info">
                         <div class="project-meta en-font">
-                            <span>${proj.year}</span> <span class="dot">•</span> <span>${proj.type}</span>
+                            <span>${safeYear}</span> <span class="dot">•</span> <span>${safeType}</span>
                         </div>
                         <h3 class="project-title">${title}</h3>
                         <p class="project-desc">${desc}</p>
@@ -547,6 +600,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ── Social Action Sheet Swipe to Dismiss ──
+    const actionSheet = document.getElementById('socialActionSheet');
+    const sheetContent = actionSheet ? actionSheet.querySelector('.sheet-content') : null;
+    if (actionSheet && sheetContent) {
+        let startY = 0;
+        let currentY = 0;
+        let isDragging = false;
+
+        sheetContent.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+            isDragging = true;
+            sheetContent.style.transition = 'none'; // remove animation for smooth drag
+        }, { passive: true });
+
+        sheetContent.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentY = e.touches[0].clientY;
+            const deltaY = currentY - startY;
+
+            // Only allow dragging downwards
+            if (deltaY > 0) {
+                sheetContent.style.transform = `translateY(${deltaY}px)`;
+            }
+        }, { passive: true });
+
+        sheetContent.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            sheetContent.style.transition = ''; // restore CSS transition
+
+            const deltaY = currentY - startY;
+            // If swiped down more than 80px, dismiss
+            if (deltaY > 80) {
+                actionSheet.classList.remove('active');
+            }
+            // Reset transform so CSS takes over (either closing or snapping back)
+            sheetContent.style.transform = '';
+            currentY = startY; // reset
+        });
+
+        // Add swipe support to the overlay too
+        const overlay = actionSheet.querySelector('.sheet-overlay');
+        if(overlay) {
+            overlay.addEventListener('click', () => {
+                actionSheet.classList.remove('active');
+            });
+        }
+    }
+
 });
 
 /**
@@ -571,12 +673,23 @@ const CONTACT_EMAIL   = 'hello@devnaji.com';
 window.handleContactForm = function(e) {
     e.preventDefault();
 
-    const name   = document.getElementById('form-name').value.trim();
-    const email  = document.getElementById('form-email').value.trim();
-    const phone  = (document.getElementById('form-phone')?.value || '').trim();
-    const type   = document.getElementById('form-type').value;
-    const msg    = document.getElementById('form-msg').value.trim();
-    const method = document.querySelector('input[name="contact_method"]:checked').value;
+    // Honeypot anti-spam check
+    const honeypot = (document.getElementById('form-website')?.value || '').trim();
+    if (honeypot) {
+        document.getElementById('contactForm').reset();
+        return;
+    }
+
+    const name     = document.getElementById('form-name').value.trim();
+    const email    = document.getElementById('form-email').value.trim();
+    const phone    = (document.getElementById('form-phone')?.value || '').trim();
+    const company  = (document.getElementById('form-company')?.value || '').trim();
+    const type     = document.getElementById('form-type').value;
+    const budget   = (document.getElementById('form-budget')?.value || '').trim();
+    const timeline = (document.getElementById('form-timeline')?.value || '').trim();
+    const prefLang = (document.getElementById('form-lang')?.value || '').trim();
+    const msg      = document.getElementById('form-msg').value.trim();
+    const method   = document.querySelector('input[name="contact_method"]:checked').value;
 
     const lang = localStorage.getItem('selectedLang') || 'ar';
     const t = (window.translations && window.translations[lang]) || {};
@@ -626,36 +739,67 @@ window.handleContactForm = function(e) {
         return;
     }
 
-    fetch('https://api.web3forms.com/submit', {
+    const apiBase = (window.DEVNAJI_API_BASE || '/api/v1');
+    fetch(`${apiBase}/inquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-            access_key:   WEB3FORMS_KEY,
-            name:         name,
-            email:        email,
-            phone:        phone || '—',
-            project_type: type,
-            message:      msg,
-            subject:      `[ DevNaji ] طلب مشروع جديد — ${type} — من ${name}`,
-            from_name:    'DevNaji Portfolio',
-            redirect:     false,
+            name,
+            email,
+            phone: phone || null,
+            company: company || null,
+            service: type,
+            budget: budget || null,
+            timeline: timeline || null,
+            preferred_language: prefLang || lang,
+            preferred_method: method,
+            message: msg,
+            source: 'quotation_form',
         })
     })
-    .then(res => res.json())
-    .then(data => {
-        if (data.success) {
+    .then(res => res.json().then(data => ({ ok: res.ok, data })))
+    .then(({ ok, data }) => {
+        if (ok && data.success) {
             showSuccess();
-        } else {
-            throw new Error(data.message || 'فشل الإرسال');
+            return;
         }
+        throw new Error(data.error || 'Backend unavailable');
     })
-    .catch(err => {
-        console.error('Web3Forms error:', err);
-        // Fallback: open email client
-        const subject = encodeURIComponent(`[ DevNaji ] طلب مشروع من ${name}`);
-        const body    = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone || '—'}\nنوع المشروع: ${type}\n\n${msg}`);
-        window.open(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`, '_blank');
-        showSuccess();
+    .catch(() => {
+        // Fallback: Web3Forms if backend is not running in static preview
+        if (WEB3FORMS_KEY === 'YOUR_ACCESS_KEY_HERE') {
+            const subject = encodeURIComponent(`[ DevNaji ] طلب مشروع من ${name}`);
+            const body    = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone || '—'}\nنوع المشروع: ${type}\n\n${msg}`);
+            window.open(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+            showSuccess();
+            return;
+        }
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                access_key:   WEB3FORMS_KEY,
+                name:         name,
+                email:        email,
+                phone:        phone || '—',
+                project_type: type,
+                message:      msg,
+                subject:      `[ DevNaji ] طلب مشروع جديد — ${type} — من ${name}`,
+                from_name:    'DevNaji Portfolio',
+                redirect:     false,
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) showSuccess();
+            else throw new Error(data.message || 'فشل الإرسال');
+        })
+        .catch(() => {
+            const subject = encodeURIComponent(`[ DevNaji ] طلب مشروع من ${name}`);
+            const body    = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone || '—'}\nنوع المشروع: ${type}\n\n${msg}`);
+            window.open(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+            showSuccess();
+        });
     });
 };
 
@@ -708,6 +852,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     counters.forEach(counter => {
         counterObserver.observe(counter);
+    });
+
+    /* --- Service CTA -> Pre-select Service in Quotation Form --- */
+    document.querySelectorAll('.service-cta[data-service]').forEach(cta => {
+        cta.addEventListener('click', () => {
+            const serviceVal = cta.getAttribute('data-service');
+            const selectEl = document.getElementById('form-type');
+            if (selectEl && serviceVal) {
+                selectEl.value = serviceVal;
+            }
+        });
+    });
+
+    /* --- Spotlight Hover Effect for Glass Cards --- */
+    const glassCards = document.querySelectorAll('.glass-card');
+    glassCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
     });
 });
 

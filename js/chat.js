@@ -296,6 +296,16 @@
     if (contactInput) contactInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleSend(); });
     if (msgInput)     msgInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) handleSend(); });
 
+    function escapeHTML(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     function shake(el) {
         el.classList.add('shake');
         setTimeout(() => el.classList.remove('shake'), 600);
@@ -314,7 +324,7 @@
             updateStepProgress(1);
 
             const askContact = (t('chat_bot_ask_contact') || 'تشرفنا بك يا {name}! 😊 يرجى إدخال بريدك الإلكتروني أو رقم هاتفك:')
-                .replace('{name}', `<strong>${name}</strong>`);
+                .replace('{name}', `<strong>${escapeHTML(name)}</strong>`);
             addBotMessage(chatMessages, askContact, true);
             setTimeout(() => contactInput.focus(), TYPING_DELAY + 200);
 
@@ -358,39 +368,59 @@
         chatMessages.appendChild(loadingEl);
         scrollToBottom(chatMessages);
 
-        fetch('https://api.web3forms.com/submit', {
+        const apiBase = (window.DEVNAJI_API_BASE || '/api/v1');
+        fetch(`${apiBase}/inquiries`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
-                access_key:   WEB3FORMS_KEY,
-                name:         userName,
-                email:        userContact,
-                phone:        userContact,
-                project_type: chatTopic,
-                message:      userMessage,
-                subject:      `[ DevNaji Chat ] ${chatTopic} — من ${userName}`,
-                from_name:    'DevNaji Chat Widget',
-                redirect:     false,
+                name: userName,
+                email: userContact.includes('@') ? userContact : 'chat-user@devnaji.com',
+                phone: userContact,
+                service: chatTopic || 'chat',
+                message: userMessage,
+                source: 'chat_widget',
             }),
         })
-        .then(r => r.json())
-        .then(data => {
-            loadingEl.remove();
-            if (data.success) {
+        .then(r => r.json().then(data => ({ ok: r.ok, data })))
+        .then(({ ok, data }) => {
+            if (ok && data.success) {
+                loadingEl.remove();
                 showFinalSuccess();
-            } else {
-                throw new Error(data.message || 'Failed');
+                return;
             }
+            throw new Error(data.error || 'Backend unavailable');
         })
-        .catch(err => {
-            loadingEl.remove();
-            console.warn('Web3Forms fallback:', err);
-            // Fallback: open WhatsApp
-            const topic   = chatTopic  ? `\n• الموضوع: ${chatTopic}` : '';
-            const contact = userContact ? `\n• التواصل: ${userContact}` : '';
-            const waText  = `*[ رسالة من DevNaji Chat ]*\n──────────────────\n• الاسم: ${userName}${contact}${topic}\n──────────────────\n${userMessage}`;
-            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`, '_blank');
-            showFinalSuccess();
+        .catch(() => {
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                    access_key:   WEB3FORMS_KEY,
+                    name:         userName,
+                    email:        userContact,
+                    phone:        userContact,
+                    project_type: chatTopic,
+                    message:      userMessage,
+                    subject:      `[ DevNaji Chat ] ${chatTopic} — من ${userName}`,
+                    from_name:    'DevNaji Chat Widget',
+                    redirect:     false,
+                }),
+            })
+            .then(r => r.json())
+            .then(data => {
+                loadingEl.remove();
+                if (data.success) showFinalSuccess();
+                else throw new Error(data.message || 'Failed');
+            })
+            .catch(err => {
+                loadingEl.remove();
+                console.warn('Web3Forms fallback:', err);
+                const topic   = chatTopic  ? `\n• الموضوع: ${chatTopic}` : '';
+                const contact = userContact ? `\n• التواصل: ${userContact}` : '';
+                const waText  = `*[ رسالة من DevNaji Chat ]*\n──────────────────\n• الاسم: ${userName}${contact}${topic}\n──────────────────\n${userMessage}`;
+                window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`, '_blank');
+                showFinalSuccess();
+            });
         });
     }
 

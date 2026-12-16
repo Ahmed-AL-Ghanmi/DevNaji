@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /api/
+Disallow: /backend/
+
+Sitemap: https://devnaji.com/sitemap.xml
