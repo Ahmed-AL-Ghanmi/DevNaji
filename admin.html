@@ -2,7 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#05050a">
     <meta name="robots" content="noindex, nofollow">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
@@ -234,10 +237,35 @@
             padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
         }
 
-        /* Responsive Mobile & Tablet */
+        /* Native Mobile Bottom Tab Bar */
+        .mobile-app-nav {
+            display: none;
+            position: fixed; bottom: 0; left: 0; right: 0;
+            height: calc(68px + env(safe-area-inset-bottom));
+            padding: 6px 8px env(safe-area-inset-bottom);
+            background: rgba(10, 12, 22, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255,255,255,0.09);
+            z-index: 1000;
+            justify-content: space-around; align-items: center;
+        }
+        .mob-tab-btn {
+            background: none; border: none; color: #9ca3af;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 4px; font-size: 0.7rem; font-weight: 700; font-family: inherit;
+            padding: 6px 10px; border-radius: 12px; cursor: pointer;
+            transition: all 0.2s ease; min-width: 58px; position: relative;
+        }
+        .mob-tab-btn i { font-size: 1.15rem; transition: transform 0.2s; }
+        .mob-tab-btn.active { color: var(--primary, #06c4ce); background: rgba(6, 196, 206, 0.1); }
+        .mob-tab-btn.active i { transform: translateY(-2px); }
+
+        /* Responsive Mobile & Tablet (Native App Feel) */
         @media (max-width: 992px) {
-            body { display: block; padding-top: 64px; }
+            body { display: block; padding-top: 64px; padding-bottom: calc(82px + env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent; }
             .mobile-topbar { display: flex; }
+            .mobile-app-nav { display: flex; }
             .sidebar {
                 position: fixed; top: 0; right: 0; bottom: 0;
                 transform: translateX(100%);
@@ -245,18 +273,36 @@
             }
             .sidebar.open { transform: translateX(0); }
             .sidebar-close-btn { display: block; }
-            .main-content { padding: 20px 16px 40px; }
-            .page-title { font-size: 1.4rem; }
+            .main-content { padding: 18px 14px 28px; }
+            .page-title { font-size: 1.35rem; }
         }
         @media (max-width: 640px) {
             .form-grid { grid-template-columns: 1fr; }
-            .review-card { flex-direction: column; }
+            .form-input, select.form-input, textarea.form-input { font-size: 16px; min-height: 44px; }
+            .btn-action, .btn-sm { min-height: 42px; }
+            .filter-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+            .filter-btn { white-space: nowrap; flex-shrink: 0; }
+            .review-card { flex-direction: column; padding: 16px; border-radius: 18px; }
             .review-card > div:last-child { width: 100%; flex-direction: row !important; flex-wrap: wrap; }
-            .modal-content { padding: 20px 16px; }
-            .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-            .stat-card { padding: 15px; gap: 12px; }
-            .stat-icon { width: 42px; height: 42px; font-size: 1.2rem; }
-            .stat-value { font-size: 1.4rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .stat-card { padding: 14px; gap: 10px; border-radius: 16px; }
+            .stat-icon { width: 40px; height: 40px; font-size: 1.1rem; border-radius: 12px; }
+            .stat-value { font-size: 1.35rem; }
+            .stat-label { font-size: 0.78rem; }
+            /* Native Bottom Sheet Modals */
+            .modal-overlay { padding: 0; align-items: flex-end; }
+            .modal-content {
+                border-radius: 24px 24px 0 0; max-height: 88vh;
+                padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+                animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .modal-content::before {
+                content: ''; display: block; width: 42px; height: 4px;
+                background: rgba(255,255,255,0.22); border-radius: 999px;
+                margin: -8px auto 16px;
+            }
+            @keyframes sheetSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
         }
     </style>
 </head>
@@ -268,7 +314,7 @@
 
     <!-- Mobile Header -->
     <header class="mobile-topbar">
-        <div class="sidebar-logo"><i class="fa-solid fa-code" style="color:var(--primary,#06c4ce);"></i> Dev<span>Naji</span></div>
+        <div class="sidebar-logo"><i class="fa-solid fa-code" style="color:var(--primary,#06c4ce);"></i> <span id="mobilePageTitle" style="color:#fff;font-size:1.1rem;">لوحة القيادة</span></div>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
     </header>
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -750,7 +796,16 @@
     </div>
 
     <!-- Toast Container -->
-    <div id="toastContainer" style="position:fixed; bottom:20px; left:20px; z-index:99999; display:flex; flex-direction:column; gap:10px;"></div>
+    <div id="toastContainer" style="position:fixed; bottom:84px; left:20px; z-index:99999; display:flex; flex-direction:column; gap:10px;"></div>
+
+    <!-- Native Mobile App Bottom Navigation -->
+    <nav class="mobile-app-nav" aria-label="التنقل السريع">
+        <button type="button" class="mob-tab-btn active" data-target="dashboardTab"><i class="fa-solid fa-chart-pie"></i><span>الرئيسية</span></button>
+        <button type="button" class="mob-tab-btn" data-target="projectsTab"><i class="fa-solid fa-briefcase"></i><span>المشاريع</span></button>
+        <button type="button" class="mob-tab-btn" data-target="inquiriesTab"><i class="fa-solid fa-inbox"></i><span>الطلبات</span></button>
+        <button type="button" class="mob-tab-btn" data-target="accountingTab"><i class="fa-solid fa-coins"></i><span>المحاسبة</span></button>
+        <button type="button" class="mob-tab-btn" id="mobMoreBtn"><i class="fa-solid fa-grid-2 fa-bars"></i><span>المزيد</span></button>
+    </nav>
 
     <script src="projects.js"></script>
     <script type="module" src="js/admin.js"></script>

@@ -56,19 +56,39 @@ document.addEventListener('DOMContentLoaded', () => {
     sidebarCloseBtn?.addEventListener('click', closeDrawer);
     backdrop?.addEventListener('click', closeDrawer);
 
-    // Navigation Tabs
+    // Navigation Tabs (Desktop Sidebar + Native Mobile Bottom Bar)
     const navItems = document.querySelectorAll('.nav-item[data-target]');
+    const mobTabBtns = document.querySelectorAll('.mob-tab-btn[data-target]');
     const tabContents = document.querySelectorAll('.tab-content');
+    const mobilePageTitle = document.getElementById('mobilePageTitle');
+
+    function switchTab(targetId) {
+        navItems.forEach(n => n.classList.toggle('active', n.getAttribute('data-target') === targetId));
+        mobTabBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-target') === targetId));
+        tabContents.forEach(t => t.classList.toggle('active', t.id === targetId));
+
+        const activeTab = document.getElementById(targetId);
+        const h1 = activeTab?.querySelector('.page-title');
+        if (mobilePageTitle && h1) mobilePageTitle.textContent = h1.textContent;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeDrawer();
+    }
 
     navItems.forEach(item => {
         item.addEventListener('click', (e) => {
-            navItems.forEach(n => n.classList.remove('active'));
-            tabContents.forEach(t => t.classList.remove('active'));
-            e.currentTarget.classList.add('active');
-            const targetId = e.currentTarget.getAttribute('data-target');
-            document.getElementById(targetId)?.classList.add('active');
-            closeDrawer();
+            switchTab(e.currentTarget.getAttribute('data-target'));
         });
+    });
+
+    mobTabBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            switchTab(e.currentTarget.getAttribute('data-target'));
+        });
+    });
+
+    document.getElementById('mobMoreBtn')?.addEventListener('click', () => {
+        sidebar?.classList.add('open');
+        backdrop?.classList.add('open');
     });
 
     // Toast Notification Helper
