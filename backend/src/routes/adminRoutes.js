@@ -5,6 +5,7 @@ const clientsController = require('../controllers/clientsController');
 const tasksController = require('../controllers/tasksController');
 const auditController = require('../controllers/auditController');
 const settingsController = require('../controllers/settingsController');
+const accountingController = require('../controllers/accountingController');
 const { requireAuth, requireRole, csrfProtection } = require('../middleware/auth');
 
 const router = express.Router();
@@ -37,5 +38,11 @@ router.get('/audit-logs', requireRole('admin'), auditController.list);
 // Site Settings (Admin only)
 router.get('/settings', requireRole('admin', 'editor', 'viewer'), settingsController.getAdmin);
 router.put('/settings', requireRole('admin'), csrfProtection, settingsController.updateAdmin);
+
+// Project Accounting & Profit Tracking
+router.get('/accounting', requireRole('admin', 'editor', 'viewer'), accountingController.list);
+router.post('/accounting', requireRole('admin', 'editor'), csrfProtection, accountingController.create);
+router.put('/accounting/:id', requireRole('admin', 'editor'), csrfProtection, accountingController.update);
+router.delete('/accounting/:id', requireRole('admin'), csrfProtection, accountingController.remove);
 
 module.exports = router;

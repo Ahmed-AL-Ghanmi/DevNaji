@@ -22,12 +22,13 @@ function createMockStore() {
         inquiries: [],
         clients: [],
         tasks: [],
+        project_finances: [],
         audit_logs: [],
         site_settings: [
             { setting_key: 'site_name', setting_value: 'DevNaji' },
             { setting_key: 'notify_email', setting_value: 'hello@devnaji.com' },
         ],
-        nextId: { users: 1, projects: 1, reviews: 1, inquiries: 1, clients: 1, tasks: 1, audit_logs: 1 },
+        nextId: { users: 1, projects: 1, reviews: 1, inquiries: 1, clients: 1, tasks: 1, project_finances: 1, audit_logs: 1 },
     };
 }
 
@@ -158,6 +159,29 @@ function createMockPool(store) {
                 if (idx >= 0) store.site_settings[idx].setting_value = params[1];
                 else store.site_settings.push({ setting_key: params[0], setting_value: params[1] });
                 return [{ affectedRows: 1 }];
+            }
+
+            // ACCOUNTING
+            if (q.startsWith('SELECT f.*, p.title AS project_title FROM project_finances')) {
+                return [store.project_finances];
+            }
+            if (q.startsWith('SELECT * FROM project_finances WHERE id = ?')) {
+                const row = store.project_finances.find(x => x.id === params[0]);
+                return [row ? [row] : []];
+            }
+            if (q.startsWith('INSERT INTO project_finances')) {
+                const id = store.nextId.project_finances++;
+                store.project_finances.push({
+                    id, project_id: params[0], project_name: params[1], client_name: params[2],
+                    currency: params[3], agreed_price: params[4], collected_amount: params[5],
+                    expenses_amount: params[6], notes: params[7], created_at: new Date(), updated_at: new Date(),
+                });
+                return [{ insertId: id }];
+            }
+            if (q.startsWith('DELETE FROM project_finances WHERE id = ?')) {
+                const before = store.project_finances.length;
+                store.project_finances = store.project_finances.filter(x => x.id !== params[0]);
+                return [{ affectedRows: before - store.project_finances.length }];
             }
 
             // AUDIT LOGS
@@ -413,5 +437,31 @@ describe('DEVNAJI Backend API & Migration (Mocked MySQL Pool)', () => {
         const pubJson = await pubRes.json();
         assert.equal(pubJson.data.site_name, 'DevNaji Pro');
         assert.equal(pubJson.data.notify_email, undefined);
+    });
+
+    it('Accounting calculates remaining amount and net profit accurately', async () => {
+        const admin = await loginAs('admin@example.com', 'StrongPass123!');
+        const crRes = await fetch(`${baseUrl}/admin/accounting`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Cookie: admin.cookies, 'X-CSRF-Token': admin.csrfToken },
+            body: JSON.stringify({
+                project_name: 'YODT Platform',
+                client_name: 'YODT',
+                currency: 'USD',
+                agreed_price: 2000,
+                collected_amount: 1500,
+                expenses_amount: 300,
+            }),
+        });
+        assert.equal(crRes.status, 201);
+        const crJson = await crRes.json();
+        assert.equal(crJson.data.remaining_amount, 500);
+        assert.equal(crJson.data.net_profit, 1200);
+
+        const listRes = await fetch(`${baseUrl}/admin/accounting`, { headers: { Cookie: admin.cookies } });
+        assert.equal(listRes.status, 200);
+        const listJson = await listRes.json();
+        assert.equal(listJson.summary.netProfit, 1200);
+        assert.equal(listJson.summary.totalRemaining, 500);
     });
 });

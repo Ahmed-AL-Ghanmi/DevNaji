@@ -22,6 +22,10 @@ import {
     createAdminTask,
     updateAdminTask,
     deleteAdminTask,
+    getAdminAccounting,
+    createAccountingRecord,
+    updateAccountingRecord,
+    deleteAccountingRecord,
     resetPassword,
     escapeHTML,
     sanitizeURL
@@ -106,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
         loadInquiries();
         loadClients();
         loadTasks();
+        loadAccounting();
         loadSiteSettings();
         loadAuditLogs();
     }
@@ -842,6 +847,140 @@ document.addEventListener('DOMContentLoaded', () => {
             taskModal.style.display = 'none';
             showToast('✅ تم إضافة المهمة');
             await loadTasks();
+        } catch (err) {
+            showToast('❌ ' + err.message, true);
+        }
+    });
+
+    // ==========================================
+    // ACCOUNTING & PROFIT TRACKING
+    // ==========================================
+    const accountingContainer = document.getElementById('accountingContainer');
+    const accountingModal = document.getElementById('accountingModal');
+    const accountingForm = document.getElementById('accountingForm');
+    let allAccounting = [];
+
+    async function loadAccounting() {
+        if (!accountingContainer) return;
+        try {
+            const { records, summary } = await getAdminAccounting();
+            allAccounting = records;
+            document.getElementById('accTotalAgreed').textContent = (summary.totalAgreed || 0).toLocaleString();
+            document.getElementById('accTotalCollected').textContent = (summary.totalCollected || 0).toLocaleString();
+            document.getElementById('accTotalExpenses').textContent = (summary.totalExpenses || 0).toLocaleString();
+            const netEl = document.getElementById('accNetProfit');
+            const netVal = summary.netProfit || 0;
+            netEl.textContent = netVal.toLocaleString();
+            netEl.style.color = netVal >= 0 ? '#4ade80' : '#f87171';
+            renderAccounting();
+        } catch {
+            accountingContainer.innerHTML = '<p style="color:var(--text-muted);">قم بتشغيل ترحيل قاعدة البيانات (003_accounting.sql) لتفعيل المحاسبة.</p>';
+        }
+    }
+
+    function renderAccounting() {
+        accountingContainer.innerHTML = '';
+        if (!allAccounting.length) {
+            accountingContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px;">لا توجد سجلات مالية مضافة بعد.</p>';
+            return;
+        }
+        allAccounting.forEach(rec => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            const isProfit = rec.net_profit >= 0;
+            const cur = escapeHTML(rec.currency || 'USD');
+            card.innerHTML = `
+                <div style="flex:1;">
+                    <span class="status-badge ${isProfit ? 'status-approved' : 'status-pending'}" style="${isProfit ? '' : 'background:rgba(248,113,113,0.2);color:#f87171;'}">
+                        ${isProfit ? 'ربح صافي' : 'خسارة'}: ${rec.net_profit} ${cur}
+                    </span>
+                    <h3 style="color:#fff; margin:0 0 6px;">${escapeHTML(rec.project_name)} ${rec.client_name ? `<span style="font-size:0.86rem;color:var(--text-muted);">(${escapeHTML(rec.client_name)})</span>` : ''}</h3>
+                    <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; color:#d1d5db; margin-bottom:6px;">
+                        <span>السعر المتفق: <strong>${rec.agreed_price} ${cur}</strong></span>
+                        <span style="color:#38bdf8;">المحصّل: <strong>${rec.collected_amount} ${cur}</strong></span>
+                        <span style="color:#fbbf24;">المتبقي: <strong>${rec.remaining_amount} ${cur}</strong></span>
+                        <span style="color:#f87171;">المصاريف/الخسائر: <strong>${rec.expenses_amount} ${cur}</strong></span>
+                    </div>
+                    ${rec.notes ? `<p style="color:var(--text-muted); font-size:0.85rem; margin:0;">${escapeHTML(rec.notes)}</p>` : ''}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px; min-width:120px;">
+                    <button class="btn-sm btn-edit edit-acc-btn" data-id="${escapeHTML(String(rec.id))}"><i class="fa-solid fa-pen"></i> تعديل</button>
+                    <button class="btn-sm btn-delete delete-acc-btn" data-id="${escapeHTML(String(rec.id))}"><i class="fa-solid fa-trash"></i> حذف</button>
+                </div>
+            `;
+            accountingContainer.appendChild(card);
+        });
+
+        accountingContainer.querySelectorAll('.edit-acc-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const rec = allAccounting.find(r => String(r.id) === String(e.currentTarget.getAttribute('data-id')));
+                if (rec) openAccountingModal(rec);
+            });
+        });
+
+        accountingContainer.querySelectorAll('.delete-acc-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                if (!confirm('حذف السجل المالي؟')) return;
+                await deleteAccountingRecord(e.currentTarget.getAttribute('data-id'));
+                showToast('تم حذف السجل المالي');
+                await loadAccounting();
+            });
+        });
+    }
+
+    function openAccountingModal(rec = null) {
+        accountingForm.reset();
+        const select = document.getElementById('accProjectSelect');
+        select.innerHTML = '<option value="">-- مشروع مخصص / يدوي --</option>' +
+            allProjects.filter(p => !p.isLocalOnly).map(p => `<option value="${escapeHTML(String(p.id))}">${escapeHTML(p.title)}</option>`).join('');
+
+        if (rec) {
+            document.getElementById('accountingModalTitle').textContent = 'تعديل السجل المالي';
+            document.getElementById('accId').value = rec.id;
+            select.value = rec.project_id ? String(rec.project_id) : '';
+            document.getElementById('accProjectName').value = rec.project_name || '';
+            document.getElementById('accClientName').value = rec.client_name || '';
+            document.getElementById('accCurrency').value = rec.currency || 'USD';
+            document.getElementById('accAgreed').value = rec.agreed_price;
+            document.getElementById('accCollected').value = rec.collected_amount;
+            document.getElementById('accExpenses').value = rec.expenses_amount;
+            document.getElementById('accNotes').value = rec.notes || '';
+        } else {
+            document.getElementById('accountingModalTitle').textContent = 'إضافة حساب موقع / مشروع';
+            document.getElementById('accId').value = '';
+        }
+        accountingModal.style.display = 'flex';
+    }
+
+    document.getElementById('accProjectSelect')?.addEventListener('change', (e) => {
+        const opt = e.target.selectedOptions[0];
+        if (e.target.value && opt) {
+            document.getElementById('accProjectName').value = opt.textContent;
+        }
+    });
+
+    document.getElementById('openAddAccountingModal')?.addEventListener('click', () => openAccountingModal(null));
+    document.getElementById('closeAccountingModal')?.addEventListener('click', () => { accountingModal.style.display = 'none'; });
+
+    accountingForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('accId').value;
+        const payload = {
+            project_id: document.getElementById('accProjectSelect').value || null,
+            project_name: document.getElementById('accProjectName').value.trim(),
+            client_name: document.getElementById('accClientName').value.trim(),
+            currency: document.getElementById('accCurrency').value,
+            agreed_price: document.getElementById('accAgreed').value,
+            collected_amount: document.getElementById('accCollected').value,
+            expenses_amount: document.getElementById('accExpenses').value,
+            notes: document.getElementById('accNotes').value.trim(),
+        };
+        try {
+            if (id) await updateAccountingRecord(id, payload);
+            else await createAccountingRecord(payload);
+            accountingModal.style.display = 'none';
+            showToast('✅ تم حفظ السجل المالي بنجاح');
+            await loadAccounting();
         } catch (err) {
             showToast('❌ ' + err.message, true);
         }

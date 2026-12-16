@@ -276,6 +276,34 @@ export const deleteAdminTask = async (id) => {
 };
 
 // ==============================
+// Project Accounting & Profit
+// ==============================
+export const getAdminAccounting = async () => {
+    const res = await apiRequest('/admin/accounting');
+    return { records: res.data || [], summary: res.summary || {} };
+};
+
+export const createAccountingRecord = async (payload) => {
+    const res = await apiRequest('/admin/accounting', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    });
+    return res.data;
+};
+
+export const updateAccountingRecord = async (id, payload) => {
+    const res = await apiRequest(`/admin/accounting/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+    });
+    return res.data;
+};
+
+export const deleteAccountingRecord = async (id) => {
+    await apiRequest(`/admin/accounting/${encodeURIComponent(id)}`, { method: 'DELETE' });
+};
+
+// ==============================
 // Inquiries Management
 // ==============================
 export const submitInquiry = async (payload) => {
