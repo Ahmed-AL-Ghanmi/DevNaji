@@ -286,6 +286,7 @@
             <a class="nav-item" data-target="inquiriesTab"><i class="fa-solid fa-inbox"></i> طلبات العملاء <span class="nav-badge" id="badgeInquiries">0</span></a>
             <a class="nav-item" data-target="reviewsTab"><i class="fa-solid fa-comments"></i> إدارة التقييمات <span class="nav-badge" id="badgePendingReviews">0</span></a>
             <a class="nav-item" data-target="clientsTab"><i class="fa-solid fa-users"></i> العملاء (CRM)</a>
+            <a class="nav-item" data-target="quotationsTab"><i class="fa-solid fa-file-signature"></i> عروض الأسعار</a>
             <a class="nav-item" data-target="accountingTab"><i class="fa-solid fa-coins"></i> المحاسبة والأرباح</a>
             <a class="nav-item" data-target="settingsTab"><i class="fa-solid fa-sliders"></i> إعدادات الموقع</a>
             <a class="nav-item" data-target="auditTab"><i class="fa-solid fa-shield-halved"></i> سجل الأمان</a>
@@ -413,6 +414,17 @@
                 <button class="btn-action btn-add" id="openAddClientModal"><i class="fa-solid fa-user-plus"></i> إضافة عميل</button>
             </div>
             <div id="clientsContainer">
+                <p>جاري التحميل...</p>
+            </div>
+        </div>
+
+        <!-- Quotations & Proposals Tab -->
+        <div id="quotationsTab" class="tab-content">
+            <div class="top-bar">
+                <h1 class="page-title">عروض الأسعار والفواتير</h1>
+                <button class="btn-action btn-add" id="openAddQuotationModal"><i class="fa-solid fa-file-circle-plus"></i> إنشاء عرض سعر</button>
+            </div>
+            <div id="quotationsContainer">
                 <p>جاري التحميل...</p>
             </div>
         </div>
@@ -666,6 +678,38 @@
                     <div class="form-group full"><label class="form-label">الوصف</label><textarea id="tDesc" class="form-input" rows="2"></textarea></div>
                 </div>
                 <button type="submit" class="btn-action btn-add" style="width:100%; justify-content:center;" id="saveTaskBtn">حفظ المهمة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quotation Modal -->
+    <div class="modal-overlay" id="quotationModal">
+        <div class="modal-content" style="max-width: 640px;">
+            <button class="modal-close" id="closeQuotationModal"><i class="fa-solid fa-xmark"></i></button>
+            <h2 style="margin-top:0; margin-bottom:20px;">إنشاء عرض سعر احترافي</h2>
+            <form id="quotationForm">
+                <div class="form-grid">
+                    <div class="form-group"><label class="form-label">اسم العميل</label><input type="text" id="qClientName" class="form-input" required></div>
+                    <div class="form-group"><label class="form-label">بريد العميل (اختياري)</label><input type="email" id="qClientEmail" class="form-input" dir="ltr"></div>
+                    <div class="form-group"><label class="form-label">عنوان المشروع / العرض</label><input type="text" id="qProjectTitle" class="form-input" required></div>
+                    <div class="form-group">
+                        <label class="form-label">العملة</label>
+                        <select id="qCurrency" class="form-input">
+                            <option value="USD">USD ($)</option>
+                            <option value="SAR">SAR (ر.س)</option>
+                            <option value="TRY">TRY (₺)</option>
+                            <option value="EUR">EUR (€)</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label class="form-label">الخصم</label><input type="number" step="0.01" min="0" id="qDiscount" class="form-input" value="0"></div>
+                    <div class="form-group"><label class="form-label">صالح حتى تاريخ</label><input type="date" id="qValidUntil" class="form-input"></div>
+                    <div class="form-group full">
+                        <label class="form-label">بنود العرض (كل بند في سطر بصيغة: اسم البند | السعر)</label>
+                        <textarea id="qItemsText" class="form-input" rows="4" placeholder="تصميم وتطوير واجهة الموقع | 800&#10;لوحة تحكم وقاعدة بيانات MySQL | 700&#10;تهيئة السيو وربط الدومين | 200" required></textarea>
+                    </div>
+                    <div class="form-group full"><label class="form-label">شروط وملاحظات</label><textarea id="qNotes" class="form-input" rows="2" placeholder="دفعة أولى 50% عند البدء و50% عند التسليم"></textarea></div>
+                </div>
+                <button type="submit" class="btn-action btn-add" style="width:100%; justify-content:center;" id="saveQuotationBtn">حفظ عرض السعر</button>
             </form>
         </div>
     </div>

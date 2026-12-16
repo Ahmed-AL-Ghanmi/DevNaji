@@ -6,6 +6,7 @@ const tasksController = require('../controllers/tasksController');
 const auditController = require('../controllers/auditController');
 const settingsController = require('../controllers/settingsController');
 const accountingController = require('../controllers/accountingController');
+const quotationsController = require('../controllers/quotationsController');
 const { requireAuth, requireRole, csrfProtection } = require('../middleware/auth');
 
 const router = express.Router();
@@ -44,5 +45,11 @@ router.get('/accounting', requireRole('admin', 'editor', 'viewer'), accountingCo
 router.post('/accounting', requireRole('admin', 'editor'), csrfProtection, accountingController.create);
 router.put('/accounting/:id', requireRole('admin', 'editor'), csrfProtection, accountingController.update);
 router.delete('/accounting/:id', requireRole('admin'), csrfProtection, accountingController.remove);
+
+// Quotations & Proposals
+router.get('/quotations', requireRole('admin', 'editor', 'viewer'), quotationsController.list);
+router.post('/quotations', requireRole('admin', 'editor'), csrfProtection, quotationsController.create);
+router.put('/quotations/:id', requireRole('admin', 'editor'), csrfProtection, quotationsController.update);
+router.delete('/quotations/:id', requireRole('admin'), csrfProtection, quotationsController.remove);
 
 module.exports = router;

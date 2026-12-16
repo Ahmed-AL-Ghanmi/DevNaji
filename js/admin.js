@@ -26,6 +26,10 @@ import {
     createAccountingRecord,
     updateAccountingRecord,
     deleteAccountingRecord,
+    getAdminQuotations,
+    createAdminQuotation,
+    updateAdminQuotation,
+    deleteAdminQuotation,
     resetPassword,
     escapeHTML,
     sanitizeURL
@@ -111,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
         loadClients();
         loadTasks();
         loadAccounting();
+        loadQuotations();
         loadSiteSettings();
         loadAuditLogs();
     }
@@ -981,6 +986,170 @@ document.addEventListener('DOMContentLoaded', () => {
             accountingModal.style.display = 'none';
             showToast('✅ تم حفظ السجل المالي بنجاح');
             await loadAccounting();
+        } catch (err) {
+            showToast('❌ ' + err.message, true);
+        }
+    });
+
+    // ==========================================
+    // QUOTATIONS & PRINTABLE PROPOSALS
+    // ==========================================
+    const quotationsContainer = document.getElementById('quotationsContainer');
+    const quotationModal = document.getElementById('quotationModal');
+    const quotationForm = document.getElementById('quotationForm');
+    let allQuotations = [];
+
+    async function loadQuotations() {
+        if (!quotationsContainer) return;
+        try {
+            allQuotations = await getAdminQuotations();
+            renderQuotations();
+        } catch {
+            quotationsContainer.innerHTML = '<p style="color:var(--text-muted);">جاري تفعيل جدول عروض الأسعار تلقائياً عند إعادة تشغيل السيرفر.</p>';
+        }
+    }
+
+    function printQuotation(q) {
+        const win = window.open('', '_blank', 'width=850,height=900');
+        if (!win) return showToast('يرجى السماح بالنوافذ المنبثقة للطباعة', true);
+        const rowsHtml = (q.items || []).map((it, idx) => `
+            <tr>
+                <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${idx + 1}</td>
+                <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${escapeHTML(it.title)}</td>
+                <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${it.qty || 1}</td>
+                <td style="padding:10px;border-bottom:1px solid #e5e7eb;">${it.unit_price} ${escapeHTML(q.currency)}</td>
+            </tr>
+        `).join('');
+        win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHTML(q.quote_number)}</title></head><body style="font-family:Arial,sans-serif;padding:40px;color:#111;max-width:800px;margin:auto;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #06c4ce;padding-bottom:16px;">
+                <div><h1 style="margin:0;color:#0891b2;">DevNaji</h1><p style="margin:4px 0 0;color:#555;">Software Engineering & Digital Solutions</p></div>
+                <div style="text-align:left;"><strong>عرض سعر / Quotation</strong><br>${escapeHTML(q.quote_number)}</div>
+            </div>
+            <div style="margin:24px 0;background:#f8fafc;padding:16px;border-radius:8px;">
+                <p style="margin:4px 0;"><strong>العميل:</strong> ${escapeHTML(q.client_name)} ${q.client_email ? '(' + escapeHTML(q.client_email) + ')' : ''}</p>
+                <p style="margin:4px 0;"><strong>المشروع:</strong> ${escapeHTML(q.project_title)}</p>
+                ${q.valid_until ? `<p style="margin:4px 0;"><strong>صالح حتى:</strong> ${new Date(q.valid_until).toLocaleDateString('ar-EG')}</p>` : ''}
+            </div>
+            <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
+                <thead><tr style="background:#0891b2;color:#fff;text-align:right;"><th style="padding:10px;">#</th><th style="padding:10px;">البند</th><th style="padding:10px;">الكمية</th><th style="padding:10px;">السعر</th></tr></thead>
+                <tbody>${rowsHtml}</tbody>
+            </table>
+            <div style="text-align:left;font-size:1.1rem;">
+                <p>المجموع الفرعي: ${q.subtotal} ${escapeHTML(q.currency)}</p>
+                ${q.discount > 0 ? `<p>الخصم: -${q.discount} ${escapeHTML(q.currency)}</p>` : ''}
+                <p style="font-size:1.3rem;color:#0891b2;"><strong>الإجمالي النهائي: ${q.total_amount} ${escapeHTML(q.currency)}</strong></p>
+            </div>
+            ${q.notes ? `<div style="margin-top:24px;padding-top:12px;border-top:1px solid #ddd;"><strong>ملاحظات وشروط:</strong><p style="white-space:pre-line;">${escapeHTML(q.notes)}</p></div>` : ''}
+            <script>window.onload=()=>window.print();<\/script>
+        </body></html>`);
+        win.document.close();
+    }
+
+    function renderQuotations() {
+        quotationsContainer.innerHTML = '';
+        if (!allQuotations.length) {
+            quotationsContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px;">لا توجد عروض أسعار بعد.</p>';
+            return;
+        }
+        allQuotations.forEach(q => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            const cur = escapeHTML(q.currency || 'USD');
+            card.innerHTML = `
+                <div style="flex:1;">
+                    <span class="status-badge status-${q.status === 'accepted' ? 'approved' : 'pending'}">${escapeHTML(q.quote_number)} • ${escapeHTML(q.status)}</span>
+                    <h3 style="color:#fff; margin:0 0 4px;">${escapeHTML(q.project_title)} — <span style="color:var(--primary,#06c4ce);">${q.total_amount} ${cur}</span></h3>
+                    <p style="color:var(--text-muted); font-size:0.86rem; margin:0 0 6px;">العميل: ${escapeHTML(q.client_name)} ${q.client_email ? '• ' + escapeHTML(q.client_email) : ''}</p>
+                    <p style="color:#ccc; font-size:0.86rem; margin:0;">${(q.items || []).map(i => `${escapeHTML(i.title)} (${i.unit_price} ${cur})`).join(' | ')}</p>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px; min-width:145px;">
+                    <select class="form-input quote-status-select" data-id="${escapeHTML(String(q.id))}">
+                        <option value="draft" ${q.status === 'draft' ? 'selected' : ''}>مسودة</option>
+                        <option value="sent" ${q.status === 'sent' ? 'selected' : ''}>مُرسل للعميل</option>
+                        <option value="accepted" ${q.status === 'accepted' ? 'selected' : ''}>مقبول (Accepted)</option>
+                        <option value="rejected" ${q.status === 'rejected' ? 'selected' : ''}>مرفوض</option>
+                    </select>
+                    <button class="btn-sm btn-edit print-quote-btn" data-id="${escapeHTML(String(q.id))}"><i class="fa-solid fa-print"></i> طباعة / PDF</button>
+                    <button class="btn-sm btn-delete delete-quote-btn" data-id="${escapeHTML(String(q.id))}"><i class="fa-solid fa-trash"></i> حذف</button>
+                </div>
+            `;
+            quotationsContainer.appendChild(card);
+        });
+
+        quotationsContainer.querySelectorAll('.print-quote-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const q = allQuotations.find(x => String(x.id) === String(e.currentTarget.getAttribute('data-id')));
+                if (q) printQuotation(q);
+            });
+        });
+
+        quotationsContainer.querySelectorAll('.quote-status-select').forEach(sel => {
+            sel.addEventListener('change', async (e) => {
+                const id = e.currentTarget.getAttribute('data-id');
+                const status = e.currentTarget.value;
+                await updateAdminQuotation(id, { status });
+                if (status === 'accepted') {
+                    const q = allQuotations.find(x => String(x.id) === String(id));
+                    if (q && confirm('تم قبول العرض! هل تريد إضافته تلقائياً إلى سجل المحاسبة والأرباح؟')) {
+                        await createAccountingRecord({
+                            project_name: q.project_title,
+                            client_name: q.client_name,
+                            currency: q.currency,
+                            agreed_price: q.total_amount,
+                            collected_amount: 0,
+                            expenses_amount: 0,
+                            notes: `تم التحويل من عرض السعر ${q.quote_number}`,
+                        });
+                        await loadAccounting();
+                    }
+                }
+                showToast('✅ تم تحديث حالة عرض السعر');
+                await loadQuotations();
+            });
+        });
+
+        quotationsContainer.querySelectorAll('.delete-quote-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                if (!confirm('حذف عرض السعر؟')) return;
+                await deleteAdminQuotation(e.currentTarget.getAttribute('data-id'));
+                showToast('تم حذف عرض السعر');
+                await loadQuotations();
+            });
+        });
+    }
+
+    document.getElementById('openAddQuotationModal')?.addEventListener('click', () => {
+        quotationForm.reset();
+        quotationModal.style.display = 'flex';
+    });
+    document.getElementById('closeQuotationModal')?.addEventListener('click', () => { quotationModal.style.display = 'none'; });
+
+    quotationForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const lines = document.getElementById('qItemsText').value.split('\n').map(l => l.trim()).filter(Boolean);
+        const items = lines.map(line => {
+            const parts = line.split('|');
+            return {
+                title: (parts[0] || '').trim(),
+                qty: 1,
+                unit_price: parseFloat((parts[1] || '0').trim()) || 0,
+            };
+        }).filter(i => i.title);
+
+        try {
+            await createAdminQuotation({
+                client_name: document.getElementById('qClientName').value.trim(),
+                client_email: document.getElementById('qClientEmail').value.trim(),
+                project_title: document.getElementById('qProjectTitle').value.trim(),
+                currency: document.getElementById('qCurrency').value,
+                discount: parseFloat(document.getElementById('qDiscount').value) || 0,
+                valid_until: document.getElementById('qValidUntil').value || null,
+                items,
+                notes: document.getElementById('qNotes').value.trim(),
+            });
+            quotationModal.style.display = 'none';
+            showToast('✅ تم إنشاء عرض السعر بنجاح');
+            await loadQuotations();
         } catch (err) {
             showToast('❌ ' + err.message, true);
         }

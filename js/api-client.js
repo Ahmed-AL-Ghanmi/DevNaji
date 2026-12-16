@@ -304,6 +304,34 @@ export const deleteAccountingRecord = async (id) => {
 };
 
 // ==============================
+// Quotations & Proposals
+// ==============================
+export const getAdminQuotations = async () => {
+    const res = await apiRequest('/admin/quotations');
+    return res.data || [];
+};
+
+export const createAdminQuotation = async (payload) => {
+    const res = await apiRequest('/admin/quotations', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    });
+    return res.data;
+};
+
+export const updateAdminQuotation = async (id, payload) => {
+    const res = await apiRequest(`/admin/quotations/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+    });
+    return res.data;
+};
+
+export const deleteAdminQuotation = async (id) => {
+    await apiRequest(`/admin/quotations/${encodeURIComponent(id)}`, { method: 'DELETE' });
+};
+
+// ==============================
 // Inquiries Management
 // ==============================
 export const submitInquiry = async (payload) => {

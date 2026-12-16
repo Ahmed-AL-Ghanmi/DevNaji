@@ -23,12 +23,13 @@ function createMockStore() {
         clients: [],
         tasks: [],
         project_finances: [],
+        quotations: [],
         audit_logs: [],
         site_settings: [
             { setting_key: 'site_name', setting_value: 'DevNaji' },
             { setting_key: 'notify_email', setting_value: 'hello@devnaji.com' },
         ],
-        nextId: { users: 1, projects: 1, reviews: 1, inquiries: 1, clients: 1, tasks: 1, project_finances: 1, audit_logs: 1 },
+        nextId: { users: 1, projects: 1, reviews: 1, inquiries: 1, clients: 1, tasks: 1, project_finances: 1, quotations: 1, audit_logs: 1 },
     };
 }
 
@@ -182,6 +183,26 @@ function createMockPool(store) {
                 const before = store.project_finances.length;
                 store.project_finances = store.project_finances.filter(x => x.id !== params[0]);
                 return [{ affectedRows: before - store.project_finances.length }];
+            }
+
+            // QUOTATIONS
+            if (q.startsWith('SELECT * FROM quotations ORDER BY')) {
+                return [store.quotations];
+            }
+            if (q.startsWith('SELECT * FROM quotations WHERE id = ?')) {
+                const row = store.quotations.find(x => x.id === params[0]);
+                return [row ? [row] : []];
+            }
+            if (q.startsWith('INSERT INTO quotations')) {
+                const id = store.nextId.quotations++;
+                store.quotations.push({
+                    id, quote_number: params[0], client_id: params[1], inquiry_id: params[2],
+                    client_name: params[3], client_email: params[4], project_title: params[5],
+                    currency: params[6], items: params[7], subtotal: params[8], discount: params[9],
+                    total_amount: params[10], valid_until: params[11], status: params[12], notes: params[13],
+                    created_at: new Date(),
+                });
+                return [{ insertId: id }];
             }
 
             // AUDIT LOGS
@@ -463,5 +484,27 @@ describe('DEVNAJI Backend API & Migration (Mocked MySQL Pool)', () => {
         const listJson = await listRes.json();
         assert.equal(listJson.summary.netProfit, 1200);
         assert.equal(listJson.summary.totalRemaining, 500);
+    });
+
+    it('Quotations calculates subtotal, discount, and total_amount server-side', async () => {
+        const admin = await loginAs('admin@example.com', 'StrongPass123!');
+        const res = await fetch(`${baseUrl}/admin/quotations`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Cookie: admin.cookies, 'X-CSRF-Token': admin.csrfToken },
+            body: JSON.stringify({
+                client_name: 'Acme Corp',
+                project_title: 'E-Commerce App',
+                currency: 'USD',
+                discount: 100,
+                items: [
+                    { title: 'Frontend', qty: 1, unit_price: 800 },
+                    { title: 'Backend + MySQL', qty: 1, unit_price: 700 },
+                ],
+            }),
+        });
+        assert.equal(res.status, 201);
+        const json = await res.json();
+        assert.equal(json.data.subtotal, 1500);
+        assert.equal(json.data.total_amount, 1400);
     });
 });
