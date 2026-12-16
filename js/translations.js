@@ -168,7 +168,20 @@ window.translations = {
         review_modal_name: "الاسم",
         review_modal_rating: "التقييم",
         review_modal_comment: "التعليق",
-        review_modal_submit: "إرسال التقييم للرفع"
+        review_modal_submit: "إرسال التقييم للرفع",
+        proj_modal_visit: "زيارة الموقع المباشر",
+        proj_modal_similar: "اطلب مشروع مشابه",
+        proj_modal_tech: "التقنيات المستخدمة",
+        kicker_faq: "[ FAQ ]",
+        section_faq: "الأسئلة <span>الشائعة</span>",
+        faq_q1: "ما هي الخدمات التي يقدمها DevNaji؟",
+        faq_a1: "نقدم تطوير المواقع والمنصات، المتاجر الإلكترونية، تطبيقات الجوال، أنظمة الأعمال المخصصة و ERP/CRM، تكامل الـ APIs، والأتمتة بالذكاء الاصطناعي.",
+        faq_q2: "كم يستغرق تنفيذ المشروع عادةً؟",
+        faq_a2: "تستغرق المواقع التعريفية من 1 إلى 3 أسابيع، بينما تستغرق المنصات المتكاملة والأنظمة المخصصة من 4 إلى 10 أسابيع حسب المتطلبات.",
+        faq_q3: "هل يتوفر دعم فني وصيانة بعد الإطلاق؟",
+        faq_a3: "نعم، نوفر باقات دعم فني مستمرة، مراقبة أداء وأمان، وتحديثات دورية لضمان استقرار مشروعك ونموه.",
+        faq_q4: "كيف أطلب عرض سعر لمشروعي؟",
+        faq_a4: "يمكنك تعبئة نموذج طلب عرض السعر في الأسفل وتحديد الميزانية والوقت المتوقع، وسيتواصل معك فريقنا خلال 24 ساعة."
     },
     en: {
         nav_home: "Portal",
@@ -339,7 +352,20 @@ window.translations = {
         review_modal_name: "Name",
         review_modal_rating: "Rating",
         review_modal_comment: "Comment",
-        review_modal_submit: "Submit Review"
+        review_modal_submit: "Submit Review",
+        proj_modal_visit: "Visit Live Site",
+        proj_modal_similar: "Request Similar Project",
+        proj_modal_tech: "Technologies Used",
+        kicker_faq: "[ FAQ ]",
+        section_faq: "Frequently Asked <span>Questions</span>",
+        faq_q1: "What services does DevNaji offer?",
+        faq_a1: "We build modern websites, e-commerce platforms, mobile apps, custom ERP/CRM business systems, API integrations, and AI automation.",
+        faq_q2: "How long does a typical project take?",
+        faq_a2: "Landing pages and corporate sites take 1–3 weeks, while full custom platforms and enterprise systems take 4–10 weeks depending on scope.",
+        faq_q3: "Do you provide post-launch support and maintenance?",
+        faq_a3: "Yes, we offer ongoing technical support, security monitoring, performance optimization, and feature updates after launch.",
+        faq_q4: "How can I request a project quotation?",
+        faq_a4: "Fill out the quotation form below with your requirements, budget, and timeline, and we will get back to you within 24 hours."
     },
     tr: {
         nav_home: "Portal",
@@ -510,6 +536,19 @@ window.translations = {
         review_modal_name: "İsim",
         review_modal_rating: "Değerlendirme",
         review_modal_comment: "Yorum",
-        review_modal_submit: "Değerlendirmeyi Gönder"
+        review_modal_submit: "Değerlendirmeyi Gönder",
+        proj_modal_visit: "Canlı Siteyi Ziyaret Et",
+        proj_modal_similar: "Benzer Proje Talep Et",
+        proj_modal_tech: "Kullanılan Teknolojiler",
+        kicker_faq: "[ SSS ]",
+        section_faq: "Sıkça Sorulan <span>Sorular</span>",
+        faq_q1: "DevNaji hangi hizmetleri sunuyor?",
+        faq_a1: "Web siteleri, e-ticaret platformları, mobil uygulamalar, özel ERP/CRM iş sistemleri, API entegrasyonları ve yapay zeka otomasyonu geliştiriyoruz.",
+        faq_q2: "Bir proje genellikle ne kadar sürer?",
+        faq_a2: "Kurumsal web siteleri 1–3 hafta, kapsamlı özel platformlar ve sistemler ise gereksinimlere bağlı olarak 4–10 hafta sürer.",
+        faq_q3: "Yayın sonrası teknik destek sağlıyor musunuz?",
+        faq_a3: "Evet, yayın sonrasında kesintisiz teknik destek, güvenlik takibi, performans iyileştirme ve düzenli güncellemeler sunuyoruz.",
+        faq_q4: "Projem için nasıl fiyat teklifi alabilirim?",
+        faq_a4: "Aşağıdaki teklif formunu bütçe ve zaman planınızla doldurabilirsiniz; ekibimiz 24 saat içinde sizinle iletişime geçecektir."
     }
 };

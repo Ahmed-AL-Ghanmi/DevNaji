@@ -370,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!gridContainer) return;
         gridContainer.innerHTML = '';
         
-        allProjects.forEach(proj => {
+        allProjects.forEach((proj, idx) => {
             const techs = Array.isArray(proj.technologies) ? proj.technologies : [];
             const techHTML = techs.map(t => `<span>${escapeHTML(t)}</span>`).join('');
             const title = escapeHTML(proj['title_' + currentLang] || proj.title);
@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const linkAttrs = safeLink !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '';
 
             const cardHTML = `
-                <div class="project-bento-card mix-item glass-card tilt-card" data-category="${safeCat}">
+                <div class="project-bento-card mix-item glass-card tilt-card" data-category="${safeCat}" data-project-index="${idx}">
                     <div class="project-img">
                         <img class="img-bg" src="${safeImg}" alt="${title}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">
                         <div class="project-overlay"><a href="${safeLink}" ${linkAttrs} aria-label="${title}" class="circle-btn magnetic-item"><i class="fa-solid fa-arrow-left"></i></a></div>
@@ -399,6 +399,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
             gridContainer.insertAdjacentHTML('beforeend', cardHTML);
+        });
+
+        gridContainer.querySelectorAll('.project-bento-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('a.circle-btn')) return;
+                const idx = parseInt(card.getAttribute('data-project-index'), 10);
+                if (!Number.isNaN(idx) && allProjects[idx] && typeof window.openProjectModal === 'function') {
+                    window.openProjectModal(allProjects[idx]);
+                }
+            });
         });
         
         mixItems = document.querySelectorAll('.mix-item');
@@ -924,5 +934,125 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.setProperty('--mouse-y', `${y}px`);
         });
     });
+
+    /* --- Project Case-Study Modal --- */
+    const projModal = document.getElementById('projectDetailModal');
+    const closeProjModalBtn = document.getElementById('closeProjectModalBtn');
+    const projModalSimilarBtn = document.getElementById('projModalSimilarBtn');
+    let activeModalProject = null;
+
+    function closeProjectModal() {
+        if (!projModal) return;
+        projModal.classList.remove('active');
+        projModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    window.openProjectModal = function (proj) {
+        if (!projModal || !proj) return;
+        activeModalProject = proj;
+        const lang = localStorage.getItem('devnaji_lang') || document.documentElement.lang || 'ar';
+        const titleEl = document.getElementById('projModalTitle');
+        const descEl = document.getElementById('projModalDesc');
+        const imgEl = document.getElementById('projModalImg');
+        const yearEl = document.getElementById('projModalYear');
+        const typeEl = document.getElementById('projModalType');
+        const techEl = document.getElementById('projModalTech');
+        const visitBtn = document.getElementById('projModalVisitBtn');
+
+        const title = proj['title_' + lang] || proj.title || '';
+        const desc = proj['description_' + lang] || proj.description || '';
+        if (titleEl) titleEl.textContent = title;
+        if (descEl) descEl.textContent = desc;
+        if (yearEl) yearEl.textContent = proj.year || '2025';
+        if (typeEl) typeEl.textContent = proj.type || 'Web Platform';
+        if (imgEl) {
+            imgEl.src = sanitizeURL(proj.image, 'images/logo.png');
+            imgEl.alt = title;
+        }
+        if (techEl) {
+            const techs = Array.isArray(proj.technologies) ? proj.technologies : [];
+            techEl.innerHTML = techs.map(t => `<span>${escapeHTML(t)}</span>`).join('');
+        }
+        if (visitBtn) {
+            const safeLink = sanitizeURL(proj.link, '#');
+            if (safeLink === '#') {
+                visitBtn.style.display = 'none';
+            } else {
+                visitBtn.style.display = '';
+                visitBtn.href = safeLink;
+            }
+        }
+        projModal.classList.add('active');
+        projModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    };
+
+    if (closeProjModalBtn) closeProjModalBtn.addEventListener('click', closeProjectModal);
+    if (projModal) {
+        projModal.addEventListener('click', (e) => {
+            if (e.target === projModal) closeProjectModal();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projModal && projModal.classList.contains('active')) {
+            closeProjectModal();
+        }
+    });
+    if (projModalSimilarBtn) {
+        projModalSimilarBtn.addEventListener('click', () => {
+            const proj = activeModalProject;
+            closeProjectModal();
+            const contactSec = document.getElementById('contact');
+            if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
+            const serviceSelect = document.getElementById('form-type');
+            if (serviceSelect && proj) {
+                const catMap = { web: 'website', app: 'mobile', sys: 'custom_system' };
+                const mapped = catMap[proj.category] || 'website';
+                if (Array.from(serviceSelect.options).some(o => o.value === mapped)) {
+                    serviceSelect.value = mapped;
+                }
+            }
+            const detailsInput = document.getElementById('form-details');
+            if (detailsInput && proj) {
+                const lang = localStorage.getItem('devnaji_lang') || 'ar';
+                const title = proj['title_' + lang] || proj.title || '';
+                const prefix = lang === 'en'
+                    ? 'I would like to request a project similar to: '
+                    : (lang === 'tr' ? 'Şuna benzer bir proje talep ediyorum: ' : 'أرغب في طلب مشروع مشابه لـ: ');
+                detailsInput.value = `${prefix}${title}`;
+                detailsInput.focus();
+            }
+        });
+    }
+
+    /* --- FAQ Accordion --- */
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            if (!item) return;
+            const isOpen = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(other => {
+                other.classList.remove('active');
+                const q = other.querySelector('.faq-question');
+                if (q) q.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+                item.classList.add('active');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    /* --- Floating Back-To-Top Button --- */
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+            backToTopBtn.classList.toggle('visible', window.scrollY > 500);
+        }, { passive: true });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 });
 

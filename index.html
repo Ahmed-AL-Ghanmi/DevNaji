@@ -845,6 +845,55 @@
         </div>
     </section>
 
+    <!-- Engineering FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container relative-z">
+            <div class="section-title-wrap text-center reveal blur-reveal">
+                <span class="kicker en-font" data-i18n="kicker_faq">[ FAQ ]</span>
+                <h2 class="section-title" data-i18n="section_faq">الأسئلة <span>الشائعة</span></h2>
+            </div>
+
+            <div class="faq-list reveal blur-reveal delay-1">
+                <div class="faq-item glass-card active">
+                    <button type="button" class="faq-question" aria-expanded="true">
+                        <span data-i18n="faq_q1">ما هي الخدمات التي يقدمها DevNaji؟</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq_a1">نقدم تطوير المواقع والمنصات، المتاجر الإلكترونية، تطبيقات الجوال، أنظمة الأعمال المخصصة و ERP/CRM، تكامل الـ APIs، والأتمتة بالذكاء الاصطناعي.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span data-i18n="faq_q2">كم يستغرق تنفيذ المشروع عادةً؟</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq_a2">تستغرق المواقع التعريفية من 1 إلى 3 أسابيع، بينما تستغرق المنصات المتكاملة والأنظمة المخصصة من 4 إلى 10 أسابيع حسب المتطلبات.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span data-i18n="faq_q3">هل يتوفر دعم فني وصيانة بعد الإطلاق؟</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq_a3">نعم، نوفر باقات دعم فني مستمرة، مراقبة أداء وأمان، وتحديثات دورية لضمان استقرار مشروعك ونموه.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span data-i18n="faq_q4">كيف أطلب عرض سعر لمشروعي؟</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faq_a4">يمكنك تعبئة نموذج طلب عرض السعر في الأسفل وتحديد الميزانية والوقت المتوقع، وسيتواصل معك فريقنا خلال 24 ساعة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Agency Footer -->
     <footer id="contact" class="footer-v5">
         <div class="footer-particles"></div>
@@ -1239,6 +1288,46 @@
             </div>
         </div>
     </div>
+
+    <!-- Project Case-Study Modal -->
+    <div id="projectDetailModal" class="project-modal-backdrop" aria-hidden="true">
+        <div class="project-modal-card glass-card">
+            <button type="button" id="closeProjectModalBtn" class="project-modal-close" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="project-modal-media">
+                <img id="projModalImg" src="images/logo.png" alt="Project preview" loading="lazy" decoding="async">
+            </div>
+            <div class="project-modal-body">
+                <div class="project-modal-meta en-font">
+                    <span id="projModalYear">2025</span>
+                    <span class="dot">•</span>
+                    <span id="projModalType">Web Platform</span>
+                </div>
+                <h3 id="projModalTitle" class="project-modal-title"></h3>
+                <p id="projModalDesc" class="project-modal-desc"></p>
+                <div class="project-modal-tech-wrap">
+                    <span class="project-modal-tech-label" data-i18n="proj_modal_tech">التقنيات المستخدمة</span>
+                    <div id="projModalTech" class="project-tech"></div>
+                </div>
+                <div class="project-modal-actions">
+                    <a id="projModalVisitBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic-item">
+                        <span data-i18n="proj_modal_visit">زيارة الموقع المباشر</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <button type="button" id="projModalSimilarBtn" class="btn btn-outline magnetic-item">
+                        <span data-i18n="proj_modal_similar">اطلب مشروع مشابه</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Back To Top -->
+    <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
 
     <!-- Review Modal -->
     <div id="reviewModal" style="display: none; opacity: 0; visibility: hidden; flex-direction: column; padding: 20px; position: fixed; inset: 0; z-index: 100000; background: rgba(2,2,5,0.85); backdrop-filter: blur(10px); align-items: center; justify-content: center; transition: opacity 0.3s, visibility 0.3s;">
