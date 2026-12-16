@@ -1343,9 +1343,22 @@
                         document.querySelectorAll(sel).forEach(a => { a.href = sanitizeURL(s[key], '#'); });
                     }
                 });
-                const pulseDot = document.querySelector('.bio-status .pulse-dot');
-                if (pulseDot && s.hero_available === 'false') {
-                    pulseDot.style.background = '#f59e0b';
+                const bioStatus = document.querySelector('.bio-status');
+                const bioStatusText = bioStatus ? bioStatus.querySelector('[data-i18n]') : null;
+                if (bioStatus && bioStatusText) {
+                    bioStatus.classList.remove('bio-status--limited', 'bio-status--busy');
+                    let statusKey = 'hero_status';
+                    if (s.hero_available === 'false') {
+                        bioStatus.classList.add('bio-status--busy');
+                        statusKey = 'hero_status_busy';
+                    } else if (s.hero_available === 'limited') {
+                        bioStatus.classList.add('bio-status--limited');
+                        statusKey = 'hero_status_limited';
+                    }
+                    bioStatusText.setAttribute('data-i18n', statusKey);
+                    const lang = localStorage.getItem('devnaji_lang') || document.documentElement.lang || 'ar';
+                    const translated = window.translations?.[lang]?.[statusKey] || window.translations?.ar?.[statusKey];
+                    if (translated) bioStatusText.textContent = translated;
                 }
             } catch {
                 // Keep static defaults if settings endpoint unavailable
