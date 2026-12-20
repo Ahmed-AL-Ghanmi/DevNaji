@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## Unreleased: Phase 2 admin redesign & business management (2026-12-20)
+### Added
+- New admin app (`js/admin/`, `css/admin.css`): sidebar/topbar shell, light and dark themes, Arabic RTL + English/Turkish LTR, mobile bottom tabs, command palette (Ctrl/Cmd+K), quick actions, keyboard shortcuts, notification center, profile menu.
+- Dashboard with live KPIs, per-currency finance, monthly chart, deadlines, activity, and customizable widgets.
+- Calendar (with recurrence), notes, reports, global search, task templates, favorites and recently viewed items, per-user preferences.
+- Tasks: kanban drag-and-drop, assignee, progress, optional project, bulk actions, archive.
+- Requests: priority, internal notes, follow-up dates, bulk actions, convert to client.
+- Clients: contact log and unified timeline.
+- Ledger: dated payment/expense transactions and a monthly report.
+- Settings: appearance, notification preferences, active sessions and "sign out other sessions".
+- Security log filters. CSV export and print-to-PDF across modules.
+- Migration `005_productivity.sql` (additive). Real-DB integration test suite.
+
+### Fixed
+- DB sessions now use UTC, so MySQL-generated timestamps match the driver.
+- Editing a recurring event without changing its start no longer returns 400.
+
+### Removed
+- `js/admin.js` (old admin script). It is replaced by `js/admin/`, with all of its features carried over.
+
+
 ## Unreleased: audit & hardening (2026-12-20)
 ### Fixed
 - Admin Projects tab now lists draft/archived projects (`GET /api/v1/admin/projects`). The project form gained a publish-status selector.

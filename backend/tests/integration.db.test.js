@@ -72,6 +72,12 @@ describe('Integration against a real MySQL/MariaDB test database', { skip: !enab
         if (db) await db.closePool();
     });
 
+    it('db sessions run in UTC so NOW()/CURRENT_TIMESTAMP agree with the driver (timezone Z)', async () => {
+        const rows = await db.query('SELECT @@session.time_zone AS tz, TIMESTAMPDIFF(SECOND, UTC_TIMESTAMP(), NOW()) AS drift');
+        assert.equal(rows[0].tz, '+00:00');
+        assert.equal(Number(rows[0].drift), 0);
+    });
+
     it('migration 005 created every new table and column', async () => {
         const tables = (await db.query('SHOW TABLES')).map(r => Object.values(r)[0]);
         for (const t of ['client_activities', 'finance_transactions', 'notes', 'events', 'notification_reads', 'user_preferences', 'task_templates']) {
@@ -204,6 +210,13 @@ describe('Integration against a real MySQL/MariaDB test database', { skip: !enab
         const cal = await a('GET', '/admin/calendar?from=2027-02-01&to=2027-02-28');
         assert.equal(cal.data.filter(i => i.source === 'event' && i.title === 'Weekly sync').length, 4);
         assert.ok(cal.data.some(i => i.source === 'task' && i.title === 'Feb deadline'));
+        // Editing only the title must keep the stored start (regression: Date object from the driver)
+        const ren = await a('PUT', `/admin/events/${ev.data.id}`, { title: 'Weekly sync v2' });
+        assert.equal(ren.status, 200, ren.error);
+        const cal2 = await a('GET', '/admin/calendar?from=2027-02-01&to=2027-02-28');
+        const occ = cal2.data.filter(i => i.source === 'event' && i.title === 'Weekly sync v2');
+        assert.equal(occ.length, 4);
+        assert.equal(String(occ[0].start).slice(0, 16), '2027-02-01T10:00');
     });
 
     it('dashboard returns real aggregates; notifications and read state; search; preferences', async () => {

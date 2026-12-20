@@ -401,12 +401,15 @@ exports.calendar = async (req, res, next) => {
     }
 };
 
+// mysql2 returns DATETIME columns as Date objects (pool timezone 'Z'): turn them back into wall-clock strings
+const storedDateTime = (v) => (v instanceof Date ? v.toISOString().slice(0, 19).replace('T', ' ') : v);
+
 function readEventBody(b, existing = {}) {
     const title = cleanString(b.title ?? existing.title, 200);
     if (!title) throw new AppError('Event title is required.', 400);
-    const startsAt = parseDateTime(b.starts_at ?? existing.starts_at);
+    const startsAt = parseDateTime(b.starts_at ?? storedDateTime(existing.starts_at));
     if (!startsAt) throw new AppError('Valid starts_at is required (YYYY-MM-DD HH:MM).', 400);
-    const endsAt = b.ends_at !== undefined ? parseDateTime(b.ends_at) : (existing.ends_at ?? null);
+    const endsAt = b.ends_at !== undefined ? parseDateTime(b.ends_at) : (storedDateTime(existing.ends_at) ?? null);
     if (endsAt === undefined) throw new AppError('Invalid ends_at.', 400);
     if (endsAt && endsAt < startsAt) throw new AppError('ends_at must be after starts_at.', 400);
     return {

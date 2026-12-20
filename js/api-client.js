@@ -51,7 +51,7 @@ async function ensureCsrfToken() {
     return cachedCsrfToken;
 }
 
-async function apiRequest(path, options = {}) {
+export async function apiRequest(path, options = {}) {
     const method = (options.method || 'GET').toUpperCase();
     const headers = { ...(options.headers || {}) };
 

@@ -23,6 +23,11 @@ function getPool() {
             poolConfig.ssl = { rejectUnauthorized: false };
         }
         pool = mysql.createPool(poolConfig);
+        // The driver reads/writes DATETIME as UTC ('Z'); make the server session agree, so NOW(),
+        // CURRENT_TIMESTAMP and CURDATE() are UTC even when the MySQL host runs in a local time zone.
+        pool.pool.on('connection', (conn) => {
+            conn.query("SET time_zone = '+00:00'");
+        });
     }
     return pool;
 }
