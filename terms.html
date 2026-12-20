@@ -1,27 +1,314 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service | DevNaji</title>
-    <meta name="description" content="Terms of Service for DevNaji Software Engineering & Digital Solutions (devnaji.com).">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>شروط الخدمة | DevNaji — هندسة البرمجيات والحلول الرقمية</title>
+    <meta name="description" content="شروط وأحكام استخدام منصة DevNaji والتعاقد على خدمات تطوير المواقع والتطبيقات والأنظمة البرمجية.">
     <link rel="canonical" href="https://devnaji.com/terms.html">
+    <link rel="alternate" hreflang="ar" href="https://devnaji.com/terms.html?lang=ar">
+    <link rel="alternate" hreflang="en" href="https://devnaji.com/terms.html?lang=en">
+    <link rel="alternate" hreflang="tr" href="https://devnaji.com/terms.html?lang=tr">
+    <link rel="alternate" hreflang="x-default" href="https://devnaji.com/terms.html">
+    <meta property="og:title" content="Terms of Service | DevNaji">
+    <meta property="og:description" content="Official Terms of Service & Software Engineering Engagement Terms — DevNaji (devnaji.com).">
+    <meta property="og:url" content="https://devnaji.com/terms.html">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#020205">
     <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { cursor: auto !important; box-sizing: border-box; }
+        body.legal-body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 18% 12%, rgba(6, 196, 206, 0.11) 0%, transparent 42%),
+                        radial-gradient(circle at 82% 24%, rgba(123, 44, 191, 0.1) 0%, transparent 45%),
+                        #020205;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .legal-header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(5, 6, 14, 0.84);
+            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px 0;
+        }
+        .legal-nav {
+            max-width: 1120px; margin: 0 auto; padding: 0 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        }
+        .legal-brand {
+            display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #fff;
+        }
+        .legal-brand img {
+            width: 40px; height: 40px; object-fit: contain;
+            filter: drop-shadow(0 0 12px rgba(6, 196, 206, 0.45));
+        }
+        .legal-brand-title { font-family: var(--font-en); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; line-height: 1.1; }
+        .legal-brand-title span { color: var(--primary); }
+        .legal-brand-sub { display: block; font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
+
+        .legal-nav-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .legal-lang-switch {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px; border-radius: 999px;
+        }
+        .legal-lang-btn {
+            background: transparent; border: none; color: var(--text-muted);
+            font-family: var(--font-en); font-size: 0.78rem; font-weight: 700;
+            padding: 6px 12px; border-radius: 999px; transition: 0.22s ease;
+        }
+        .legal-lang-btn:hover { color: #fff; }
+        .legal-lang-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #020205; box-shadow: 0 4px 14px rgba(6, 196, 206, 0.35);
+        }
+        .legal-back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff; font-size: 0.86rem; font-weight: 700; transition: 0.25s ease;
+        }
+        .legal-back-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+
+        .legal-main { max-width: 1040px; margin: 0 auto; padding: 54px 22px 72px; position: relative; z-index: 2; }
+        .legal-hero {
+            text-align: center; max-width: 780px; margin: 0 auto 40px;
+        }
+        .legal-pills {
+            display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+        }
+        .legal-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+            background: rgba(6, 196, 206, 0.1); border: 1px solid rgba(6, 196, 206, 0.28); color: var(--primary);
+        }
+        .legal-pill.muted {
+            background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); color: var(--text-muted);
+        }
+        .legal-hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); margin: 8px 0 16px; line-height: 1.2; }
+        .legal-hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .legal-intro { color: var(--text-muted); font-size: 1.04rem; line-height: 1.8; }
+
+        .legal-tabs-bar {
+            display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 36px;
+        }
+        .legal-doc-tab {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 20px; border-radius: 14px; font-weight: 700; font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09);
+            color: var(--text-muted); transition: 0.25s ease;
+        }
+        .legal-doc-tab:hover { color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+        .legal-doc-tab.active {
+            background: rgba(6, 196, 206, 0.13); border-color: rgba(6, 196, 206, 0.45);
+            color: #fff; box-shadow: 0 10px 28px -10px rgba(6, 196, 206, 0.45);
+        }
+        .legal-doc-tab.active i { color: var(--primary); }
+
+        .legal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .legal-card {
+            background: rgba(15, 16, 24, 0.62);
+            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 22px; padding: 26px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .legal-card:hover { transform: translateY(-3px); border-color: rgba(6, 196, 206, 0.32); }
+        .legal-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+        .legal-num {
+            width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+            background: rgba(6, 196, 206, 0.12); border: 1px solid rgba(6, 196, 206, 0.28);
+            color: var(--primary); font-family: var(--font-en); font-weight: 800; font-size: 0.95rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .legal-card h2 { font-size: 1.15rem; color: #fff; margin: 0; letter-spacing: 0; line-height: 1.35; }
+        .legal-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin: 0; }
+
+        .legal-cta-box {
+            margin-top: 32px;
+            background: linear-gradient(135deg, rgba(6, 196, 206, 0.1), rgba(79, 172, 254, 0.06));
+            border: 1px solid rgba(6, 196, 206, 0.28);
+            border-radius: 24px; padding: 30px;
+            display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap;
+        }
+        .legal-cta-text { flex: 1; min-width: 250px; }
+        .legal-cta-text h3 { font-size: 1.25rem; margin: 0 0 6px; color: #fff; letter-spacing: 0; }
+        .legal-cta-text p { margin: 0; color: var(--text-muted); font-size: 0.94rem; line-height: 1.7; }
+        .legal-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .legal-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+            padding: 12px 20px; border-radius: 14px; font-weight: 700; font-size: 0.92rem; transition: 0.25s ease;
+        }
+        .legal-btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #020205;
+            box-shadow: 0 10px 24px -8px rgba(6, 196, 206, 0.55);
+        }
+        .legal-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .legal-btn-wa {
+            background: rgba(37, 211, 102, 0.14); border: 1px solid rgba(37, 211, 102, 0.35); color: #4ade80;
+        }
+        .legal-btn-wa:hover { background: rgba(37, 211, 102, 0.22); transform: translateY(-2px); }
+
+        .legal-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 24px 22px 34px; text-align: center; color: var(--text-muted); font-size: 0.86rem;
+        }
+        .legal-footer-links {
+            display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 10px;
+        }
+        .legal-footer-links a { color: var(--text-muted); }
+        .legal-footer-links a:hover { color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .legal-grid { grid-template-columns: 1fr; }
+            .legal-main { padding: 34px 16px 54px; }
+            .legal-card { padding: 20px 18px; border-radius: 18px; }
+            .legal-cta-box { padding: 22px 18px; flex-direction: column; align-items: stretch; text-align: center; }
+            .legal-cta-actions { flex-direction: column; }
+            .legal-btn { width: 100%; }
+            .legal-brand-sub { display: none; }
+        }
+    </style>
 </head>
-<body style="background:#05050a;color:#fff;font-family:'Outfit',sans-serif;line-height:1.7;padding:40px 20px;">
-    <main style="max-width:820px;margin:0 auto;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:36px;">
-        <h1 style="margin-top:0;color:#06c4ce;">Terms of Service</h1>
-        <p><strong>Effective Date:</strong> December 2026 — <strong>DevNaji (Ahmed Al-Ghanmi)</strong>, Istanbul, Turkey.</p>
-        <h2>1. Services & Quotations</h2>
-        <p>All software engineering, web, mobile, and consulting engagements are scoped and agreed upon via written quotation or contract prior to project initiation.</p>
-        <h2>2. Intellectual Property</h2>
-        <p>Portfolio showcases, branding, and custom source code owned by DevNaji remain protected unless explicitly transferred under a signed client agreement.</p>
-        <h2>3. Acceptable Use</h2>
-        <p>Automated abuse, scraping beyond stated <code>robots.txt</code> / <code>Content-Signal</code> policies, or unauthorized access attempts against administrative endpoints are prohibited.</p>
-        <h2>4. Contact</h2>
-        <p>Questions regarding these terms may be sent to <a href="mailto:hello@devnaji.com" style="color:#06c4ce;">hello@devnaji.com</a>.</p>
-        <p style="margin-top:30px;"><a href="index.html" style="color:#06c4ce;">&larr; Back to Homepage</a> | <a href="privacy.html" style="color:#06c4ce;">Privacy Policy</a></p>
+<body class="legal-body" data-legal-page="terms">
+    <div class="noise-overlay"></div>
+
+    <header class="legal-header">
+        <div class="legal-nav">
+            <a href="index.html" class="legal-brand">
+                <img src="images/logo.png" alt="DevNaji Logo">
+                <div>
+                    <div class="legal-brand-title">Dev<span>Naji</span></div>
+                    <span class="legal-brand-sub" data-i18n="brand_sub">هندسة البرمجيات والحلول الرقمية</span>
+                </div>
+            </a>
+
+            <div class="legal-nav-controls">
+                <div class="legal-lang-switch" role="group" aria-label="Language switcher">
+                    <button type="button" class="legal-lang-btn active" data-lang="ar">AR</button>
+                    <button type="button" class="legal-lang-btn" data-lang="en">EN</button>
+                    <button type="button" class="legal-lang-btn" data-lang="tr">TR</button>
+                </div>
+                <a href="index.html" class="legal-back-btn">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="nav_back_home">العودة للرئيسية</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="legal-main">
+        <div class="legal-hero">
+            <div class="legal-pills">
+                <span class="legal-pill"><i class="fa-solid fa-scale-balanced"></i> <span data-i18n="badge_legal">وثيقة قانونية رسمية</span></span>
+                <span class="legal-pill muted"><i class="fa-regular fa-calendar-check"></i> <span data-i18n="updated_label">آخر تحديث: ديسمبر 2026</span></span>
+                <span class="legal-pill muted"><i class="fa-solid fa-location-dot"></i> <span data-i18n="jurisdiction_label">إسطنبول، تركيا — DevNaji (أحمد الغانمي)</span></span>
+            </div>
+            <span class="kicker en-font" data-i18n="terms_kicker">[ TERMS OF SERVICE ]</span>
+            <h1 data-i18n="terms_h1">شروط <span>الخدمة والتعاقد</span></h1>
+            <p class="legal-intro" data-i18n="terms_intro">تنظم هذه الوثيقة العلاقة المهنية والقانونية عند تصفحك لمنصة DevNaji (devnaji.com) أو التعاقد معنا لتصميم وتطوير الأنظمة، المواقع، المتاجر الإلكترونية، وتطبيقات الجوال.</p>
+        </div>
+
+        <nav class="legal-tabs-bar" aria-label="Legal documents">
+            <a href="terms.html" class="legal-doc-tab active">
+                <i class="fa-solid fa-file-contract"></i>
+                <span data-i18n="nav_terms">شروط الخدمة</span>
+            </a>
+            <a href="privacy.html" class="legal-doc-tab">
+                <i class="fa-solid fa-user-shield"></i>
+                <span data-i18n="nav_privacy">سياسة الخصوصية</span>
+            </a>
+            <a href="index.html#contact" class="legal-doc-tab">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span data-i18n="nav_contact_cta">اطلب عرض سعر</span>
+            </a>
+        </nav>
+
+        <section class="legal-grid" aria-label="Terms sections">
+            <article class="legal-card">
+                <div class="legal-card-head">
+                    <span class="legal-num">01</span>
+                    <h2 data-i18n="terms_s1_title">نطاق الخدمات الهندسية وعروض الأسعار</h2>
+                </div>
+                <p data-i18n="terms_s1_body">تُقدَّم جميع خدمات هندسة البرمجيات، تطوير الويب والتطبيقات، تصميم الأنظمة (ERP/CRM)، وتكامل الذكاء الاصطناعي بناءً على وثيقة عرض سعر مكتوبة أو عقد عمل يحدد المتطلبات الفنية، الجدول الزمني، والتكلفة الإجمالية بوضوح قبل بدء التنفيذ.</p>
+            </article>
+
+            <article class="legal-card">
+                <div class="legal-card-head">
+                    <span class="legal-num">02</span>
+                    <h2 data-i18n="terms_s2_title">مراحل التنفيذ والتسليم والتعديلات</h2>
+                </div>
+                <p data-i18n="terms_s2_body">يُنفذ كل مشروع عبر مراحل هندسية واضحة (التحليل، التصميم، التطوير، الاختبار، والإطلاق). يشمل كل عرض سعر جولات مراجعة محددة لضمان مطابقة المخرجات للمواصفات المتفق عليها، وتُحتسب أي إضافات خارج النطاق الأصلي بملحق مستقل بعد موافقة العميل.</p>
+            </article>
+
+            <article class="legal-card">
+                <div class="legal-card-head">
+                    <span class="legal-num">03</span>
+                    <h2 data-i18n="terms_s3_title">المدفوعات والاستضافة وتراخيص الطرف الثالث</h2>
+                </div>
+                <p data-i18n="terms_s3_body">تُربط الدفعات المالية بمراحل الإنجاز المتفق عليها في عرض السعر. ما لم يُنص كتابياً على خلاف ذلك، فإن رسوم النطاقات (Domains)، الخوادم السحابية، بوابات الدفع، أو تراخيص واجهات البرمجة الخارجية (APIs) تكون باسم العميل وتحت ملكيته المباشرة.</p>
+            </article>
+
+            <article class="legal-card">
+                <div class="legal-card-head">
+                    <span class="legal-num">04</span>
+                    <h2 data-i18n="terms_s4_title">الملكية الفكرية وملكية الكود المصدري</h2>
+                </div>
+                <p data-i18n="terms_s4_body">تنتقل ملكية الكود المصدري والمخرجات المخصصة للعميل فور سداد كامل المستحقات المتفق عليها، مع احتفاظ DevNaji بحق عرض المشروع ضمن معرض الأعمال (Portfolio) ما لم يطلب العميل اتفاقية عدم إفصاح (NDA). تظل هوية ومحتوى منصة devnaji.com محمية بحقوق الملكية الفكرية.</p>
+            </article>
+
+            <article class="legal-card">
+                <div class="legal-card-head">
+                    <span class="legal-num">05</span>
+                    <h2 data-i18n="terms_s5_title">الاستخدام المقبول للمنصة وواجهات الوكلاء (Agents)</h2>
+                </div>
+                <p data-i18n="terms_s5_body">يُحظر أي استخدام مسيء للموقع أو إرسال طلبات عشوائية أو محاولة الوصول غير المصرح به إلى لوحة الإدارة أو واجهات البرمجة المحمية. تلتزم عناكب البحث ووكلاء الذكاء الاصطناعي بسياسات robots.txt وإشارات Content-Signal المعلنة.</p>
+            </article>
+
+            <article class="legal-card">
+                <div class="legal-card-head">
+                    <span class="legal-num">06</span>
+                    <h2 data-i18n="terms_s6_title">الضمان والدعم الفني والتواصل</h2>
+                </div>
+                <p data-i18n="terms_s6_body">نوفر فترة ضمان فني بعد الإطلاق لمعالجة أي خلل برمجي ضمن النطاق المتفق عليه، مع إمكانية التعاقد على باقات صيانة وتطوير مستمرة. لأي استفسار تعاقدي يسعدنا تواصلك عبر القنوات الرسمية أدناه.</p>
+            </article>
+        </section>
+
+        <div class="legal-cta-box">
+            <div class="legal-cta-text">
+                <h3 data-i18n="cta_box_title">هل لديك استفسار حول مشروعك أو شروط التعاقد؟</h3>
+                <p data-i18n="cta_box_sub">تواصل معنا مباشرة عبر البريد الرسمي أو واتساب للحصول على توضيح فوري وعرض سعر مفصل.</p>
+            </div>
+            <div class="legal-cta-actions">
+                <a href="mailto:hello@devnaji.com" data-dynamic-email class="legal-btn legal-btn-primary">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span data-i18n="cta_email_btn">مراسلة عبر البريد</span>
+                </a>
+                <a href="https://wa.me/905355255446" data-dynamic-wa target="_blank" rel="noopener noreferrer" class="legal-btn legal-btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span data-i18n="cta_wa_btn">تواصل عبر واتساب</span>
+                </a>
+            </div>
+        </div>
     </main>
+
+    <footer class="legal-footer">
+        <p>&copy; 2026 <span data-i18n="footer_rights">جميع الحقوق محفوظة لأحمد الغانمي — DevNaji</span></p>
+        <div class="legal-footer-links">
+            <a href="index.html" data-i18n="nav_back_home">العودة للرئيسية</a>
+            <a href="terms.html" data-i18n="nav_terms">شروط الخدمة</a>
+            <a href="privacy.html" data-i18n="nav_privacy">سياسة الخصوصية</a>
+            <a href="llms.txt" class="en-font">llms.txt</a>
+        </div>
+    </footer>
+
+    <script src="js/legal.js"></script>
 </body>
 </html>

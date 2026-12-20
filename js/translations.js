@@ -181,7 +181,9 @@ window.translations = {
         faq_q3: "هل يتوفر دعم فني وصيانة بعد الإطلاق؟",
         faq_a3: "نعم، نوفر باقات دعم فني مستمرة، مراقبة أداء وأمان، وتحديثات دورية لضمان استقرار مشروعك ونموه.",
         faq_q4: "كيف أطلب عرض سعر لمشروعي؟",
-        faq_a4: "يمكنك تعبئة نموذج طلب عرض السعر في الأسفل وتحديد الميزانية والوقت المتوقع، وسيتواصل معك فريقنا خلال 24 ساعة."
+        faq_a4: "يمكنك تعبئة نموذج طلب عرض السعر في الأسفل وتحديد الميزانية والوقت المتوقع، وسيتواصل معك فريقنا خلال 24 ساعة.",
+        footer_terms: "شروط الخدمة",
+        footer_privacy: "سياسة الخصوصية"
     },
     en: {
         nav_home: "Portal",
@@ -365,7 +367,9 @@ window.translations = {
         faq_q3: "Do you provide post-launch support and maintenance?",
         faq_a3: "Yes, we offer ongoing technical support, security monitoring, performance optimization, and feature updates after launch.",
         faq_q4: "How can I request a project quotation?",
-        faq_a4: "Fill out the quotation form below with your requirements, budget, and timeline, and we will get back to you within 24 hours."
+        faq_a4: "Fill out the quotation form below with your requirements, budget, and timeline, and we will get back to you within 24 hours.",
+        footer_terms: "Terms of Service",
+        footer_privacy: "Privacy Policy"
     },
     tr: {
         nav_home: "Portal",
@@ -549,6 +553,8 @@ window.translations = {
         faq_q3: "Yayın sonrası teknik destek sağlıyor musunuz?",
         faq_a3: "Evet, yayın sonrasında kesintisiz teknik destek, güvenlik takibi, performans iyileştirme ve düzenli güncellemeler sunuyoruz.",
         faq_q4: "Projem için nasıl fiyat teklifi alabilirim?",
-        faq_a4: "Aşağıdaki teklif formunu bütçe ve zaman planınızla doldurabilirsiniz; ekibimiz 24 saat içinde sizinle iletişime geçecektir."
+        faq_a4: "Aşağıdaki teklif formunu bütçe ve zaman planınızla doldurabilirsiniz; ekibimiz 24 saat içinde sizinle iletişime geçecektir.",
+        footer_terms: "Hizmet Şartları",
+        footer_privacy: "Gizlilik Politikası"
     }
 };

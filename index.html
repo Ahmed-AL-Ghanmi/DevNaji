@@ -1027,8 +1027,8 @@
                 <div class="footer-legal-links" style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:0.88rem;">
                     <a href="#bento-master" style="color:var(--text-muted);text-decoration:none;" data-i18n="nav_about">من أنا</a>
                     <a href="#contact" style="color:var(--text-muted);text-decoration:none;" data-i18n="nav_contact">تواصل معي</a>
-                    <a href="terms.html" style="color:var(--text-muted);text-decoration:none;">Terms of Service</a>
-                    <a href="privacy.html" style="color:var(--text-muted);text-decoration:none;">Privacy Policy</a>
+                    <a href="terms.html" style="color:var(--text-muted);text-decoration:none;" data-i18n="footer_terms">شروط الخدمة</a>
+                    <a href="privacy.html" style="color:var(--text-muted);text-decoration:none;" data-i18n="footer_privacy">سياسة الخصوصية</a>
                     <a href="llms.txt" style="color:var(--text-muted);text-decoration:none;">llms.txt</a>
                 </div>
             </div>
@@ -1435,7 +1435,7 @@
                         statusKey = 'hero_status_limited';
                     }
                     bioStatusText.setAttribute('data-i18n', statusKey);
-                    const lang = localStorage.getItem('devnaji_lang') || document.documentElement.lang || 'ar';
+                    const lang = localStorage.getItem('selectedLang') || localStorage.getItem('devnaji_lang') || document.documentElement.lang || 'ar';
                     const translated = window.translations?.[lang]?.[statusKey] || window.translations?.ar?.[statusKey];
                     if (translated) bioStatusText.textContent = translated;
                 }

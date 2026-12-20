@@ -41,7 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* --- V27 i18n Multi-Language Logic --- */
-    let currentLang = localStorage.getItem('selectedLang');
+    const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+    let currentLang = ['ar', 'en', 'tr'].includes(urlLang)
+        ? urlLang
+        : (localStorage.getItem('selectedLang') || localStorage.getItem('devnaji_lang'));
     if (!currentLang) {
         const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
         if (userLang.startsWith('ar')) currentLang = 'ar';
@@ -59,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function setLanguage(lang) {
         currentLang = lang;
         localStorage.setItem('selectedLang', lang);
+        localStorage.setItem('devnaji_lang', lang);
         
         // Update HTML attributes
         document.documentElement.lang = lang;
