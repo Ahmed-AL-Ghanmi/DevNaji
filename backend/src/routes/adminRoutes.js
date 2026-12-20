@@ -20,6 +20,7 @@ router.get('/reviews', requireRole('admin', 'editor', 'viewer'), reviewsControll
 // Inquiries management
 router.get('/inquiries', requireRole('admin', 'editor', 'viewer'), inquiriesController.listAdmin);
 router.put('/inquiries/:id', requireRole('admin', 'editor'), csrfProtection, inquiriesController.updateAdmin);
+router.delete('/inquiries/:id', requireRole('admin'), csrfProtection, inquiriesController.removeAdmin);
 
 // Clients CRM
 router.get('/clients', requireRole('admin', 'editor', 'viewer'), clientsController.list);

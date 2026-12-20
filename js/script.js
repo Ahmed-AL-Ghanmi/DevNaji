@@ -1,14 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- V13 Elite Splash Screen Fadeout (Optimized: no artificial LCP block) --- */
+    /* --- V13 Elite Video Splash Screen Fadeout --- */
+    const preloader = document.querySelector('.preloader');
+    const preloaderVideo = document.getElementById('preloaderVideo');
+    let preloaderClosed = false;
     const hidePreloader = () => {
-        const preloader = document.querySelector('.preloader');
-        if (preloader && preloader.style.display !== 'none') {
-            preloader.classList.add('fade-out');
-            setTimeout(() => { preloader.style.display = 'none'; }, 350);
-        }
+        if (preloaderClosed || !preloader) return;
+        preloaderClosed = true;
+        preloader.classList.add('fade-out');
+        setTimeout(() => { preloader.style.display = 'none'; }, 450);
     };
-    requestAnimationFrame(hidePreloader);
+    if (preloader) {
+        preloader.addEventListener('click', hidePreloader);
+        if (preloaderVideo) {
+            preloaderVideo.addEventListener('ended', hidePreloader, { once: true });
+            preloaderVideo.addEventListener('error', hidePreloader, { once: true });
+            const playPromise = preloaderVideo.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => { /* fallback timer will close */ });
+            }
+        }
+        setTimeout(hidePreloader, 2400);
+    }
 
     /* --- V16 Hamburger Menu logic --- */
     const hamburger = document.querySelector('.hamburger');
@@ -1043,16 +1056,5 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-
-    /* --- Floating Back-To-Top Button --- */
-    const backToTopBtn = document.getElementById('backToTopBtn');
-    if (backToTopBtn) {
-        window.addEventListener('scroll', () => {
-            backToTopBtn.classList.toggle('visible', window.scrollY > 500);
-        }, { passive: true });
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
 });
 

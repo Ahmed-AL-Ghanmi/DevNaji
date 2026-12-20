@@ -174,13 +174,10 @@
     <!-- Top Scroll Progress -->
     <div class="top-scroll-progress"></div>
 
-    <!-- V13 Elite Preloader -->
+    <!-- V13 Elite Video Preloader -->
     <div class="preloader">
-        <div class="preloader-content">
-            <div class="premium-logo-wrap">
-                <div class="logo-ring"></div>
-                <img src="images/logo.png" alt="DevNaji Logo" class="logo-img-inside">
-            </div>
+        <div class="preloader-content preloader-video-wrap">
+            <video id="preloaderVideo" class="preloader-video" src="images/preloader.mp4" autoplay muted playsinline preload="auto" poster="images/logo.png"></video>
         </div>
     </div>
 
@@ -1323,11 +1320,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Floating Back To Top -->
-    <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="Back to top">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
 
     <!-- Review Modal -->
     <div id="reviewModal" style="display: none; opacity: 0; visibility: hidden; flex-direction: column; padding: 20px; position: fixed; inset: 0; z-index: 100000; background: rgba(2,2,5,0.85); backdrop-filter: blur(10px); align-items: center; justify-content: center; transition: opacity 0.3s, visibility 0.3s;">

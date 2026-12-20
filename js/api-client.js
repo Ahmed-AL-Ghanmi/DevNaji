@@ -354,3 +354,9 @@ export const updateInquiryStatus = async (id, status) => {
     });
     return res.data;
 };
+
+export const deleteAdminInquiry = async (id) => {
+    return apiRequest(`/admin/inquiries/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+    });
+};

@@ -12,6 +12,7 @@ import {
     uploadProjectImage,
     getAdminInquiries,
     updateInquiryStatus,
+    deleteAdminInquiry,
     getAdminClients,
     createAdminClient,
     deleteAdminClient,
@@ -603,6 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </select>
                     <button class="btn-sm btn-edit convert-inquiry-btn" data-id="${escapeHTML(String(inq.id))}"><i class="fa-solid fa-user-plus"></i> تحويل لعميل</button>
                     ${inq.phone ? `<a class="btn-sm btn-approve" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${escapeHTML(String(inq.phone).replace(/[^0-9]/g, ''))}"><i class="fa-brands fa-whatsapp"></i> رد واتساب</a>` : `<a class="btn-sm btn-secondary" style="text-decoration:none;" href="mailto:${escapeHTML(inq.email)}"><i class="fa-solid fa-envelope"></i> رد إيميل</a>`}
+                    <button class="btn-sm btn-delete delete-inquiry-btn" data-id="${escapeHTML(String(inq.id))}"><i class="fa-solid fa-trash"></i> حذف</button>
                 </div>
             `;
             inquiriesContainer.appendChild(card);
@@ -636,6 +638,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     await loadClients();
                     await loadInquiries();
                 } catch (err) { showToast('خطأ في التحويل: ' + err.message, true); }
+            });
+        });
+
+        inquiriesContainer.querySelectorAll('.delete-inquiry-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = e.currentTarget.getAttribute('data-id');
+                if (!confirm('هل أنت متأكد من حذف هذا الطلب نهائياً؟')) return;
+                try {
+                    await deleteAdminInquiry(id);
+                    showToast('🗑️ تم حذف الطلب بنجاح');
+                    await loadInquiries();
+                    if (typeof updateOverviewStats === 'function') updateOverviewStats();
+                } catch (err) { showToast('خطأ في الحذف: ' + err.message, true); }
             });
         });
     }

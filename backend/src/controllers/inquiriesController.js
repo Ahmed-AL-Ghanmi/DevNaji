@@ -102,3 +102,32 @@ exports.updateAdmin = async (req, res, next) => {
         next(err);
     }
 };
+
+exports.removeAdmin = async (req, res, next) => {
+    try {
+        const id = parseInt(req.params.id, 10);
+        if (!Number.isInteger(id) || id <= 0) {
+            return next(new AppError('Invalid inquiry ID.', 400));
+        }
+
+        const existing = await db.query('SELECT id, name, email FROM inquiries WHERE id = ? LIMIT 1', [id]);
+        if (!existing[0]) {
+            return next(new AppError('Inquiry not found.', 404));
+        }
+
+        await db.query('DELETE FROM inquiries WHERE id = ?', [id]);
+
+        await logAudit({
+            userId: req.user.id,
+            action: 'INQUIRY_DELETE',
+            entityType: 'inquiry',
+            entityId: id,
+            details: { name: existing[0].name, email: existing[0].email },
+            ipAddress: getClientIp(req),
+        });
+
+        res.json({ success: true, message: 'Inquiry deleted.' });
+    } catch (err) {
+        next(err);
+    }
+};
