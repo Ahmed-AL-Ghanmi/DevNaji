@@ -1,74 +1,288 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- V13 Seamless Fullscreen Motion Preloader --- */
+    /* --- V13 Cinema Code Preloader (Real 3D Logo + SVG Laser Mask + Plasma Canvas) --- */
     const preloader = document.querySelector('.preloader');
-    const preloaderVideo = document.getElementById('preloaderVideo');
+    const preloaderCanvas = document.getElementById('preloaderCanvas');
     let preloaderClosed = false;
-    let bootFailTimer = null;
-    let maxPlayTimer = null;
+    let preloaderRaf = null;
 
     const hidePreloader = () => {
         if (preloaderClosed || !preloader) return;
         preloaderClosed = true;
-        if (bootFailTimer) clearTimeout(bootFailTimer);
-        if (maxPlayTimer) clearTimeout(maxPlayTimer);
+        if (preloaderRaf) cancelAnimationFrame(preloaderRaf);
         document.documentElement.style.overflow = '';
         preloader.classList.add('fade-out');
-        setTimeout(() => {
-            if (preloaderVideo && !preloaderVideo.paused) {
-                try { preloaderVideo.pause(); } catch {}
-            }
-            preloader.style.display = 'none';
-        }, 760);
+        setTimeout(() => { preloader.style.display = 'none'; }, 680);
     };
 
     if (preloader) {
         document.documentElement.style.overflow = 'hidden';
-        preloader.addEventListener('contextmenu', (e) => e.preventDefault());
 
-        if (preloaderVideo) {
-            preloaderVideo.disablePictureInPicture = true;
-            preloaderVideo.controls = false;
+        const logoSvg = document.getElementById('preloaderLogoSvg');
+        const maskStem = document.getElementById('dnMaskStem');
+        const maskD = document.getElementById('dnMaskD');
+        const maskN = document.getElementById('dnMaskN');
+        const maskFull = document.getElementById('dnMaskFull');
+        const trace1 = document.getElementById('dnLaserTrace1');
+        const trace2 = document.getElementById('dnLaserTrace2');
+        const logoReflect = preloader.querySelector('.preloader-logo-reflection');
+        const brandText = document.getElementById('preloaderBrandText');
+        const brandReflect = document.getElementById('preloaderBrandReflect');
+        const laserBeam = document.getElementById('preloaderLaserBeam');
+        const progressFill = document.getElementById('preloaderProgressFill');
 
-            const markPlaying = () => {
-                if (preloaderVideo.classList.contains('is-playing')) return;
-                preloaderVideo.classList.add('is-playing');
-                if (bootFailTimer) clearTimeout(bootFailTimer);
-                if (!maxPlayTimer) {
-                    maxPlayTimer = setTimeout(hidePreloader, 14000);
-                }
-            };
+        const prepPath = (el) => {
+            if (!el || typeof el.getTotalLength !== 'function') return 0;
+            const len = el.getTotalLength();
+            el.style.strokeDasharray = `${len}`;
+            el.style.strokeDashoffset = `${len}`;
+            return len;
+        };
 
-            preloaderVideo.addEventListener('playing', markPlaying, { once: true });
-            preloaderVideo.addEventListener('timeupdate', () => {
-                if (preloaderVideo.currentTime > 0.02) {
-                    markPlaying();
-                }
-                if (
-                    Number.isFinite(preloaderVideo.duration) &&
-                    preloaderVideo.duration > 1 &&
-                    preloaderVideo.currentTime >= preloaderVideo.duration - 0.5
-                ) {
-                    hidePreloader();
-                }
-            });
-            preloaderVideo.addEventListener('ended', hidePreloader, { once: true });
-            preloaderVideo.addEventListener('error', hidePreloader, { once: true });
+        const lenStem = prepPath(maskStem);
+        const lenD = prepPath(maskD);
+        const lenN = prepPath(maskN);
+        const lenT1 = prepPath(trace1);
+        const lenT2 = prepPath(trace2);
 
-            // Fallback only if video never begins playing within 7s (e.g. strict battery saver / offline)
-            bootFailTimer = setTimeout(() => {
-                if (!preloaderVideo.classList.contains('is-playing')) {
-                    hidePreloader();
-                }
-            }, 7000);
-
-            const playPromise = preloaderVideo.play();
-            if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(() => setTimeout(hidePreloader, 350));
-            }
-        } else {
-            hidePreloader();
+        const ctx = preloaderCanvas && preloaderCanvas.getContext ? preloaderCanvas.getContext('2d') : null;
+        let vw = window.innerWidth;
+        let vh = window.innerHeight;
+        if (ctx) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            preloaderCanvas.width = Math.floor(vw * dpr);
+            preloaderCanvas.height = Math.floor(vh * dpr);
+            ctx.scale(dpr, dpr);
         }
+
+        const ambient = Array.from({ length: 34 }, () => ({
+            x: Math.random() * vw,
+            y: Math.random() * vh,
+            r: 0.9 + Math.random() * 2.2,
+            a: 0.14 + Math.random() * 0.42,
+            vy: -0.18 - Math.random() * 0.28
+        }));
+        const liveSparks = [];
+        const spawnSpark = (x, y, count = 3) => {
+            for (let i = 0; i < count; i++) {
+                if (liveSparks.length > 130) liveSparks.shift();
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 0.7 + Math.random() * 3.2;
+                liveSparks.push({
+                    x,
+                    y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 0.35,
+                    r: 1.1 + Math.random() * 2.2,
+                    life: 1,
+                    decay: 0.022 + Math.random() * 0.025
+                });
+            }
+        };
+
+        const svgToScreen = (pt) => {
+            if (!logoSvg || !pt) return { x: vw / 2, y: vh / 2 - 40 };
+            const rect = logoSvg.getBoundingClientRect();
+            return {
+                x: rect.left + (pt.x / 260) * rect.width,
+                y: rect.top + (pt.y / 164) * rect.height
+            };
+        };
+
+        const easeOutCubic = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+        const start = performance.now();
+        const totalMs = 3350;
+
+        // Allow quick skip after 0.9s if user taps/clicks
+        preloader.addEventListener('click', () => {
+            if (performance.now() - start > 900) hidePreloader();
+        });
+
+        const animatePreloader = (now) => {
+            if (preloaderClosed) return;
+            const elapsed = now - start;
+            const t = Math.min(elapsed / totalMs, 1);
+
+            if (progressFill) {
+                progressFill.style.width = `${Math.min(100, easeOutCubic(t * 1.06) * 100).toFixed(1)}%`;
+            }
+
+            const svgRect = logoSvg ? logoSvg.getBoundingClientRect() : { left: vw / 2 - 100, top: vh / 2 - 110, width: 200, height: 126 };
+            const cx = svgRect.left + svgRect.width / 2;
+            const cy = svgRect.top + svgRect.height / 2;
+            const floorY = svgRect.top + svgRect.height + 16;
+
+            if (ctx) {
+                ctx.clearRect(0, 0, vw, vh);
+
+                // Subtle 3D perspective floor grid
+                ctx.save();
+                ctx.strokeStyle = 'rgba(0, 242, 254, 0.045)';
+                ctx.lineWidth = 1;
+                for (let row = 0; row < 9; row++) {
+                    const fy = floorY + row * row * 2.6;
+                    if (fy > vh) break;
+                    ctx.beginPath();
+                    ctx.moveTo(0, fy);
+                    ctx.lineTo(vw, fy);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // Ambient bokeh particles
+                ambient.forEach((p) => {
+                    p.y += p.vy;
+                    if (p.y < -8) p.y = vh + 8;
+                    ctx.fillStyle = `rgba(76, 227, 232, ${p.a})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Phase 1 (0.0 -> 0.34): Braided cyan energy ribbons rush in from left & right
+                if (t < 0.36) {
+                    const rp = Math.min(t / 0.28, 1);
+                    const rAlpha = t < 0.24 ? 1 : Math.max(0, 1 - (t - 0.24) / 0.12);
+                    [-1, 1].forEach((side) => {
+                        const sx = side < 0 ? -50 : vw + 50;
+                        const tx = side < 0 ? svgRect.left + 12 : svgRect.left + svgRect.width - 12;
+                        const ty = side < 0 ? svgRect.top + 22 : svgRect.top + svgRect.height - 20;
+                        [0, 1].forEach((strand) => {
+                            ctx.save();
+                            ctx.globalCompositeOperation = 'lighter';
+                            ctx.beginPath();
+                            const steps = 28;
+                            const head = Math.max(2, Math.floor(steps * rp));
+                            for (let s = 0; s <= head; s++) {
+                                const u = s / steps;
+                                const px = sx + (tx - sx) * u;
+                                const py = cy + (ty - cy) * u + Math.sin(u * Math.PI * 2.5 + strand * 2.2) * 26 * (1 - u);
+                                if (s === 0) ctx.moveTo(px, py);
+                                else ctx.lineTo(px, py);
+                            }
+                            ctx.strokeStyle = `rgba(0, 242, 254, ${0.58 * rAlpha})`;
+                            ctx.lineWidth = strand === 0 ? 5.5 : 3.2;
+                            ctx.shadowColor = '#00f2fe';
+                            ctx.shadowBlur = 20;
+                            ctx.stroke();
+                            ctx.strokeStyle = `rgba(235, 255, 255, ${0.78 * rAlpha})`;
+                            ctx.lineWidth = 1.4;
+                            ctx.stroke();
+                            ctx.restore();
+                        });
+                    });
+                }
+            }
+
+            // Phase 2 (0.12 -> 0.56): SVG Laser Mask progressively forges the real 3D DN Logo
+            const dProg = easeOutCubic((t - 0.11) / 0.24);
+            const stemProg = easeOutCubic((t - 0.16) / 0.18);
+            const nProg = easeOutCubic((t - 0.24) / 0.28);
+
+            if (maskD && lenD) maskD.style.strokeDashoffset = `${lenD * (1 - dProg)}`;
+            if (maskStem && lenStem) maskStem.style.strokeDashoffset = `${lenStem * (1 - stemProg)}`;
+            if (maskN && lenN) maskN.style.strokeDashoffset = `${lenN * (1 - nProg)}`;
+
+            const traceAlpha = t < 0.11 ? 0 : (t < 0.48 ? 0.95 : Math.max(0, 0.95 * (1 - (t - 0.48) / 0.14)));
+            if (trace1 && lenT1) {
+                trace1.style.opacity = `${traceAlpha}`;
+                trace1.style.strokeDashoffset = `${lenT1 * (1 - dProg)}`;
+                if (ctx && dProg > 0.02 && dProg < 0.98) {
+                    const tip1 = svgToScreen(trace1.getPointAtLength(lenT1 * dProg));
+                    spawnSpark(tip1.x, tip1.y, 3);
+                }
+            }
+            if (trace2 && lenT2) {
+                trace2.style.opacity = `${traceAlpha}`;
+                trace2.style.strokeDashoffset = `${lenT2 * (1 - nProg)}`;
+                if (ctx && nProg > 0.02 && nProg < 0.99) {
+                    const tip2 = svgToScreen(trace2.getPointAtLength(lenT2 * nProg));
+                    spawnSpark(tip2.x, tip2.y, 4);
+                }
+            }
+
+            if (maskFull) {
+                const fullOp = t < 0.46 ? 0 : Math.min(1, (t - 0.46) / 0.1);
+                maskFull.setAttribute('opacity', `${fullOp}`);
+            }
+            if (logoReflect && t > 0.45) {
+                logoReflect.classList.add('visible');
+            }
+
+            // Phase 3 (0.44 -> 0.80): 3D Concentric Floor Plasma Rings beneath DN Logo
+            if (ctx && t > 0.44 && t < 0.84) {
+                const rt = (t - 0.44) / 0.4;
+                [0, 0.18].forEach((delay) => {
+                    const rp = Math.max(0, Math.min((rt - delay) / 0.82, 1));
+                    if (rp <= 0) return;
+                    const rx = 45 + rp * Math.min(210, vw * 0.34);
+                    const ry = rx * 0.21;
+                    const ra = Math.sin(rp * Math.PI) * 0.72;
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(0, 242, 254, ${ra})`;
+                    ctx.lineWidth = 2.2;
+                    ctx.shadowColor = '#00f2fe';
+                    ctx.shadowBlur = 16;
+                    ctx.beginPath();
+                    ctx.ellipse(cx, floorY, rx, ry, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                });
+            }
+
+            // Phase 4 (0.52 -> 0.82): Laser Beam sweeps across DevNaji text + floor reflection
+            if (brandText) {
+                const bp = easeOutCubic((t - 0.52) / 0.27);
+                const clipRight = (100 - bp * 100).toFixed(1);
+                brandText.style.clipPath = `inset(0 ${clipRight}% 0 0)`;
+                if (brandReflect) {
+                    brandReflect.style.clipPath = `inset(0 ${clipRight}% 0 0)`;
+                }
+                if (laserBeam) {
+                    if (t >= 0.52 && t <= 0.81) {
+                        const bRect = brandText.getBoundingClientRect();
+                        laserBeam.style.opacity = `${Math.sin(((t - 0.52) / 0.29) * Math.PI).toFixed(2)}`;
+                        laserBeam.style.left = `${(bp * 100).toFixed(1)}%`;
+                        if (ctx && bRect.width > 0) {
+                            spawnSpark(bRect.left + bRect.width * bp, bRect.top + bRect.height * 0.52, 3);
+                        }
+                    } else {
+                        laserBeam.style.opacity = '0';
+                    }
+                }
+            }
+
+            // Update & render live plasma sparks
+            if (ctx && liveSparks.length) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                for (let i = liveSparks.length - 1; i >= 0; i--) {
+                    const sp = liveSparks[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.vy += 0.04;
+                    sp.life -= sp.decay;
+                    if (sp.life <= 0) {
+                        liveSparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.fillStyle = `rgba(155, 250, 255, ${sp.life})`;
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            if (t < 1) {
+                preloaderRaf = requestAnimationFrame(animatePreloader);
+            } else {
+                hidePreloader();
+            }
+        };
+
+        preloaderRaf = requestAnimationFrame(animatePreloader);
+        setTimeout(hidePreloader, 3900);
     }
 
     /* --- V16 Hamburger Menu logic --- */

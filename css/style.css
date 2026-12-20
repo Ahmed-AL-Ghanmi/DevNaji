@@ -46,14 +46,14 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4, 
     background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
 }
 
-/* Preloader (Seamless Fullscreen Motion Stage) */
+/* Preloader (Cinema Code Stage: Real 3D Logo + SVG Laser Mask + Plasma Canvas) */
 .preloader {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
     height: 100dvh;
-    background: #010408;
+    background: radial-gradient(ellipse at 50% 42%, #052536 0%, #020d16 48%, #010306 100%);
     z-index: 99999;
     display: flex;
     align-items: center;
@@ -61,46 +61,131 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4, 
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
-    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.75s ease;
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s ease;
 }
 .preloader.fade-out {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
-.preloader-fullscreen-video {
+.preloader-canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center center;
+    pointer-events: none;
+    z-index: 1;
+}
+.preloader-center-stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.preloader-logo-stage {
+    position: relative;
+    width: clamp(165px, 26vw, 240px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.preloader-logo-svg {
+    width: 100%;
+    height: auto;
     display: block;
+    overflow: visible;
+    filter: drop-shadow(0 0 26px rgba(0, 242, 254, 0.42));
+}
+.dn-laser-trace {
+    fill: none;
+    stroke: url(#dnLaserGrad);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 12px #00f2fe) drop-shadow(0 0 24px #4facfe);
     opacity: 0;
-    transition: opacity 0.28s ease;
-    pointer-events: none !important;
-    user-select: none;
-    -webkit-user-drag: none;
-    outline: none;
-    border: none;
-    background: transparent;
 }
-.preloader-fullscreen-video.is-playing {
-    opacity: 1;
+.preloader-logo-reflection {
+    position: absolute;
+    top: 94%;
+    left: 0;
+    width: 100%;
+    height: auto;
+    transform: scaleY(-0.48);
+    transform-origin: top center;
+    opacity: 0;
+    filter: blur(3px) brightness(0.85);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 78%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 78%);
+    transition: opacity 0.6s ease;
+    pointer-events: none;
 }
-.preloader-fullscreen-video::-webkit-media-controls,
-.preloader-fullscreen-video::-webkit-media-controls-enclosure,
-.preloader-fullscreen-video::-webkit-media-controls-panel,
-.preloader-fullscreen-video::-webkit-media-controls-start-playback-button {
-    display: none !important;
-    -webkit-appearance: none !important;
+.preloader-logo-reflection.visible {
+    opacity: 0.34;
 }
-@media (max-aspect-ratio: 1/1) {
-    .preloader-fullscreen-video {
-        object-fit: contain;
-        -webkit-mask-image: radial-gradient(ellipse 100% 66% at 50% 50%, #000 54%, transparent 96%);
-        mask-image: radial-gradient(ellipse 100% 66% at 50% 50%, #000 54%, transparent 96%);
-    }
+.preloader-brand-box {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 14px;
+}
+.preloader-brand-text,
+.preloader-brand-reflection {
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.05;
+    background: linear-gradient(180deg, #ffffff 0%, #c4f8ff 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.preloader-brand-text {
+    clip-path: inset(0 100% 0 0);
+    filter: drop-shadow(0 0 18px rgba(0, 242, 254, 0.5));
+}
+.preloader-brand-reflection {
+    transform: scaleY(-0.82);
+    transform-origin: top center;
+    margin-top: 2px;
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.42;
+    filter: blur(0.9px);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0.42) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0.42) 100%);
+}
+.preloader-laser-beam {
+    position: absolute;
+    top: 34%;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #00f2fe 38%, rgba(0, 242, 254, 0) 72%);
+    box-shadow: 0 0 26px #00f2fe, 0 0 48px #4facfe;
+    opacity: 0;
+    pointer-events: none;
+}
+.preloader-progress-track {
+    width: clamp(150px, 24vw, 210px);
+    height: 2.5px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+.preloader-progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1b65c4, #00f2fe, #e0ffff);
+    box-shadow: 0 0 12px #00f2fe;
 }
 .loading-line { 
     width: 150px; height: 2px; background: rgba(255,255,255,0.05); 

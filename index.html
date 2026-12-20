@@ -69,7 +69,7 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css?v=35.0">
+    <link rel="stylesheet" href="css/style.css?v=36.0">
 
     <!-- ====== HIGH-PRIORITY: Language Init (must run before render) ====== -->
     <script>
@@ -174,9 +174,52 @@
     <!-- Top Scroll Progress -->
     <div class="top-scroll-progress"></div>
 
-    <!-- V13 Seamless Fullscreen Motion Preloader -->
-    <div class="preloader" aria-hidden="true" oncontextmenu="return false;">
-        <video id="preloaderVideo" class="preloader-fullscreen-video" src="images/preloader.mp4" autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
+    <!-- V13 Cinema Code Preloader (Real 3D Logo + SVG Laser Mask + Plasma Canvas) -->
+    <div id="code-preloader" class="preloader" aria-hidden="true">
+        <canvas id="preloaderCanvas" class="preloader-canvas"></canvas>
+
+        <div class="preloader-center-stage">
+            <div class="preloader-logo-stage" id="preloaderLogoStage">
+                <svg class="preloader-logo-svg" id="preloaderLogoSvg" viewBox="0 0 260 164" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="dnLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1b65c4" />
+                            <stop offset="45%" stop-color="#00f2fe" />
+                            <stop offset="100%" stop-color="#e0ffff" />
+                        </linearGradient>
+                        <mask id="dnRevealMask" maskUnits="userSpaceOnUse" x="0" y="0" width="260" height="164">
+                            <rect x="0" y="0" width="260" height="164" fill="black" />
+                            <path id="dnMaskStem" d="M 24 46 L 24 126" fill="none" stroke="white" stroke-width="56" stroke-linecap="round" />
+                            <path id="dnMaskD" d="M 0 20 L 84 20 C 122 20, 126 72, 102 112 C 82 144, 45 148, 0 148" fill="none" stroke="white" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" />
+                            <path id="dnMaskN" d="M 20 148 C 68 148, 96 112, 118 68 C 136 32, 152 16, 170 20 C 188 24, 186 82, 194 128 C 198 152, 210 152, 222 122 C 234 88, 246 40, 258 4" fill="none" stroke="white" stroke-width="60" stroke-linecap="round" stroke-linejoin="round" />
+                            <rect id="dnMaskFull" x="0" y="0" width="260" height="164" fill="white" opacity="0" />
+                        </mask>
+                    </defs>
+
+                    <!-- Actual 3D Official DN Logo progressively revealed by SVG mask -->
+                    <image href="images/logo.png" x="0" y="0" width="260" height="164" mask="url(#dnRevealMask)" />
+
+                    <!-- Glowing Energy Trace Filament along the exact DN curves -->
+                    <path id="dnLaserTrace1" class="dn-laser-trace" d="M 4 20 L 84 20 C 120 20, 122 72, 100 112 C 80 144, 45 146, 6 146" />
+                    <path id="dnLaserTrace2" class="dn-laser-trace" d="M 24 146 C 68 146, 96 110, 118 68 C 136 32, 152 18, 170 22 C 186 26, 186 82, 194 128 C 198 150, 210 150, 222 122 C 234 88, 246 40, 256 6" />
+                </svg>
+
+                <!-- 3D Floor Reflection of Logo -->
+                <img src="images/logo.png" alt="" class="preloader-logo-reflection" aria-hidden="true">
+            </div>
+
+            <!-- Brand Name + Laser Sweep + Mirror Floor Reflection -->
+            <div class="preloader-brand-box en-font">
+                <div class="preloader-brand-text" id="preloaderBrandText">DevNaji</div>
+                <div class="preloader-laser-beam" id="preloaderLaserBeam"></div>
+                <div class="preloader-brand-reflection" id="preloaderBrandReflect" aria-hidden="true">DevNaji</div>
+            </div>
+
+            <!-- Subtle Sleek Progress Line -->
+            <div class="preloader-progress-track">
+                <div class="preloader-progress-fill" id="preloaderProgressFill"></div>
+            </div>
+        </div>
     </div>
 
     <!-- Noise Overlay -->
@@ -1351,11 +1394,11 @@
 
     <!-- JS Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-    <script src="js/translations.js?v=35.0"></script>
-    <script src="projects.js?v=35.0"></script>
-    <script src="js/script.js?v=35.0"></script>
-    <script src="js/chat.js?v=35.0"></script>
-    <script type="module" src="js/reviews.js?v=35.0"></script>
+    <script src="js/translations.js?v=36.0"></script>
+    <script src="projects.js?v=36.0"></script>
+    <script src="js/script.js?v=36.0"></script>
+    <script src="js/chat.js?v=36.0"></script>
+    <script type="module" src="js/reviews.js?v=36.0"></script>
     
     <script type="module">
         import { getProjects, getPublicSettings, sanitizeURL } from './js/api-client.js';
