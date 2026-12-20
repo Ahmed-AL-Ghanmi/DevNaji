@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- V13 Elite Energy Ribbon Splash Screen --- */
+    /* --- V13 Elite Energy Ribbon Splash Screen (Video-Matched Choreography) --- */
     const preloader = document.querySelector('.preloader');
     const preloaderCanvas = document.getElementById('preloaderCanvas');
     let preloaderClosed = false;
@@ -10,80 +10,186 @@ document.addEventListener('DOMContentLoaded', () => {
         preloaderClosed = true;
         if (preloaderRaf) cancelAnimationFrame(preloaderRaf);
         preloader.classList.add('fade-out');
-        setTimeout(() => { preloader.style.display = 'none'; }, 550);
+        setTimeout(() => { preloader.style.display = 'none'; }, 600);
     };
     if (preloader) {
         preloader.addEventListener('click', hidePreloader);
         if (preloaderCanvas && preloaderCanvas.getContext) {
             const ctx = preloaderCanvas.getContext('2d');
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const w = (preloaderCanvas.width = Math.floor(window.innerWidth * dpr));
-            const h = (preloaderCanvas.height = Math.floor(window.innerHeight * dpr));
+            preloaderCanvas.width = Math.floor(window.innerWidth * dpr);
+            preloaderCanvas.height = Math.floor(window.innerHeight * dpr);
             ctx.scale(dpr, dpr);
             const vw = window.innerWidth;
             const vh = window.innerHeight;
             const cx = vw / 2;
-            const cy = vh / 2 - 20;
-            const particles = Array.from({ length: 36 }, (_, i) => ({
-                angle: (Math.PI * 2 * i) / 36 + Math.random() * 0.2,
-                radius: 18 + Math.random() * 90,
-                speed: 0.6 + Math.random() * 1.4,
-                size: 1.2 + Math.random() * 2.2,
-                alpha: 0.4 + Math.random() * 0.55
-            }));
-            const start = performance.now();
-            const drawFrame = (now) => {
-                if (preloaderClosed) return;
-                const t = Math.min((now - start) / 1500, 1);
-                ctx.clearRect(0, 0, vw, vh);
+            const cy = vh / 2 - 28;
+            const floorY = cy + 92;
 
-                // Converging cyan energy ribbons from left & right
-                const ease = 1 - Math.pow(1 - Math.min(t * 1.45, 1), 3);
-                const ribbons = [
-                    { sx: -40, sy: cy - 110, c1x: vw * 0.25, c1y: cy - 170, c2x: cx - 90, c2y: cy + 50, color: '#00f2fe' },
-                    { sx: -40, sy: cy + 95, c1x: vw * 0.22, c1y: cy + 160, c2x: cx - 70, c2y: cy - 45, color: '#4facfe' },
-                    { sx: vw + 40, sy: cy - 95, c1x: vw * 0.75, c1y: cy - 150, c2x: cx + 80, c2y: cy + 40, color: '#06c4ce' },
-                    { sx: vw + 40, sy: cy + 115, c1x: vw * 0.78, c1y: cy + 165, c2x: cx + 70, c2y: cy - 50, color: '#38bdf8' }
-                ];
-                const fadeOut = t > 0.55 ? Math.max(0, 1 - (t - 0.55) / 0.4) : 1;
-                ribbons.forEach(r => {
+            // Ambient bokeh + burst sparks
+            const ambient = Array.from({ length: 34 }, () => ({
+                x: Math.random() * vw,
+                y: Math.random() * vh,
+                r: 1 + Math.random() * 2.5,
+                a: 0.15 + Math.random() * 0.45,
+                vy: -0.15 - Math.random() * 0.3
+            }));
+            const sparks = Array.from({ length: 72 }, (_, i) => ({
+                angle: (Math.PI * 2 * i) / 72 + (Math.random() - 0.5) * 0.25,
+                speed: 45 + Math.random() * 145,
+                size: 1.2 + Math.random() * 2.4,
+                alpha: 0.5 + Math.random() * 0.5
+            }));
+
+            const start = performance.now();
+            const totalMs = 2650;
+
+            const drawBraidedRibbon = (side, progress, alpha) => {
+                if (alpha <= 0.01) return;
+                const startX = side < 0 ? -60 : vw + 60;
+                const steps = 46;
+                const headIdx = Math.max(2, Math.floor(steps * Math.min(progress, 1)));
+                const tailIdx = Math.max(0, headIdx - 28);
+
+                [0, 1, 2].forEach((strand) => {
+                    const phase = strand * 2.1;
+                    const amp = 26 - strand * 5;
                     ctx.save();
-                    ctx.globalAlpha = 0.75 * fadeOut;
-                    ctx.strokeStyle = r.color;
-                    ctx.lineWidth = 2.6;
-                    ctx.shadowColor = r.color;
-                    ctx.shadowBlur = 16;
+                    ctx.globalCompositeOperation = 'lighter';
                     ctx.beginPath();
-                    const steps = 28;
-                    const maxStep = Math.max(1, Math.floor(steps * ease));
-                    for (let s = 0; s <= maxStep; s++) {
+                    for (let s = tailIdx; s <= headIdx; s++) {
                         const u = s / steps;
-                        const inv = 1 - u;
-                        const px = inv * inv * inv * r.sx + 3 * inv * inv * u * r.c1x + 3 * inv * u * u * r.c2x + u * u * u * cx;
-                        const py = inv * inv * inv * r.sy + 3 * inv * inv * u * r.c1y + 3 * inv * u * u * r.c2y + u * u * u * cy;
-                        if (s === 0) ctx.moveTo(px, py);
+                        let px, py;
+                        if (u < 0.65) {
+                            const k = u / 0.65;
+                            px = startX + (cx - startX) * k;
+                            py = cy + Math.sin(k * Math.PI * 2.2 + phase) * amp * (1 - k * 0.35) + (side * strand * 12) * (1 - k);
+                        } else {
+                            // Tight orbital swirl around logo center
+                            const k = (u - 0.65) / 0.35;
+                            const theta = side * (k * Math.PI * 2.4 + phase);
+                            const rad = (1 - k * 0.55) * 95;
+                            px = cx + Math.cos(theta) * rad;
+                            py = cy + Math.sin(theta) * rad * 0.58;
+                        }
+                        if (s === tailIdx) ctx.moveTo(px, py);
                         else ctx.lineTo(px, py);
                     }
+                    // Outer cyan plasma
+                    ctx.strokeStyle = strand === 1 ? `rgba(79, 172, 254, ${0.42 * alpha})` : `rgba(0, 242, 254, ${0.52 * alpha})`;
+                    ctx.lineWidth = strand === 0 ? 7 : 4.5;
+                    ctx.shadowColor = '#00f2fe';
+                    ctx.shadowBlur = 22;
+                    ctx.stroke();
+
+                    // White-hot inner core
+                    ctx.strokeStyle = `rgba(232, 255, 255, ${0.72 * alpha})`;
+                    ctx.lineWidth = 1.6;
+                    ctx.shadowBlur = 8;
                     ctx.stroke();
                     ctx.restore();
                 });
+            };
 
-                // Ambient & burst cyan particles
-                particles.forEach(p => {
-                    const dist = p.radius * (0.35 + t * p.speed);
-                    const px = cx + Math.cos(p.angle + t * 0.8) * dist;
-                    const py = cy + Math.sin(p.angle + t * 0.8) * dist * 0.68;
-                    ctx.fillStyle = `rgba(0, 242, 254, ${p.alpha * (1 - t * 0.5)})`;
+            const drawFrame = (now) => {
+                if (preloaderClosed) return;
+                const elapsed = now - start;
+                const t = Math.min(elapsed / totalMs, 1);
+                ctx.clearRect(0, 0, vw, vh);
+
+                // Subtle perspective floor lines
+                ctx.save();
+                ctx.strokeStyle = 'rgba(0, 242, 254, 0.05)';
+                ctx.lineWidth = 1;
+                for (let row = 0; row < 10; row++) {
+                    const y = floorY + row * row * 2.8;
+                    if (y > vh) break;
                     ctx.beginPath();
-                    ctx.arc(px, py, p.size, 0, Math.PI * 2);
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(vw, y);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // Ambient bokeh particles
+                ambient.forEach(p => {
+                    p.y += p.vy;
+                    if (p.y < -10) p.y = vh + 10;
+                    ctx.fillStyle = `rgba(0, 242, 254, ${p.a})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                     ctx.fill();
                 });
+
+                // Phase 1: Braided cyan ribbons rush in and swirl (0.0 -> 0.45)
+                const ribbonProg = Math.min(t / 0.42, 1);
+                const ribbonAlpha = t < 0.35 ? 1 : Math.max(0, 1 - (t - 0.35) / 0.16);
+                drawBraidedRibbon(-1, ribbonProg, ribbonAlpha);
+                drawBraidedRibbon(1, ribbonProg, ribbonAlpha);
+
+                // Phase 2: Logo spark burst (0.28 -> 0.65)
+                if (t > 0.27 && t < 0.72) {
+                    const bt = (t - 0.27) / 0.45;
+                    const burstAlpha = bt < 0.25 ? bt / 0.25 : Math.max(0, 1 - (bt - 0.25) / 0.75);
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+                    sparks.forEach(sp => {
+                        const d = 18 + bt * sp.speed;
+                        const sx = cx + Math.cos(sp.angle) * d;
+                        const sy = cy + Math.sin(sp.angle) * d * 0.72;
+                        ctx.fillStyle = `rgba(120, 248, 255, ${sp.alpha * burstAlpha})`;
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, sp.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    ctx.restore();
+                }
+
+                // Phase 3: Concentric 3D floor plasma rings beneath logo (0.36 -> 0.75)
+                if (t > 0.36 && t < 0.78) {
+                    const rt = (t - 0.36) / 0.42;
+                    [0, 0.18].forEach((delay) => {
+                        const rProgress = Math.max(0, Math.min((rt - delay) / 0.82, 1));
+                        if (rProgress <= 0) return;
+                        const rx = 55 + rProgress * 195;
+                        const ry = rx * 0.22;
+                        const rAlpha = Math.sin(rProgress * Math.PI) * 0.75;
+                        ctx.save();
+                        ctx.strokeStyle = `rgba(0, 242, 254, ${rAlpha})`;
+                        ctx.lineWidth = 2.4;
+                        ctx.shadowColor = '#00f2fe';
+                        ctx.shadowBlur = 18;
+                        ctx.beginPath();
+                        ctx.ellipse(cx, floorY, rx, ry, 0, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.restore();
+                    });
+                }
+
+                // Phase 4: DevNaji text energy wave sparks (0.55 -> 0.88)
+                if (t > 0.54 && t < 0.9) {
+                    const wt = (t - 0.54) / 0.36;
+                    const waveX = cx - 140 + wt * 280;
+                    const waveY = cy + 125;
+                    const wAlpha = Math.sin(wt * Math.PI);
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+                    for (let i = 0; i < 14; i++) {
+                        const px = waveX + (Math.random() - 0.5) * 32;
+                        const py = waveY + (Math.random() - 0.5) * 26;
+                        ctx.fillStyle = `rgba(180, 252, 255, ${wAlpha * 0.8})`;
+                        ctx.beginPath();
+                        ctx.arc(px, py, 1 + Math.random() * 1.8, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
 
                 preloaderRaf = requestAnimationFrame(drawFrame);
             };
             preloaderRaf = requestAnimationFrame(drawFrame);
         }
-        setTimeout(hidePreloader, 1650);
+        setTimeout(hidePreloader, 2650);
     }
 
     /* --- V16 Hamburger Menu logic --- */
