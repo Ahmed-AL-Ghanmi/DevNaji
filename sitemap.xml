@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.com/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://devnaji.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://devnaji.com/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://devnaji.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://devnaji.com/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://devnaji.com/" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://devnaji.com/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://devnaji.com/terms.html?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://devnaji.com/terms.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://devnaji.com/terms.html?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://devnaji.com/terms.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://devnaji.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://devnaji.com/privacy.html?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://devnaji.com/privacy.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://devnaji.com/privacy.html?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://devnaji.com/privacy.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://devnaji.com/llms.txt</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

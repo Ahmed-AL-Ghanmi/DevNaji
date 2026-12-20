@@ -1,0 +1,49 @@
+# DevNaji — Software Engineering & Digital Solutions
+
+> DevNaji (Ahmed Al-Ghanmi) is a Senior Full-Stack Software Engineer and System Architect based in Istanbul, Türkiye, delivering high-performance web platforms, e-commerce ecosystems, mobile applications, custom ERP/CRM business dashboards, REST APIs, and AI workflow automation in Arabic (`ar`), English (`en`), and Turkish (`tr`).
+
+## Multilingual Brand Identity
+- **Arabic (`ar`):** ديف ناجي (أحمد الغانمي) — مهندس برمجيات ومعماري أنظمة في إسطنبول، متخصص في تطوير المنصات الرقمية، المتاجر الإلكترونية، تطبيقات الجوال، أنظمة إدارة الأعمال (ERP/CRM)، وتكامل الذكاء الاصطناعي.
+- **English (`en`):** DevNaji (Ahmed Al-Ghanmi) — Full-Stack Software Engineer & Digital Solutions Architect building scalable web, mobile, enterprise ERP/CRM, and AI-automated platforms.
+- **Turkish (`tr`):** DevNaji (Ahmed Al-Ghanmi) — İstanbul merkezli Yazılım Mühendisi ve Sistem Mimarı; kurumsal web platformları, e-ticaret sistemleri, mobil uygulamalar, ERP/CRM panelleri ve yapay zeka otomasyonları geliştirir.
+
+## Key Pages & Multilingual Variants
+- [Homepage & Portfolio](https://devnaji.com/): Complete overview, 10 engineering services, live portfolio, FAQs, and structured project quotation form.
+  - [Arabic (`?lang=ar`)](https://devnaji.com/?lang=ar) | [English (`?lang=en`)](https://devnaji.com/?lang=en) | [Turkish (`?lang=tr`)](https://devnaji.com/?lang=tr)
+- [About & Tech Stack](https://devnaji.com/#bento-master): Engineering background, architecture stack, and delivery methodology.
+- [Services Catalog](https://devnaji.com/#services): Detailed breakdown of all 10 software engineering capabilities.
+- [Selected Portfolio](https://devnaji.com/#portfolio): Filterable showcase of delivered web, mobile, and enterprise systems.
+- [FAQ](https://devnaji.com/#faq): Answers on project timelines, post-launch SLA support, and quotation workflow.
+- [Contact & Quotation Request](https://devnaji.com/#contact): Direct project inquiry intake, email (`hello@devnaji.com`), and WhatsApp (`+905355255446`).
+- [Terms of Service](https://devnaji.com/terms.html): Official service & contract terms (`?lang=ar`, `?lang=en`, `?lang=tr`).
+- [Privacy Policy](https://devnaji.com/privacy.html): Data protection, security architecture, and GDPR/KVKK rights (`?lang=ar`, `?lang=en`, `?lang=tr`).
+
+## Core Engineering Services
+1. **Website Development:** High-speed corporate websites and web portals (`React`, `Next.js`, `Node.js`, `Express`, `Laravel`).
+2. **E-Commerce Platforms:** Scalable online stores with secure payment gateways (`Stripe`, `iyzico`, `MySQL`, inventory & order dashboards).
+3. **Mobile Applications:** Cross-platform and native iOS/Android applications (`Flutter`, `React Native`, `Swift`, `Kotlin`, `PWA`).
+4. **Custom Business Systems:** Tailored operational platforms, booking engines, and internal enterprise workflows (`Node.js`, `Docker`, `MySQL`).
+5. **ERP & CRM Systems:** Role-based management dashboards, client pipelines, accounting ledgers, and analytics reporting.
+6. **UI/UX Experience Design:** Interactive design systems, wireframes, and high-conversion interfaces (`Figma`, responsive RTL/LTR).
+7. **API Development & Integration:** Hardened RESTful APIs, webhooks, OAuth2/JWT authentication, and third-party service integrations.
+8. **Database Architecture:** Relational schema design, indexing, migrations, and query optimization (`MySQL 8`, `PostgreSQL`, `Redis`).
+9. **Automation & AI Integrations:** Intelligent chat assistants, LLM/OpenAI integrations, and automated business workflows (`n8n`, `Python`).
+10. **Technical Support & Maintenance:** Security auditing, performance tuning, cloud/Hostinger deployment, and ongoing SLA maintenance.
+
+## Selected Live Case Studies
+- [Yemeni Students Union — Istanbul (YODT)](https://istanbul-yodt.com/): Official student services portal & PWA (`React`, `Vite`, `PWA`, `Tailwind CSS`).
+- [WCFW Clinic](https://wcfw.clinic/): Integrated healthcare & medical services platform (`PHP`, `MySQL`, `JavaScript`).
+- [AMTC Therapy Excellence Center](https://amtc.clinic/): HealthTech platform with smart appointment booking and patient workflows.
+- [Dev & Inn Digital Solutions](https://devandinn.com/): Digital agency portal with custom client and project management dashboard.
+- [Shammar Media Platform](https://shammarplatform.com/): News publishing platform powered by a custom editorial CMS.
+- [Sak Group Construction](https://sakgrouptr.com/): Real estate and construction portfolio platform in Istanbul.
+- [Alghouli Print](https://alghouli.com/): Commercial printing and promotional production ordering platform.
+
+## Machine-Readable & AI Agent Endpoints
+- [Markdown Homepage Alternate](https://devnaji.com/index.md): Token-efficient Markdown representation (also served via `Accept: text/markdown` on `/`).
+- [MCP Server Card (SEP-1649)](https://devnaji.com/.well-known/mcp/server-card.json): Model Context Protocol capability metadata.
+- **In-Browser WebMCP Tool:** `submit_devnaji_quotation` registered via `navigator.modelContext.registerTool` on `https://devnaji.com/`.
+- [Public Projects JSON API (`GET`)](https://devnaji.com/api/v1/projects): Live portfolio projects with `ar`/`en`/`tr` descriptions.
+- [Public Approved Reviews JSON API (`GET`)](https://devnaji.com/api/v1/reviews): Verified client testimonials.
+- [Public Quotation & Inquiry API (`POST`)](https://devnaji.com/api/v1/inquiries): Accepts JSON `{ "name", "email", "phone", "company", "service", "budget", "timeline", "preferred_method", "preferred_language", "message" }`.
+- [XML Sitemap](https://devnaji.com/sitemap.xml) | [Robots & Content Signals](https://devnaji.com/robots.txt) (`Content-Signal: search=yes, ai-input=yes, ai-train=no`).

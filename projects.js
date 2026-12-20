@@ -99,5 +99,34 @@ window.portfolioProjects = [
     "technologies": ["Vanilla JS", "CSS3 Elite", "i18n", "Bento UI"],
     "link": "#"
   },
-
+  {
+    "id": 7,
+    "title": "عيادة WCFW",
+    "title_en": "WCFW Clinic",
+    "title_tr": "WCFW Kliniği",
+    "description": "منصة طبية متكاملة لعيادة WCFW تعرض خدمات الرعاية الصحية مع واجهة مستخدم حديثة وتجربة استخدام مرنة.",
+    "description_en": "An integrated medical platform for WCFW Clinic showcasing healthcare services with a modern user interface and flexible user experience.",
+    "description_tr": "Modern bir kullanıcı arayüzü ve esnek kullanıcı deneyimi ile sağlık hizmetlerini sergileyen WCFW Kliniği için entegre bir tıbbi platform.",
+    "category": "web sys",
+    "year": "2025",
+    "type": "HealthTech Platform",
+    "image": "images/wcfw.png",
+    "technologies": ["PHP", "HTML", "CSS", "JavaScript", "MySQL"],
+    "link": "https://wcfw.clinic/"
+  },
+  {
+    "id": 8,
+    "title": "اتحاد الطلاب اليمنيين - إسطنبول",
+    "title_en": "Yemeni Students Union - Istanbul",
+    "title_tr": "Yemenli Öğrenciler Birliği - İstanbul",
+    "description": "المنصة والخدمة الرقمية الرسمية لاتحاد الطلاب اليمنيين في إسطنبول (YODT)، تقدم أدلة شاملة للجامعات والمعاملات القانونية وتنظيم الأنشطة والخدمات الطلابية.",
+    "description_en": "The official digital platform for the Yemeni Students Union in Istanbul (YODT), providing comprehensive guides for universities, legal procedures, student activities, and academic services.",
+    "description_tr": "Üniversiteler, yasal işlemler, öğrenci etkinlikleri ve akademik hizmetler için kapsamlı rehberler sunan İstanbul Yemenli Öğrenciler Birliği (YODT) resmi dijital platformu.",
+    "category": "web app sys",
+    "year": "2026",
+    "type": "Student Portal & PWA",
+    "image": "images/yodt.png",
+    "technologies": ["React", "Vite", "PWA", "Tailwind CSS", "JavaScript"],
+    "link": "https://istanbul-yodt.com/"
+  }
 ];

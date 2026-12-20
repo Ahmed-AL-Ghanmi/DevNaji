@@ -1,16 +1,289 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- V13 Elite Splash Screen Fadeout --- */
+    /* --- V13 Cinema Code Preloader (Real 3D Logo + SVG Laser Mask + Plasma Canvas) --- */
+    const preloader = document.querySelector('.preloader');
+    const preloaderCanvas = document.getElementById('preloaderCanvas');
+    let preloaderClosed = false;
+    let preloaderRaf = null;
+
     const hidePreloader = () => {
-        const preloader = document.querySelector('.preloader');
-        if (preloader && preloader.style.display !== 'none') {
-            preloader.classList.add('fade-out');
-            setTimeout(() => preloader.style.display = 'none', 800);
-        }
+        if (preloaderClosed || !preloader) return;
+        preloaderClosed = true;
+        if (preloaderRaf) cancelAnimationFrame(preloaderRaf);
+        document.documentElement.style.overflow = '';
+        preloader.classList.add('fade-out');
+        setTimeout(() => { preloader.style.display = 'none'; }, 680);
     };
-    // Custom preloader delay: shorter on mobile for snappiness, full on desktop for premium feel
-    const preloaderDelay = window.matchMedia('(max-width: 768px)').matches ? 1500 : 3000;
-    setTimeout(hidePreloader, preloaderDelay);
+
+    if (preloader) {
+        document.documentElement.style.overflow = 'hidden';
+
+        const logoSvg = document.getElementById('preloaderLogoSvg');
+        const maskStem = document.getElementById('dnMaskStem');
+        const maskD = document.getElementById('dnMaskD');
+        const maskN = document.getElementById('dnMaskN');
+        const maskFull = document.getElementById('dnMaskFull');
+        const trace1 = document.getElementById('dnLaserTrace1');
+        const trace2 = document.getElementById('dnLaserTrace2');
+        const logoReflect = preloader.querySelector('.preloader-logo-reflection');
+        const brandText = document.getElementById('preloaderBrandText');
+        const brandReflect = document.getElementById('preloaderBrandReflect');
+        const laserBeam = document.getElementById('preloaderLaserBeam');
+        const progressFill = document.getElementById('preloaderProgressFill');
+
+        const prepPath = (el) => {
+            if (!el || typeof el.getTotalLength !== 'function') return 0;
+            const len = el.getTotalLength();
+            el.style.strokeDasharray = `${len}`;
+            el.style.strokeDashoffset = `${len}`;
+            return len;
+        };
+
+        const lenStem = prepPath(maskStem);
+        const lenD = prepPath(maskD);
+        const lenN = prepPath(maskN);
+        const lenT1 = prepPath(trace1);
+        const lenT2 = prepPath(trace2);
+
+        const ctx = preloaderCanvas && preloaderCanvas.getContext ? preloaderCanvas.getContext('2d') : null;
+        let vw = window.innerWidth;
+        let vh = window.innerHeight;
+        if (ctx) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            preloaderCanvas.width = Math.floor(vw * dpr);
+            preloaderCanvas.height = Math.floor(vh * dpr);
+            ctx.scale(dpr, dpr);
+        }
+
+        const ambient = Array.from({ length: 34 }, () => ({
+            x: Math.random() * vw,
+            y: Math.random() * vh,
+            r: 0.9 + Math.random() * 2.2,
+            a: 0.14 + Math.random() * 0.42,
+            vy: -0.18 - Math.random() * 0.28
+        }));
+        const liveSparks = [];
+        const spawnSpark = (x, y, count = 3) => {
+            for (let i = 0; i < count; i++) {
+                if (liveSparks.length > 130) liveSparks.shift();
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 0.7 + Math.random() * 3.2;
+                liveSparks.push({
+                    x,
+                    y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 0.35,
+                    r: 1.1 + Math.random() * 2.2,
+                    life: 1,
+                    decay: 0.022 + Math.random() * 0.025
+                });
+            }
+        };
+
+        const svgToScreen = (pt) => {
+            if (!logoSvg || !pt) return { x: vw / 2, y: vh / 2 - 40 };
+            const rect = logoSvg.getBoundingClientRect();
+            return {
+                x: rect.left + (pt.x / 260) * rect.width,
+                y: rect.top + (pt.y / 164) * rect.height
+            };
+        };
+
+        const easeOutCubic = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+        const start = performance.now();
+        const totalMs = 3350;
+
+        // Allow quick skip after 0.9s if user taps/clicks
+        preloader.addEventListener('click', () => {
+            if (performance.now() - start > 900) hidePreloader();
+        });
+
+        const animatePreloader = (now) => {
+            if (preloaderClosed) return;
+            const elapsed = now - start;
+            const t = Math.min(elapsed / totalMs, 1);
+
+            if (progressFill) {
+                progressFill.style.width = `${Math.min(100, easeOutCubic(t * 1.06) * 100).toFixed(1)}%`;
+            }
+
+            const svgRect = logoSvg ? logoSvg.getBoundingClientRect() : { left: vw / 2 - 100, top: vh / 2 - 110, width: 200, height: 126 };
+            const cx = svgRect.left + svgRect.width / 2;
+            const cy = svgRect.top + svgRect.height / 2;
+            const floorY = svgRect.top + svgRect.height + 16;
+
+            if (ctx) {
+                ctx.clearRect(0, 0, vw, vh);
+
+                // Subtle 3D perspective floor grid
+                ctx.save();
+                ctx.strokeStyle = 'rgba(0, 242, 254, 0.045)';
+                ctx.lineWidth = 1;
+                for (let row = 0; row < 9; row++) {
+                    const fy = floorY + row * row * 2.6;
+                    if (fy > vh) break;
+                    ctx.beginPath();
+                    ctx.moveTo(0, fy);
+                    ctx.lineTo(vw, fy);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // Ambient bokeh particles
+                ambient.forEach((p) => {
+                    p.y += p.vy;
+                    if (p.y < -8) p.y = vh + 8;
+                    ctx.fillStyle = `rgba(76, 227, 232, ${p.a})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Phase 1 (0.0 -> 0.34): Braided cyan energy ribbons rush in from left & right
+                if (t < 0.36) {
+                    const rp = Math.min(t / 0.28, 1);
+                    const rAlpha = t < 0.24 ? 1 : Math.max(0, 1 - (t - 0.24) / 0.12);
+                    [-1, 1].forEach((side) => {
+                        const sx = side < 0 ? -50 : vw + 50;
+                        const tx = side < 0 ? svgRect.left + 12 : svgRect.left + svgRect.width - 12;
+                        const ty = side < 0 ? svgRect.top + 22 : svgRect.top + svgRect.height - 20;
+                        [0, 1].forEach((strand) => {
+                            ctx.save();
+                            ctx.globalCompositeOperation = 'lighter';
+                            ctx.beginPath();
+                            const steps = 28;
+                            const head = Math.max(2, Math.floor(steps * rp));
+                            for (let s = 0; s <= head; s++) {
+                                const u = s / steps;
+                                const px = sx + (tx - sx) * u;
+                                const py = cy + (ty - cy) * u + Math.sin(u * Math.PI * 2.5 + strand * 2.2) * 26 * (1 - u);
+                                if (s === 0) ctx.moveTo(px, py);
+                                else ctx.lineTo(px, py);
+                            }
+                            ctx.strokeStyle = `rgba(0, 242, 254, ${0.58 * rAlpha})`;
+                            ctx.lineWidth = strand === 0 ? 5.5 : 3.2;
+                            ctx.shadowColor = '#00f2fe';
+                            ctx.shadowBlur = 20;
+                            ctx.stroke();
+                            ctx.strokeStyle = `rgba(235, 255, 255, ${0.78 * rAlpha})`;
+                            ctx.lineWidth = 1.4;
+                            ctx.stroke();
+                            ctx.restore();
+                        });
+                    });
+                }
+            }
+
+            // Phase 2 (0.12 -> 0.56): SVG Laser Mask progressively forges the real 3D DN Logo
+            const dProg = easeOutCubic((t - 0.11) / 0.24);
+            const stemProg = easeOutCubic((t - 0.16) / 0.18);
+            const nProg = easeOutCubic((t - 0.24) / 0.28);
+
+            if (maskD && lenD) maskD.style.strokeDashoffset = `${lenD * (1 - dProg)}`;
+            if (maskStem && lenStem) maskStem.style.strokeDashoffset = `${lenStem * (1 - stemProg)}`;
+            if (maskN && lenN) maskN.style.strokeDashoffset = `${lenN * (1 - nProg)}`;
+
+            const traceAlpha = t < 0.11 ? 0 : (t < 0.48 ? 0.95 : Math.max(0, 0.95 * (1 - (t - 0.48) / 0.14)));
+            if (trace1 && lenT1) {
+                trace1.style.opacity = `${traceAlpha}`;
+                trace1.style.strokeDashoffset = `${lenT1 * (1 - dProg)}`;
+                if (ctx && dProg > 0.02 && dProg < 0.98) {
+                    const tip1 = svgToScreen(trace1.getPointAtLength(lenT1 * dProg));
+                    spawnSpark(tip1.x, tip1.y, 3);
+                }
+            }
+            if (trace2 && lenT2) {
+                trace2.style.opacity = `${traceAlpha}`;
+                trace2.style.strokeDashoffset = `${lenT2 * (1 - nProg)}`;
+                if (ctx && nProg > 0.02 && nProg < 0.99) {
+                    const tip2 = svgToScreen(trace2.getPointAtLength(lenT2 * nProg));
+                    spawnSpark(tip2.x, tip2.y, 4);
+                }
+            }
+
+            if (maskFull) {
+                const fullOp = t < 0.46 ? 0 : Math.min(1, (t - 0.46) / 0.1);
+                maskFull.setAttribute('opacity', `${fullOp}`);
+            }
+            if (logoReflect && t > 0.45) {
+                logoReflect.classList.add('visible');
+            }
+
+            // Phase 3 (0.44 -> 0.80): 3D Concentric Floor Plasma Rings beneath DN Logo
+            if (ctx && t > 0.44 && t < 0.84) {
+                const rt = (t - 0.44) / 0.4;
+                [0, 0.18].forEach((delay) => {
+                    const rp = Math.max(0, Math.min((rt - delay) / 0.82, 1));
+                    if (rp <= 0) return;
+                    const rx = 45 + rp * Math.min(210, vw * 0.34);
+                    const ry = rx * 0.21;
+                    const ra = Math.sin(rp * Math.PI) * 0.72;
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(0, 242, 254, ${ra})`;
+                    ctx.lineWidth = 2.2;
+                    ctx.shadowColor = '#00f2fe';
+                    ctx.shadowBlur = 16;
+                    ctx.beginPath();
+                    ctx.ellipse(cx, floorY, rx, ry, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                });
+            }
+
+            // Phase 4 (0.52 -> 0.82): Laser Beam sweeps across DevNaji text + floor reflection
+            if (brandText) {
+                const bp = easeOutCubic((t - 0.52) / 0.27);
+                const clipRight = (100 - bp * 100).toFixed(1);
+                brandText.style.clipPath = `inset(0 ${clipRight}% 0 0)`;
+                if (brandReflect) {
+                    brandReflect.style.clipPath = `inset(0 ${clipRight}% 0 0)`;
+                }
+                if (laserBeam) {
+                    if (t >= 0.52 && t <= 0.81) {
+                        const bRect = brandText.getBoundingClientRect();
+                        laserBeam.style.opacity = `${Math.sin(((t - 0.52) / 0.29) * Math.PI).toFixed(2)}`;
+                        laserBeam.style.left = `${(bp * 100).toFixed(1)}%`;
+                        if (ctx && bRect.width > 0) {
+                            spawnSpark(bRect.left + bRect.width * bp, bRect.top + bRect.height * 0.52, 3);
+                        }
+                    } else {
+                        laserBeam.style.opacity = '0';
+                    }
+                }
+            }
+
+            // Update & render live plasma sparks
+            if (ctx && liveSparks.length) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                for (let i = liveSparks.length - 1; i >= 0; i--) {
+                    const sp = liveSparks[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.vy += 0.04;
+                    sp.life -= sp.decay;
+                    if (sp.life <= 0) {
+                        liveSparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.fillStyle = `rgba(155, 250, 255, ${sp.life})`;
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            if (t < 1) {
+                preloaderRaf = requestAnimationFrame(animatePreloader);
+            } else {
+                hidePreloader();
+            }
+        };
+
+        preloaderRaf = requestAnimationFrame(animatePreloader);
+        setTimeout(hidePreloader, 3900);
+    }
 
     /* --- V16 Hamburger Menu logic --- */
     const hamburger = document.querySelector('.hamburger');
@@ -27,7 +300,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* --- V27 i18n Multi-Language Logic --- */
-    let currentLang = localStorage.getItem('selectedLang');
+    const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+    let currentLang = ['ar', 'en', 'tr'].includes(urlLang)
+        ? urlLang
+        : (localStorage.getItem('selectedLang') || localStorage.getItem('devnaji_lang'));
     if (!currentLang) {
         const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
         if (userLang.startsWith('ar')) currentLang = 'ar';
@@ -45,6 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function setLanguage(lang) {
         currentLang = lang;
         localStorage.setItem('selectedLang', lang);
+        localStorage.setItem('devnaji_lang', lang);
         
         // Update HTML attributes
         document.documentElement.lang = lang;
@@ -141,9 +418,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const progressBar = document.querySelector('.top-scroll-progress');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
     const scrollRingFill = document.getElementById('scrollRingFill');
+    const mobileBottomNav = document.querySelector('.mobile-bottom-nav');
 
     window.addEventListener('scroll', () => {
         const scrollY = window.scrollY;
+        
         // Header
         if (header) {
             if (scrollY > 50) header.classList.add('scrolled');
@@ -196,16 +475,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const cursorDot = document.querySelector('.cursor-dot');
     const cursorOutline = document.querySelector('.cursor-outline');
     if (cursorDot && cursorOutline && window.matchMedia('(min-width: 1025px)').matches) {
+        let cursorX = 0, cursorY = 0;
+        let isCursorMoving = false;
         window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-            cursorDot.style.left = `${posX}px`;
-            cursorDot.style.top = `${posY}px`;
-            // Subtle delay
-            setTimeout(() => {
-                cursorOutline.style.left = `${posX}px`;
-                cursorOutline.style.top = `${posY}px`;
-            }, 50);
+            cursorX = e.clientX;
+            cursorY = e.clientY;
+            if (!isCursorMoving) {
+                requestAnimationFrame(() => {
+                    cursorDot.style.left = `${cursorX}px`;
+                    cursorDot.style.top = `${cursorY}px`;
+                    // Subtle delay
+                    setTimeout(() => {
+                        cursorOutline.style.left = `${cursorX}px`;
+                        cursorOutline.style.top = `${cursorY}px`;
+                    }, 50);
+                    isCursorMoving = false;
+                });
+                isCursorMoving = true;
+            }
         });
 
         const hoverElements = document.querySelectorAll('a, button, .magnetic-item, .filter-btn');
@@ -217,15 +504,25 @@ document.addEventListener('DOMContentLoaded', () => {
         // Global Magnetic Button Physics
         const magneticElements = document.querySelectorAll('.magnetic-item');
         magneticElements.forEach(item => {
+            let isMagneticMoving = false;
+            let magX = 0, magY = 0;
             item.addEventListener('mousemove', (e) => {
                 const rect = item.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                // Add physical spring damping
-                item.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px) scale(1.05)`;
+                magX = e.clientX - rect.left - rect.width / 2;
+                magY = e.clientY - rect.top - rect.height / 2;
+                if (!isMagneticMoving) {
+                    requestAnimationFrame(() => {
+                        // Add physical spring damping
+                        item.style.transform = `translate(${magX * 0.4}px, ${magY * 0.4}px) scale(1.05)`;
+                        item.style.willChange = 'transform';
+                        isMagneticMoving = false;
+                    });
+                    isMagneticMoving = true;
+                }
             });
             item.addEventListener('mouseleave', () => {
                 item.style.transform = `translate(0px, 0px) scale(1)`;
+                item.style.willChange = 'auto';
             });
         });
     }
@@ -252,7 +549,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* --- V7 Apple-Style Staggered Blur Reveals --- */
-    const revealElements = document.querySelectorAll('.reveal');
+    const revealElements = document.querySelectorAll('.reveal, .stagger-reveal');
     const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
     const revealOnScroll = new IntersectionObserver(function(entries, observer) {
         entries.forEach(entry => {
@@ -321,23 +618,58 @@ document.addEventListener('DOMContentLoaded', () => {
         filterIndicator.style.left = `${btn.offsetLeft}px`;
     }
 
+    function escapeHTML(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeURL(url, fallback = '#') {
+        if (!url || typeof url !== 'string') return fallback;
+        const trimmed = url.trim();
+        if (trimmed === '#' || trimmed.startsWith('/') || trimmed.startsWith('images/')) {
+            return trimmed;
+        }
+        try {
+            const parsed = new URL(trimmed, window.location.origin);
+            if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                return trimmed;
+            }
+        } catch (e) {
+            return fallback;
+        }
+        return fallback;
+    }
+
     function renderProjects() {
         if (!gridContainer) return;
         gridContainer.innerHTML = '';
         
-        allProjects.forEach(proj => {
-            const techHTML = proj.technologies.map(t => `<span>${t}</span>`).join('');
-            const title = proj['title_' + currentLang] || proj.title;
-            const desc = proj['description_' + currentLang] || proj.description;
+        allProjects.forEach((proj, idx) => {
+            const techs = Array.isArray(proj.technologies) ? proj.technologies : [];
+            const techHTML = techs.map(t => `<span>${escapeHTML(t)}</span>`).join('');
+            const title = escapeHTML(proj['title_' + currentLang] || proj.title);
+            const desc = escapeHTML(proj['description_' + currentLang] || proj.description);
+            const safeCat = escapeHTML(proj.category || '');
+            const safeYear = escapeHTML(proj.year || '');
+            const safeType = escapeHTML(proj.type || 'Web Platform');
+            const safeImg = escapeHTML(sanitizeURL(proj.image, 'images/logo.png'));
+            const safeLink = escapeHTML(sanitizeURL(proj.link, '#'));
+            const linkAttrs = safeLink !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '';
+
             const cardHTML = `
-                <div class="project-bento-card mix-item glass-card tilt-card" data-category="${proj.category}" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
+                <div class="project-bento-card mix-item glass-card tilt-card" data-category="${safeCat}" data-project-index="${idx}">
                     <div class="project-img">
-                        <div class="img-bg" style="background-image: url('${proj.image}');"></div>
-                        <div class="project-overlay"><a href="${proj.link || '#'}" class="circle-btn magnetic-item"><i class="fa-solid fa-arrow-left"></i></a></div>
+                        <img class="img-bg" src="${safeImg}" alt="${title}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">
+                        <div class="project-overlay"><a href="${safeLink}" ${linkAttrs} aria-label="${title}" class="circle-btn magnetic-item"><i class="fa-solid fa-arrow-left"></i></a></div>
                     </div>
                     <div class="project-info">
                         <div class="project-meta en-font">
-                            <span>${proj.year}</span> <span class="dot">•</span> <span>${proj.type}</span>
+                            <span>${safeYear}</span> <span class="dot">•</span> <span>${safeType}</span>
                         </div>
                         <h3 class="project-title">${title}</h3>
                         <p class="project-desc">${desc}</p>
@@ -347,12 +679,25 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
             gridContainer.insertAdjacentHTML('beforeend', cardHTML);
         });
+
+        gridContainer.querySelectorAll('.project-bento-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('a.circle-btn')) return;
+                const idx = parseInt(card.getAttribute('data-project-index'), 10);
+                if (!Number.isNaN(idx) && allProjects[idx] && typeof window.openProjectModal === 'function') {
+                    window.openProjectModal(allProjects[idx]);
+                }
+            });
+        });
         
         mixItems = document.querySelectorAll('.mix-item');
         
-        // V21 Disable physics on mobile
+        // Restrict VanillaTilt to Hero IDE card only to avoid heavy GPU/mouse listeners on 20+ cards
         if (typeof VanillaTilt !== 'undefined' && window.matchMedia('(min-width: 769px)').matches) {
-            VanillaTilt.init(document.querySelectorAll(".tilt-card"), { max: 4, speed: 400, glare: true, "max-glare": 0.1 });
+            const heroTilt = document.querySelectorAll(".hero-graphic-side .tilt-card");
+            if (heroTilt.length) {
+                VanillaTilt.init(heroTilt, { max: 4, speed: 400, glare: true, "max-glare": 0.1 });
+            }
         }
         
         if (window.matchMedia('(min-width: 1025px)').matches) {
@@ -470,19 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', initFilter);
     setTimeout(initFilter, 500); // Guard for late layout
 
-    /* --- Lenis Smooth Scroll Init --- */
-    if (typeof Lenis !== 'undefined') {
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true,
-        });
-        function lenisRaf(time) {
-            lenis.raf(time);
-            requestAnimationFrame(lenisRaf);
-        }
-        requestAnimationFrame(lenisRaf);
-    }
+    /* Native CSS scroll-behavior: smooth is used instead of continuous Lenis RAF loop */
 
     /* --- V28 Mouse Drag to Scroll (Desktop) --- */
     let isDown = false;
@@ -547,6 +880,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ── Social Action Sheet Swipe to Dismiss ──
+    const actionSheet = document.getElementById('socialActionSheet');
+    const sheetContent = actionSheet ? actionSheet.querySelector('.sheet-content') : null;
+    if (actionSheet && sheetContent) {
+        let startY = 0;
+        let currentY = 0;
+        let isDragging = false;
+
+        sheetContent.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+            isDragging = true;
+            sheetContent.style.transition = 'none'; // remove animation for smooth drag
+        }, { passive: true });
+
+        sheetContent.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentY = e.touches[0].clientY;
+            const deltaY = currentY - startY;
+
+            // Only allow dragging downwards
+            if (deltaY > 0) {
+                sheetContent.style.transform = `translateY(${deltaY}px)`;
+            }
+        }, { passive: true });
+
+        sheetContent.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            sheetContent.style.transition = ''; // restore CSS transition
+
+            const deltaY = currentY - startY;
+            // If swiped down more than 80px, dismiss
+            if (deltaY > 80) {
+                actionSheet.classList.remove('active');
+            }
+            // Reset transform so CSS takes over (either closing or snapping back)
+            sheetContent.style.transform = '';
+            currentY = startY; // reset
+        });
+
+        // Add swipe support to the overlay too
+        const overlay = actionSheet.querySelector('.sheet-overlay');
+        if(overlay) {
+            overlay.addEventListener('click', () => {
+                actionSheet.classList.remove('active');
+            });
+        }
+    }
+
 });
 
 /**
@@ -571,12 +953,23 @@ const CONTACT_EMAIL   = 'hello@devnaji.com';
 window.handleContactForm = function(e) {
     e.preventDefault();
 
-    const name   = document.getElementById('form-name').value.trim();
-    const email  = document.getElementById('form-email').value.trim();
-    const phone  = (document.getElementById('form-phone')?.value || '').trim();
-    const type   = document.getElementById('form-type').value;
-    const msg    = document.getElementById('form-msg').value.trim();
-    const method = document.querySelector('input[name="contact_method"]:checked').value;
+    // Honeypot anti-spam check
+    const honeypot = (document.getElementById('form-website')?.value || '').trim();
+    if (honeypot) {
+        document.getElementById('contactForm').reset();
+        return;
+    }
+
+    const name     = document.getElementById('form-name').value.trim();
+    const email    = document.getElementById('form-email').value.trim();
+    const phone    = (document.getElementById('form-phone')?.value || '').trim();
+    const company  = (document.getElementById('form-company')?.value || '').trim();
+    const type     = document.getElementById('form-type').value;
+    const budget   = (document.getElementById('form-budget')?.value || '').trim();
+    const timeline = (document.getElementById('form-timeline')?.value || '').trim();
+    const prefLang = (document.getElementById('form-lang')?.value || '').trim();
+    const msg      = document.getElementById('form-msg').value.trim();
+    const method   = document.querySelector('input[name="contact_method"]:checked').value;
 
     const lang = localStorage.getItem('selectedLang') || 'ar';
     const t = (window.translations && window.translations[lang]) || {};
@@ -626,36 +1019,67 @@ window.handleContactForm = function(e) {
         return;
     }
 
-    fetch('https://api.web3forms.com/submit', {
+    const apiBase = (window.DEVNAJI_API_BASE || '/api/v1');
+    fetch(`${apiBase}/inquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-            access_key:   WEB3FORMS_KEY,
-            name:         name,
-            email:        email,
-            phone:        phone || '—',
-            project_type: type,
-            message:      msg,
-            subject:      `[ DevNaji ] طلب مشروع جديد — ${type} — من ${name}`,
-            from_name:    'DevNaji Portfolio',
-            redirect:     false,
+            name,
+            email,
+            phone: phone || null,
+            company: company || null,
+            service: type,
+            budget: budget || null,
+            timeline: timeline || null,
+            preferred_language: prefLang || lang,
+            preferred_method: method,
+            message: msg,
+            source: 'quotation_form',
         })
     })
-    .then(res => res.json())
-    .then(data => {
-        if (data.success) {
+    .then(res => res.json().then(data => ({ ok: res.ok, data })))
+    .then(({ ok, data }) => {
+        if (ok && data.success) {
             showSuccess();
-        } else {
-            throw new Error(data.message || 'فشل الإرسال');
+            return;
         }
+        throw new Error(data.error || 'Backend unavailable');
     })
-    .catch(err => {
-        console.error('Web3Forms error:', err);
-        // Fallback: open email client
-        const subject = encodeURIComponent(`[ DevNaji ] طلب مشروع من ${name}`);
-        const body    = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone || '—'}\nنوع المشروع: ${type}\n\n${msg}`);
-        window.open(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`, '_blank');
-        showSuccess();
+    .catch(() => {
+        // Fallback: Web3Forms if backend is not running in static preview
+        if (WEB3FORMS_KEY === 'YOUR_ACCESS_KEY_HERE') {
+            const subject = encodeURIComponent(`[ DevNaji ] طلب مشروع من ${name}`);
+            const body    = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone || '—'}\nنوع المشروع: ${type}\n\n${msg}`);
+            window.open(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+            showSuccess();
+            return;
+        }
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                access_key:   WEB3FORMS_KEY,
+                name:         name,
+                email:        email,
+                phone:        phone || '—',
+                project_type: type,
+                message:      msg,
+                subject:      `[ DevNaji ] طلب مشروع جديد — ${type} — من ${name}`,
+                from_name:    'DevNaji Portfolio',
+                redirect:     false,
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) showSuccess();
+            else throw new Error(data.message || 'فشل الإرسال');
+        })
+        .catch(() => {
+            const subject = encodeURIComponent(`[ DevNaji ] طلب مشروع من ${name}`);
+            const body    = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone || '—'}\nنوع المشروع: ${type}\n\n${msg}`);
+            window.open(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+            showSuccess();
+        });
     });
 };
 
@@ -708,6 +1132,195 @@ document.addEventListener('DOMContentLoaded', () => {
 
     counters.forEach(counter => {
         counterObserver.observe(counter);
+    });
+
+    /* --- Service CTA -> Pre-select Service in Quotation Form --- */
+    document.querySelectorAll('.service-cta[data-service]').forEach(cta => {
+        cta.addEventListener('click', () => {
+            const serviceVal = cta.getAttribute('data-service');
+            const selectEl = document.getElementById('form-type');
+            if (selectEl && serviceVal) {
+                selectEl.value = serviceVal;
+            }
+        });
+    });
+
+    /* --- WebMCP Tools Registration (In-Browser Agent Support) --- */
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+        try {
+            navigator.modelContext.registerTool({
+                name: 'list_projects',
+                description: 'List or search DevNaji software engineering portfolio projects.',
+                inputSchema: {
+                    type: 'object',
+                    properties: {
+                        category: { type: 'string', description: 'Optional filter: all, web, app, sys' },
+                        query: { type: 'string', description: 'Optional search keyword' }
+                    }
+                },
+                execute: async ({ category = 'all', query = '' } = {}) => {
+                    const list = Array.isArray(window.portfolioProjects) ? window.portfolioProjects : [];
+                    const q = String(query || '').toLowerCase();
+                    const filtered = list.filter(p => {
+                        const catOk = category === 'all' || (p.category || '').includes(category);
+                        const qOk = !q || `${p.title} ${p.title_en} ${p.description_en}`.toLowerCase().includes(q);
+                        return catOk && qOk;
+                    });
+                    return { content: [{ type: 'text', text: JSON.stringify(filtered) }] };
+                }
+            });
+
+            navigator.modelContext.registerTool({
+                name: 'request_quotation',
+                description: 'Submit a structured project quotation request to DevNaji.',
+                inputSchema: {
+                    type: 'object',
+                    required: ['name', 'email', 'service', 'message'],
+                    properties: {
+                        name: { type: 'string' },
+                        email: { type: 'string' },
+                        phone: { type: 'string' },
+                        company: { type: 'string' },
+                        service: { type: 'string' },
+                        budget: { type: 'string' },
+                        message: { type: 'string' }
+                    }
+                },
+                execute: async (input) => {
+                    const apiBase = (window.DEVNAJI_API_BASE || '/api/v1');
+                    const res = await fetch(`${apiBase}/inquiries`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ ...input, source: 'quotation_form' })
+                    });
+                    const data = await res.json();
+                    return { content: [{ type: 'text', text: JSON.stringify(data) }] };
+                }
+            });
+        } catch {
+            // Ignore if browser modelContext throws
+        }
+    }
+
+    /* --- Spotlight Hover Effect for Glass Cards --- */
+    const glassCards = document.querySelectorAll('.glass-card');
+    glassCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+
+    /* --- Project Case-Study Modal --- */
+    const projModal = document.getElementById('projectDetailModal');
+    const closeProjModalBtn = document.getElementById('closeProjectModalBtn');
+    const projModalSimilarBtn = document.getElementById('projModalSimilarBtn');
+    let activeModalProject = null;
+
+    function closeProjectModal() {
+        if (!projModal) return;
+        projModal.classList.remove('active');
+        projModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    window.openProjectModal = function (proj) {
+        if (!projModal || !proj) return;
+        activeModalProject = proj;
+        const lang = localStorage.getItem('devnaji_lang') || document.documentElement.lang || 'ar';
+        const titleEl = document.getElementById('projModalTitle');
+        const descEl = document.getElementById('projModalDesc');
+        const imgEl = document.getElementById('projModalImg');
+        const yearEl = document.getElementById('projModalYear');
+        const typeEl = document.getElementById('projModalType');
+        const techEl = document.getElementById('projModalTech');
+        const visitBtn = document.getElementById('projModalVisitBtn');
+
+        const title = proj['title_' + lang] || proj.title || '';
+        const desc = proj['description_' + lang] || proj.description || '';
+        if (titleEl) titleEl.textContent = title;
+        if (descEl) descEl.textContent = desc;
+        if (yearEl) yearEl.textContent = proj.year || '2025';
+        if (typeEl) typeEl.textContent = proj.type || 'Web Platform';
+        if (imgEl) {
+            imgEl.src = sanitizeURL(proj.image, 'images/logo.png');
+            imgEl.alt = title;
+        }
+        if (techEl) {
+            const techs = Array.isArray(proj.technologies) ? proj.technologies : [];
+            techEl.innerHTML = techs.map(t => `<span>${escapeHTML(t)}</span>`).join('');
+        }
+        if (visitBtn) {
+            const safeLink = sanitizeURL(proj.link, '#');
+            if (safeLink === '#') {
+                visitBtn.style.display = 'none';
+            } else {
+                visitBtn.style.display = '';
+                visitBtn.href = safeLink;
+            }
+        }
+        projModal.classList.add('active');
+        projModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    };
+
+    if (closeProjModalBtn) closeProjModalBtn.addEventListener('click', closeProjectModal);
+    if (projModal) {
+        projModal.addEventListener('click', (e) => {
+            if (e.target === projModal) closeProjectModal();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projModal && projModal.classList.contains('active')) {
+            closeProjectModal();
+        }
+    });
+    if (projModalSimilarBtn) {
+        projModalSimilarBtn.addEventListener('click', () => {
+            const proj = activeModalProject;
+            closeProjectModal();
+            const contactSec = document.getElementById('contact');
+            if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
+            const serviceSelect = document.getElementById('form-type');
+            if (serviceSelect && proj) {
+                const catMap = { web: 'website', app: 'mobile', sys: 'custom_system' };
+                const mapped = catMap[proj.category] || 'website';
+                if (Array.from(serviceSelect.options).some(o => o.value === mapped)) {
+                    serviceSelect.value = mapped;
+                }
+            }
+            const detailsInput = document.getElementById('form-details');
+            if (detailsInput && proj) {
+                const lang = localStorage.getItem('devnaji_lang') || 'ar';
+                const title = proj['title_' + lang] || proj.title || '';
+                const prefix = lang === 'en'
+                    ? 'I would like to request a project similar to: '
+                    : (lang === 'tr' ? 'Şuna benzer bir proje talep ediyorum: ' : 'أرغب في طلب مشروع مشابه لـ: ');
+                detailsInput.value = `${prefix}${title}`;
+                detailsInput.focus();
+            }
+        });
+    }
+
+    /* --- FAQ Accordion --- */
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            if (!item) return;
+            const isOpen = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(other => {
+                other.classList.remove('active');
+                const q = other.querySelector('.faq-question');
+                if (q) q.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+                item.classList.add('active');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
     });
 });
 

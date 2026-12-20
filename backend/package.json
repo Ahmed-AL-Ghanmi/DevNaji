@@ -1,0 +1,30 @@
+{
+  "name": "devnaji-backend",
+  "version": "1.0.0",
+  "description": "DEVNAJI Platform REST API (Node.js + Express + MySQL)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/database/migrate.js",
+    "seed:admin": "node scripts/seed-admin.js",
+    "migrate:firebase": "node scripts/migrate-firebase.js",
+    "verify:mysql": "node scripts/verify-mysql.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.4",
+    "nodemailer": "^10.6.7"
+  }
+}

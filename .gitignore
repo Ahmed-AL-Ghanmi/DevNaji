@@ -1,0 +1,8 @@
+node_modules/
+backend/node_modules/
+backend/.env
+.env
+deploy_hostinger/
+deploy_hostinger.zip
+*.log
+backend/migration-report.json

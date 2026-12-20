@@ -1,0 +1,45 @@
+{
+  "name": "devnaji-platform",
+  "version": "1.0.0",
+  "description": "DevNaji Software Engineering & Digital Solutions — Public portfolio, services, reviews, and project quotation API.",
+  "homepage": "https://devnaji.com/",
+  "endpoint": "https://devnaji.com/api/v1",
+  "transport": {
+    "type": "rest",
+    "baseUrl": "https://devnaji.com/api/v1"
+  },
+  "capabilities": {
+    "tools": [
+      {
+        "name": "list_projects",
+        "description": "Retrieve published DevNaji software engineering projects.",
+        "method": "GET",
+        "path": "/projects"
+      },
+      {
+        "name": "list_reviews",
+        "description": "Retrieve approved client reviews and ratings.",
+        "method": "GET",
+        "path": "/reviews"
+      },
+      {
+        "name": "submit_inquiry",
+        "description": "Submit a project quotation request or contact inquiry.",
+        "method": "POST",
+        "path": "/inquiries"
+      }
+    ],
+    "resources": [
+      {
+        "name": "llms_txt",
+        "uri": "https://devnaji.com/llms.txt",
+        "mimeType": "text/plain"
+      },
+      {
+        "name": "homepage_markdown",
+        "uri": "https://devnaji.com/index.md",
+        "mimeType": "text/markdown"
+      }
+    ]
+  }
+}
