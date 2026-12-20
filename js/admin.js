@@ -30,7 +30,7 @@ import {
     resetPassword,
     escapeHTML,
     sanitizeURL
-} from './api-client.js';
+} from './api-client.js?v=37.0';
 
 document.addEventListener('DOMContentLoaded', () => {
     const authOverlay = document.getElementById('authOverlay');

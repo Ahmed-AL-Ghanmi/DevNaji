@@ -1,4 +1,4 @@
-import { addReview, getApprovedReviews } from './api-client.js';
+import { addReview, getApprovedReviews } from './api-client.js?v=37.0';
 
 document.addEventListener('DOMContentLoaded', async () => {
     // Modal Elements

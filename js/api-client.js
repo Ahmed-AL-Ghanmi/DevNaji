@@ -42,6 +42,7 @@ async function ensureCsrfToken() {
     const res = await fetch(`${API_BASE}/auth/csrf`, {
         method: 'GET',
         credentials: 'include',
+        cache: 'no-store',
     });
     if (res.ok) {
         const data = await res.json();
@@ -152,12 +153,19 @@ export const resetPassword = async (currentPassword, newPassword) => {
 };
 
 export const observeAuth = async (callback) => {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
     try {
-        const res = await apiRequest('/auth/me');
+        const res = await apiRequest('/auth/me', {
+            cache: 'no-store',
+            ...(controller ? { signal: controller.signal } : {}),
+        });
         if (res.csrfToken) cachedCsrfToken = res.csrfToken;
         callback(true, res.user);
     } catch {
         callback(false, null);
+    } finally {
+        if (timer) clearTimeout(timer);
     }
 };
 

@@ -1,4 +1,4 @@
-import { observeAuth, loginAdmin } from './api-client.js';
+import { observeAuth, loginAdmin, resetPassword } from './api-client.js?v=37.0';
 
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('standaloneLoginForm');
@@ -31,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (!newPass || newPass.length < 10) {
                         throw new Error('يجب إدخال كلمة مرور جديدة لا تقل عن 10 أحرف.');
                     }
-                    const { resetPassword } = await import('./api-client.js');
                     await resetPassword(password, newPass);
                 }
                 window.location.href = 'admin.html';

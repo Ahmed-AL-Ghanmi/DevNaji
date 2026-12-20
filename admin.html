@@ -13,7 +13,7 @@
         content="default-src 'self' https:; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self';">
     <title>DevNaji - لوحة التحكم المتكاملة (CMS)</title>
     <link rel="icon" href="images/logo.png" type="image/png">
-    <link rel="stylesheet" href="css/style.css?v=35.0">
+    <link rel="stylesheet" href="css/style.css?v=37.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * { cursor: auto !important; box-sizing: border-box; }
@@ -30,6 +30,17 @@
         #authOverlay {
             position: fixed; inset: 0; background: var(--bg-main, #05050a);
             z-index: 99999; display: flex; align-items: center; justify-content: center;
+        }
+        .auth-fallback-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-top: 18px; padding: 10px 18px; border-radius: 12px;
+            background: rgba(6, 196, 206, 0.14); border: 1px solid rgba(6, 196, 206, 0.4);
+            color: var(--primary, #06c4ce); font-weight: 700; font-size: 0.88rem;
+            text-decoration: none; opacity: 0; pointer-events: none;
+            animation: showAuthFallback 0.35s ease 4s forwards;
+        }
+        @keyframes showAuthFallback {
+            to { opacity: 1; pointer-events: auto; }
         }
 
         /* Mobile Top Header */
@@ -414,7 +425,11 @@
 <body>
 
     <div id="authOverlay">
-        <i class="fa-solid fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--primary, #06c4ce);"></i>
+        <div style="text-align:center; padding:24px;">
+            <i class="fa-solid fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--primary, #06c4ce);"></i>
+            <p style="margin:14px 0 0; color:var(--text-muted,#9ca3af); font-size:0.92rem; font-weight:600;">جاري التحقق من جلسة الإدارة...</p>
+            <a href="login.html" class="auth-fallback-btn"><i class="fa-solid fa-right-to-bracket"></i> الانتقال لتسجيل الدخول</a>
+        </div>
     </div>
 
     <!-- Mobile Header -->
@@ -894,7 +909,7 @@
         <button type="button" class="mob-tab-btn" id="mobMoreBtn"><i class="fa-solid fa-grip"></i><span>المزيد</span></button>
     </nav>
 
-    <script src="projects.js?v=35.0"></script>
-    <script type="module" src="js/admin.js?v=35.0"></script>
+    <script src="projects.js?v=37.0"></script>
+    <script type="module" src="js/admin.js?v=37.0"></script>
 </body>
 </html>

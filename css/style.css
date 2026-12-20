@@ -285,7 +285,7 @@ button { border: none; background: none; font-family: inherit; }
 [dir="ltr"] .btn-arrow-icon { transform: rotate(180deg); }
 
 /* Premium Floating Pill Header */
-header {
+header#header {
     position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
     width: 90%; max-width: 800px; z-index: 1000;
     padding: 12px 30px; border-radius: 40px;
@@ -294,7 +294,7 @@ header {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255,255,255,0.02);
     transition: var(--transition);
 }
-header.scrolled {
+header#header.scrolled {
     width: 95%; max-width: 850px; background: rgba(10, 10, 14, 0.85); top: 15px;
     border-color: rgba(255, 255, 255, 0.08); padding: 10px 30px;
 }
@@ -1236,7 +1236,7 @@ html.lenis, html.lenis body { height: auto; }
     .aurora-bg { width: 120vw; height: 120vw; filter: blur(60px); }
 
     /* Header Mobile - Clean App Style */
-    header { 
+    header#header { 
         padding: 10px 20px; 
         border-radius: 0;
         top: 0;
@@ -1250,7 +1250,7 @@ html.lenis, html.lenis body { height: auto; }
         backdrop-filter: blur(20px);
         box-shadow: 0 2px 20px rgba(0,0,0,0.4);
     }
-    header.scrolled { 
+    header#header.scrolled { 
         padding: 10px 20px; 
         background: rgba(10, 10, 14, 0.98); 
         backdrop-filter: blur(30px); 
@@ -2557,7 +2557,7 @@ html.lenis, html.lenis body { height: auto; }
     }
 
     /* ── Header: App Bar Style ───────────────────────────────── */
-    header {
+    header#header {
         top: 12px !important;
         left: 16px !important;
         right: 16px !important;
@@ -2572,7 +2572,7 @@ html.lenis, html.lenis body { height: auto; }
         box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.05) inset !important;
         max-width: none !important;
     }
-    header.scrolled {
+    header#header.scrolled {
         top: 8px !important;
         background: rgba(8, 8, 12, 0.97) !important;
     }

@@ -206,7 +206,10 @@
             }
         });
 
-        document.querySelectorAll('.legal-lang-btn').forEach((btn) => {
+        const activeLangText = document.getElementById('activeLangText');
+        if (activeLangText) activeLangText.textContent = safeLang.toUpperCase();
+
+        document.querySelectorAll('.legal-lang-btn, .lang-btn').forEach((btn) => {
             const active = btn.getAttribute('data-lang') === safeLang;
             btn.classList.toggle('active', active);
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -242,11 +245,33 @@
         const initialLang = detectInitialLang();
         applyLegalLanguage(initialLang);
 
-        document.querySelectorAll('.legal-lang-btn').forEach((btn) => {
+        const langDropdown = document.getElementById('langDropdown');
+        const langDropdownActive = document.getElementById('langDropdownActive');
+        if (langDropdown && langDropdownActive) {
+            langDropdownActive.addEventListener('click', (e) => {
+                e.stopPropagation();
+                langDropdown.classList.toggle('open');
+            });
+            document.addEventListener('click', (e) => {
+                if (!langDropdown.contains(e.target)) {
+                    langDropdown.classList.remove('open');
+                }
+            });
+        }
+
+        document.querySelectorAll('.legal-lang-btn, .lang-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
                 applyLegalLanguage(btn.getAttribute('data-lang'));
+                if (langDropdown) langDropdown.classList.remove('open');
             });
         });
+
+        const headerEl = document.getElementById('header');
+        if (headerEl) {
+            window.addEventListener('scroll', () => {
+                headerEl.classList.toggle('scrolled', window.scrollY > 30);
+            }, { passive: true });
+        }
 
         syncPublicContactSettings();
     });
