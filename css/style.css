@@ -49,90 +49,25 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4, 
 /* Preloader */
 .preloader {
     position: fixed; inset: 0;
-    background: radial-gradient(ellipse at 50% 42%, #052533 0%, #020c14 48%, #010306 100%);
+    background: #010306;
     z-index: 10000;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
 }
 .preloader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
-.preloader-canvas {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 1;
+.preloader-fullscreen-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
 }
-.preloader-content { position: relative; z-index: 2; text-align: center; }
-.preloader-stage {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 14px; padding: 20px;
-}
-.preloader-logo-box {
-    position: relative; display: grid; place-items: center;
-    width: clamp(145px, 26vw, 215px);
-}
-.preloader-logo-img {
-    width: 100%; height: auto; display: block; position: relative; z-index: 2;
-    opacity: 0; transform: scale(0.76);
-    filter: brightness(1.4) drop-shadow(0 0 32px rgba(0, 242, 254, 0.75));
-    animation: preloaderLogoReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
-}
-.preloader-logo-reflect {
-    position: absolute; top: 88%; left: 0; width: 100%; height: auto;
-    transform: scaleY(-0.55); transform-origin: top center;
-    opacity: 0; filter: blur(2.5px) brightness(0.9);
-    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 75%);
-    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 75%);
-    animation: preloaderLogoReflect 0.75s ease 0.92s forwards;
-    pointer-events: none; z-index: 1;
-}
-.preloader-brand-wrap {
-    position: relative; display: inline-flex; flex-direction: column; align-items: center;
-    margin-top: 4px;
-}
-.preloader-brand, .preloader-brand-reflect {
-    font-size: clamp(2rem, 5vw, 3.1rem);
-    font-weight: 800; letter-spacing: 3px; line-height: 1;
-    background: linear-gradient(180deg, #ffffff 0%, #c8f7ff 48%, #4facfe 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.preloader-brand {
-    clip-path: inset(0 100% 0 0);
-    filter: drop-shadow(0 0 18px rgba(0, 242, 254, 0.55));
-    animation: preloaderTextSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) 1.48s forwards;
-}
-.preloader-brand-reflect {
-    transform: scaleY(-0.85); transform-origin: top center;
-    margin-top: 2px;
-    opacity: 0; filter: blur(0.8px);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.38) 100%);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.38) 100%);
-    animation: preloaderReflectFade 0.65s ease 1.7s forwards;
-}
-.preloader-brand-beam {
-    position: absolute; top: 32%; left: -18%;
-    width: 136%; height: 4px; border-radius: 999px;
-    background: linear-gradient(90deg, transparent, #00f2fe 35%, #ffffff 55%, #4facfe 75%, transparent);
-    box-shadow: 0 0 22px #00f2fe, 0 0 42px #4facfe;
-    opacity: 0; transform: translateX(-70%);
-    animation: preloaderBeamSweep 0.85s ease-out 1.42s forwards;
-}
-@keyframes preloaderLogoReveal {
-    0% { opacity: 0; transform: scale(0.76); filter: brightness(2) drop-shadow(0 0 45px #00f2fe); }
-    100% { opacity: 1; transform: scale(1); filter: brightness(1.05) drop-shadow(0 0 26px rgba(0, 242, 254, 0.5)); }
-}
-@keyframes preloaderLogoReflect {
-    to { opacity: 0.34; }
-}
-@keyframes preloaderTextSweep {
-    0% { clip-path: inset(0 100% 0 0); }
-    100% { clip-path: inset(0 0 0 0); }
-}
-@keyframes preloaderReflectFade {
-    to { opacity: 0.45; }
-}
-@keyframes preloaderBeamSweep {
-    0% { opacity: 0; transform: translateX(-70%); }
-    35% { opacity: 1; }
-    100% { opacity: 0; transform: translateX(70%); }
+@media (max-aspect-ratio: 1/1) {
+    .preloader-fullscreen-video {
+        object-fit: contain;
+        background: radial-gradient(circle at center, #03151e 0%, #010306 75%);
+    }
 }
 .loading-line { 
     width: 150px; height: 2px; background: rgba(255,255,255,0.05); 

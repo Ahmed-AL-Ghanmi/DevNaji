@@ -88,6 +88,14 @@ document.addEventListener('DOMContentLoaded', () => {
         backdrop?.classList.add('open');
     });
 
+    document.getElementById('mobileRefreshBtn')?.addEventListener('click', (e) => {
+        const icon = e.currentTarget.querySelector('i');
+        if (icon) icon.classList.add('fa-spin');
+        initDashboard();
+        showToast('🔄 تم تحديث البيانات');
+        setTimeout(() => { if (icon) icon.classList.remove('fa-spin'); }, 700);
+    });
+
     // Toast Notification Helper
     function showToast(message, isError = false) {
         const container = document.getElementById('toastContainer');
@@ -160,8 +168,14 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('statPendingReviews').textContent = pendingReviews;
         document.getElementById('statApprovedReviews').textContent = approvedReviews;
 
+        const newInquiriesCount = allInquiries.filter(i => i.status === 'new').length;
         const badgeInq = document.getElementById('badgeInquiries');
-        if (badgeInq) badgeInq.textContent = allInquiries.filter(i => i.status === 'new').length;
+        if (badgeInq) badgeInq.textContent = newInquiriesCount;
+        const mobBadgeInq = document.getElementById('mobBadgeInquiries');
+        if (mobBadgeInq) {
+            mobBadgeInq.textContent = newInquiriesCount;
+            mobBadgeInq.style.display = newInquiriesCount > 0 ? 'inline-block' : 'none';
+        }
         const badgeRev = document.getElementById('badgePendingReviews');
         if (badgeRev) badgeRev.textContent = pendingReviews;
         const badgeTasks = document.getElementById('badgeTasks');
@@ -649,7 +663,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     await deleteAdminInquiry(id);
                     showToast('🗑️ تم حذف الطلب بنجاح');
                     await loadInquiries();
-                    if (typeof updateOverviewStats === 'function') updateOverviewStats();
+                    updateDashboardStats();
                 } catch (err) { showToast('خطأ في الحذف: ' + err.message, true); }
             });
         });
@@ -1007,11 +1021,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${isProfit ? 'ربح صافي' : 'خسارة'}: ${rec.net_profit} ${cur}
                     </span>
                     <h3 style="color:#fff; margin:0 0 6px;">${escapeHTML(rec.project_name)} ${rec.client_name ? `<span style="font-size:0.86rem;color:var(--text-muted);">(${escapeHTML(rec.client_name)})</span>` : ''}</h3>
-                    <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; color:#d1d5db; margin-bottom:6px;">
-                        <span>السعر المتفق: <strong>${rec.agreed_price} ${cur}</strong></span>
-                        <span style="color:#38bdf8;">المحصّل: <strong>${rec.collected_amount} ${cur}</strong></span>
-                        <span style="color:#fbbf24;">المتبقي: <strong>${rec.remaining_amount} ${cur}</strong></span>
-                        <span style="color:#f87171;">المصاريف/الخسائر: <strong>${rec.expenses_amount} ${cur}</strong></span>
+                    <div class="acc-metrics-grid">
+                        <div class="acc-metric-pill"><span>السعر المتفق</span><strong style="color:#fff;">${rec.agreed_price} ${cur}</strong></div>
+                        <div class="acc-metric-pill"><span>المحصّل</span><strong style="color:#38bdf8;">${rec.collected_amount} ${cur}</strong></div>
+                        <div class="acc-metric-pill"><span>المتبقي</span><strong style="color:#fbbf24;">${rec.remaining_amount} ${cur}</strong></div>
+                        <div class="acc-metric-pill"><span>المصاريف</span><strong style="color:#f87171;">${rec.expenses_amount} ${cur}</strong></div>
                     </div>
                     ${rec.notes ? `<p style="color:var(--text-muted); font-size:0.85rem; margin:0;">${escapeHTML(rec.notes)}</p>` : ''}
                 </div>

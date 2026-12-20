@@ -35,19 +35,27 @@
         /* Mobile Top Header */
         .mobile-topbar {
             display: none;
-            position: fixed; top: 0; left: 0; right: 0; height: 64px;
-            background: rgba(10, 12, 20, 0.92);
-            backdrop-filter: blur(18px);
+            position: fixed; top: 0; left: 0; right: 0;
+            height: calc(62px + env(safe-area-inset-top));
+            padding: env(safe-area-inset-top) 14px 0;
+            background: rgba(8, 10, 18, 0.92);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding: 0 18px;
             align-items: center; justify-content: space-between;
             z-index: 1000;
         }
-        .mobile-menu-btn {
+        .mobile-topbar-actions {
+            display: flex; align-items: center; gap: 8px;
+        }
+        .mobile-icon-btn, .mobile-menu-btn {
             background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-            color: #fff; width: 42px; height: 42px; border-radius: 10px;
-            font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
+            color: #fff; width: 40px; height: 40px; border-radius: 12px;
+            font-size: 1.05rem; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; text-decoration: none; transition: 0.2s;
+        }
+        .mobile-icon-btn:active, .mobile-menu-btn:active {
+            transform: scale(0.94); background: rgba(6, 196, 206, 0.16); border-color: var(--primary, #06c4ce);
         }
         .sidebar-backdrop {
             display: none; position: fixed; inset: 0;
@@ -167,12 +175,26 @@
         }
         .filter-btn.active { background: var(--primary, #06c4ce); color: #000; border-color: var(--primary, #06c4ce); }
 
-        /* Review & Inquiry Cards */
+        /* Review, Inquiry, Task, Client & Accounting Cards */
         .review-card {
             background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 14px; padding: 20px; margin-bottom: 14px;
+            border-radius: 16px; padding: 20px; margin-bottom: 14px;
             display: flex; justify-content: space-between; align-items: flex-start; gap: 18px;
         }
+        .review-card > div:first-child {
+            min-width: 0; overflow-wrap: anywhere; word-break: break-word;
+        }
+        .acc-metrics-grid {
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px; margin: 10px 0 8px;
+        }
+        .acc-metric-pill {
+            background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 10px; padding: 8px 10px; font-size: 0.82rem;
+            display: flex; flex-direction: column; gap: 2px;
+        }
+        .acc-metric-pill span { color: var(--text-muted, #9ca3af); font-size: 0.74rem; }
+        .acc-metric-pill strong { font-size: 0.92rem; font-weight: 800; }
         .status-badge {
             padding: 4px 10px; border-radius: 999px; font-size: 0.75rem;
             font-weight: 700; margin-bottom: 8px; display: inline-block;
@@ -241,67 +263,150 @@
         .mobile-app-nav {
             display: none;
             position: fixed; bottom: 0; left: 0; right: 0;
-            height: calc(68px + env(safe-area-inset-bottom));
-            padding: 6px 8px env(safe-area-inset-bottom);
-            background: rgba(10, 12, 22, 0.92);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
+            height: calc(66px + env(safe-area-inset-bottom));
+            padding: 6px 6px env(safe-area-inset-bottom);
+            background: rgba(8, 10, 18, 0.94);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
             border-top: 1px solid rgba(255,255,255,0.09);
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.45);
             z-index: 1000;
             justify-content: space-around; align-items: center;
         }
         .mob-tab-btn {
-            background: none; border: none; color: #9ca3af;
+            background: none; border: none; color: #94a3b8;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             gap: 4px; font-size: 0.7rem; font-weight: 700; font-family: inherit;
-            padding: 6px 10px; border-radius: 12px; cursor: pointer;
-            transition: all 0.2s ease; min-width: 58px; position: relative;
+            padding: 6px 8px; border-radius: 14px; cursor: pointer;
+            transition: all 0.2s ease; flex: 1; max-width: 76px; position: relative;
         }
         .mob-tab-btn i { font-size: 1.15rem; transition: transform 0.2s; }
-        .mob-tab-btn.active { color: var(--primary, #06c4ce); background: rgba(6, 196, 206, 0.1); }
-        .mob-tab-btn.active i { transform: translateY(-2px); }
+        .mob-tab-btn.active { color: var(--primary, #06c4ce); background: rgba(6, 196, 206, 0.12); }
+        .mob-tab-btn.active::after {
+            content: ''; position: absolute; top: 0; width: 20px; height: 3px;
+            border-radius: 999px; background: var(--primary, #06c4ce);
+            box-shadow: 0 0 10px var(--primary, #06c4ce);
+        }
+        .mob-tab-btn.active i { transform: translateY(-1px); }
+        .mob-tab-badge {
+            position: absolute; top: 2px; right: 12px;
+            min-width: 17px; height: 17px; padding: 0 4px;
+            border-radius: 999px; background: #ef4444; color: #fff;
+            font-size: 0.65rem; font-weight: 800; line-height: 17px;
+            text-align: center; display: none;
+            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.5);
+        }
 
         /* Responsive Mobile & Tablet (Native App Feel) */
         @media (max-width: 992px) {
-            body { display: block; padding-top: 64px; padding-bottom: calc(82px + env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent; }
+            body {
+                display: block;
+                padding-top: calc(62px + env(safe-area-inset-top));
+                padding-bottom: calc(80px + env(safe-area-inset-bottom));
+                -webkit-tap-highlight-color: transparent;
+            }
             .mobile-topbar { display: flex; }
             .mobile-app-nav { display: flex; }
             .sidebar {
                 position: fixed; top: 0; right: 0; bottom: 0;
-                transform: translateX(100%);
-                box-shadow: -12px 0 35px rgba(0,0,0,0.6);
+                width: min(84vw, 300px); min-width: 0;
+                padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+                transform: translateX(105%);
+                box-shadow: -16px 0 45px rgba(0,0,0,0.75);
             }
             .sidebar.open { transform: translateX(0); }
-            .sidebar-close-btn { display: block; }
-            .main-content { padding: 18px 14px 28px; }
-            .page-title { font-size: 1.35rem; }
+            .sidebar-close-btn {
+                display: flex; align-items: center; justify-content: center;
+                width: 36px; height: 36px; border-radius: 10px;
+                background: rgba(255,255,255,0.06); color: #fff;
+            }
+            .main-content { padding: 14px 14px 28px; }
+            /* Mobile header already shows active page title — avoid duplicate large heading */
+            .top-bar { margin-bottom: 14px; gap: 10px; }
+            .top-bar > .page-title { display: none; }
+            .top-bar:not(:has(*:not(.page-title))) { display: none; }
+            .top-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+            .top-actions > input.form-input,
+            .top-actions > .filter-tabs {
+                grid-column: 1 / -1; width: 100% !important; max-width: none !important;
+            }
+            .top-actions > .btn-action:only-child { grid-column: 1 / -1; }
+            .top-bar > .btn-action { width: 100%; justify-content: center; }
+            .btn-action { justify-content: center; padding: 11px 12px; font-size: 0.86rem; border-radius: 12px; }
         }
         @media (max-width: 640px) {
-            .form-grid { grid-template-columns: 1fr; }
-            .form-input, select.form-input, textarea.form-input { font-size: 16px; min-height: 44px; }
-            .btn-action, .btn-sm { min-height: 42px; }
-            .filter-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-            .filter-btn { white-space: nowrap; flex-shrink: 0; }
-            .review-card { flex-direction: column; padding: 16px; border-radius: 18px; }
-            .review-card > div:last-child { width: 100%; flex-direction: row !important; flex-wrap: wrap; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-            .stat-card { padding: 14px; gap: 10px; border-radius: 16px; }
-            .stat-icon { width: 40px; height: 40px; font-size: 1.1rem; border-radius: 12px; }
-            .stat-value { font-size: 1.35rem; }
-            .stat-label { font-size: 0.78rem; }
+            .panel-box { padding: 16px 14px; border-radius: 18px; margin-bottom: 14px; }
+            .form-grid { grid-template-columns: 1fr; gap: 12px; }
+            .form-input, select.form-input, textarea.form-input { font-size: 16px; min-height: 44px; border-radius: 12px; }
+            .btn-action, .btn-sm { min-height: 42px; border-radius: 11px; font-weight: 700; }
+            .filter-tabs {
+                flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px;
+                -webkit-overflow-scrolling: touch; scrollbar-width: none;
+            }
+            .filter-tabs::-webkit-scrollbar { display: none; }
+            .filter-btn { white-space: nowrap; flex-shrink: 0; padding: 8px 14px; font-size: 0.84rem; }
+
+            /* Clean App Cards & 2-Column Action Grid */
+            .review-card {
+                flex-direction: column; padding: 16px 14px; border-radius: 18px; gap: 12px;
+                background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+            }
+            .review-card > div:first-child { width: 100%; }
+            .review-card > div:last-child {
+                width: 100%; min-width: 0 !important;
+                display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px;
+                padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07);
+            }
+            .review-card > button.btn-sm:last-child {
+                width: 100%; margin-top: 4px;
+            }
+            .review-card > div:last-child > select.form-input {
+                grid-column: 1 / -1; width: 100%;
+            }
+            .review-card > div:last-child > .btn-sm {
+                width: 100%; margin: 0;
+            }
+            .review-card > div:last-child > .btn-sm:last-child:nth-child(odd):not(select ~ .btn-sm),
+            .review-card > div:last-child > select + .btn-sm:last-child,
+            .review-card > div:last-child > select + .btn-sm + .btn-sm + .btn-sm:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .acc-metrics-grid { grid-template-columns: 1fr 1fr; }
+            .projects-grid { grid-template-columns: 1fr; gap: 14px; }
+            .project-card { border-radius: 18px; }
+            .project-img { height: 170px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+            .stat-card {
+                padding: 14px 12px; gap: 10px; border-radius: 16px;
+                flex-direction: column; align-items: flex-start;
+            }
+            .stat-icon { width: 38px; height: 38px; font-size: 1.05rem; border-radius: 11px; }
+            .stat-value { font-size: 1.4rem; }
+            .stat-label { font-size: 0.76rem; line-height: 1.3; }
+
+            #saveSettingsBtn, #changePassBtn { width: 100%; }
+            #settingsSaveMsg { display: block; text-align: center; margin: 10px 0 0 !important; }
+            #toastContainer {
+                left: 14px !important; right: 14px !important;
+                bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+            }
+            #toastContainer > div { text-align: center; width: 100%; }
+
             /* Native Bottom Sheet Modals */
             .modal-overlay { padding: 0; align-items: flex-end; }
             .modal-content {
-                border-radius: 24px 24px 0 0; max-height: 88vh;
-                padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+                border-radius: 24px 24px 0 0; max-height: 90dvh;
+                padding: 22px 16px calc(22px + env(safe-area-inset-bottom));
+                overscroll-behavior: contain;
                 animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             }
             .modal-content::before {
                 content: ''; display: block; width: 42px; height: 4px;
                 background: rgba(255,255,255,0.22); border-radius: 999px;
-                margin: -8px auto 16px;
+                margin: -6px auto 14px;
             }
+            #imagePreview img { width: 100% !important; max-width: 240px; }
             @keyframes sheetSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
         }
     </style>
@@ -314,8 +419,12 @@
 
     <!-- Mobile Header -->
     <header class="mobile-topbar">
-        <div class="sidebar-logo"><i class="fa-solid fa-code" style="color:var(--primary,#06c4ce);"></i> <span id="mobilePageTitle" style="color:#fff;font-size:1.1rem;">لوحة القيادة</span></div>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+        <div class="sidebar-logo"><i class="fa-solid fa-code" style="color:var(--primary,#06c4ce);"></i> <span id="mobilePageTitle" style="color:#fff;font-size:1.05rem;">لوحة القيادة</span></div>
+        <div class="mobile-topbar-actions">
+            <button type="button" class="mobile-icon-btn" id="mobileRefreshBtn" aria-label="تحديث البيانات" title="تحديث البيانات"><i class="fa-solid fa-arrows-rotate"></i></button>
+            <a href="index.html" target="_blank" class="mobile-icon-btn" aria-label="زيارة الموقع" title="زيارة الموقع"><i class="fa-solid fa-up-right-from-square"></i></a>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+        </div>
     </header>
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
@@ -780,9 +889,9 @@
     <nav class="mobile-app-nav" aria-label="التنقل السريع">
         <button type="button" class="mob-tab-btn active" data-target="dashboardTab"><i class="fa-solid fa-chart-pie"></i><span>الرئيسية</span></button>
         <button type="button" class="mob-tab-btn" data-target="projectsTab"><i class="fa-solid fa-briefcase"></i><span>المشاريع</span></button>
-        <button type="button" class="mob-tab-btn" data-target="inquiriesTab"><i class="fa-solid fa-inbox"></i><span>الطلبات</span></button>
+        <button type="button" class="mob-tab-btn" data-target="inquiriesTab"><span class="mob-tab-badge" id="mobBadgeInquiries">0</span><i class="fa-solid fa-inbox"></i><span>الطلبات</span></button>
         <button type="button" class="mob-tab-btn" data-target="accountingTab"><i class="fa-solid fa-book"></i><span>الحساب</span></button>
-        <button type="button" class="mob-tab-btn" id="mobMoreBtn"><i class="fa-solid fa-grid-2 fa-bars"></i><span>المزيد</span></button>
+        <button type="button" class="mob-tab-btn" id="mobMoreBtn"><i class="fa-solid fa-grip"></i><span>المزيد</span></button>
     </nav>
 
     <script src="projects.js"></script>
