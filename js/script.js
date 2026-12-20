@@ -1,26 +1,89 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- V13 Elite Video Splash Screen Fadeout --- */
+    /* --- V13 Elite Energy Ribbon Splash Screen --- */
     const preloader = document.querySelector('.preloader');
-    const preloaderVideo = document.getElementById('preloaderVideo');
+    const preloaderCanvas = document.getElementById('preloaderCanvas');
     let preloaderClosed = false;
+    let preloaderRaf = null;
     const hidePreloader = () => {
         if (preloaderClosed || !preloader) return;
         preloaderClosed = true;
+        if (preloaderRaf) cancelAnimationFrame(preloaderRaf);
         preloader.classList.add('fade-out');
-        setTimeout(() => { preloader.style.display = 'none'; }, 450);
+        setTimeout(() => { preloader.style.display = 'none'; }, 550);
     };
     if (preloader) {
         preloader.addEventListener('click', hidePreloader);
-        if (preloaderVideo) {
-            preloaderVideo.addEventListener('ended', hidePreloader, { once: true });
-            preloaderVideo.addEventListener('error', hidePreloader, { once: true });
-            const playPromise = preloaderVideo.play();
-            if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(() => { /* fallback timer will close */ });
-            }
+        if (preloaderCanvas && preloaderCanvas.getContext) {
+            const ctx = preloaderCanvas.getContext('2d');
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = (preloaderCanvas.width = Math.floor(window.innerWidth * dpr));
+            const h = (preloaderCanvas.height = Math.floor(window.innerHeight * dpr));
+            ctx.scale(dpr, dpr);
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const cx = vw / 2;
+            const cy = vh / 2 - 20;
+            const particles = Array.from({ length: 36 }, (_, i) => ({
+                angle: (Math.PI * 2 * i) / 36 + Math.random() * 0.2,
+                radius: 18 + Math.random() * 90,
+                speed: 0.6 + Math.random() * 1.4,
+                size: 1.2 + Math.random() * 2.2,
+                alpha: 0.4 + Math.random() * 0.55
+            }));
+            const start = performance.now();
+            const drawFrame = (now) => {
+                if (preloaderClosed) return;
+                const t = Math.min((now - start) / 1500, 1);
+                ctx.clearRect(0, 0, vw, vh);
+
+                // Converging cyan energy ribbons from left & right
+                const ease = 1 - Math.pow(1 - Math.min(t * 1.45, 1), 3);
+                const ribbons = [
+                    { sx: -40, sy: cy - 110, c1x: vw * 0.25, c1y: cy - 170, c2x: cx - 90, c2y: cy + 50, color: '#00f2fe' },
+                    { sx: -40, sy: cy + 95, c1x: vw * 0.22, c1y: cy + 160, c2x: cx - 70, c2y: cy - 45, color: '#4facfe' },
+                    { sx: vw + 40, sy: cy - 95, c1x: vw * 0.75, c1y: cy - 150, c2x: cx + 80, c2y: cy + 40, color: '#06c4ce' },
+                    { sx: vw + 40, sy: cy + 115, c1x: vw * 0.78, c1y: cy + 165, c2x: cx + 70, c2y: cy - 50, color: '#38bdf8' }
+                ];
+                const fadeOut = t > 0.55 ? Math.max(0, 1 - (t - 0.55) / 0.4) : 1;
+                ribbons.forEach(r => {
+                    ctx.save();
+                    ctx.globalAlpha = 0.75 * fadeOut;
+                    ctx.strokeStyle = r.color;
+                    ctx.lineWidth = 2.6;
+                    ctx.shadowColor = r.color;
+                    ctx.shadowBlur = 16;
+                    ctx.beginPath();
+                    const steps = 28;
+                    const maxStep = Math.max(1, Math.floor(steps * ease));
+                    for (let s = 0; s <= maxStep; s++) {
+                        const u = s / steps;
+                        const inv = 1 - u;
+                        const px = inv * inv * inv * r.sx + 3 * inv * inv * u * r.c1x + 3 * inv * u * u * r.c2x + u * u * u * cx;
+                        const py = inv * inv * inv * r.sy + 3 * inv * inv * u * r.c1y + 3 * inv * u * u * r.c2y + u * u * u * cy;
+                        if (s === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                // Ambient & burst cyan particles
+                particles.forEach(p => {
+                    const dist = p.radius * (0.35 + t * p.speed);
+                    const px = cx + Math.cos(p.angle + t * 0.8) * dist;
+                    const py = cy + Math.sin(p.angle + t * 0.8) * dist * 0.68;
+                    ctx.fillStyle = `rgba(0, 242, 254, ${p.alpha * (1 - t * 0.5)})`;
+                    ctx.beginPath();
+                    ctx.arc(px, py, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                preloaderRaf = requestAnimationFrame(drawFrame);
+            };
+            preloaderRaf = requestAnimationFrame(drawFrame);
         }
-        setTimeout(hidePreloader, 2400);
+        setTimeout(hidePreloader, 1650);
     }
 
     /* --- V16 Hamburger Menu logic --- */

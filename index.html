@@ -174,10 +174,19 @@
     <!-- Top Scroll Progress -->
     <div class="top-scroll-progress"></div>
 
-    <!-- V13 Elite Video Preloader -->
-    <div class="preloader">
-        <div class="preloader-content preloader-video-wrap">
-            <video id="preloaderVideo" class="preloader-video" src="images/preloader.mp4" autoplay muted playsinline preload="auto" poster="images/logo.png"></video>
+    <!-- V13 Elite Energy Preloader -->
+    <div class="preloader" aria-hidden="true">
+        <canvas id="preloaderCanvas" class="preloader-canvas"></canvas>
+        <div class="preloader-content preloader-stage">
+            <div class="preloader-logo-box">
+                <img src="images/logo.png" alt="DevNaji Logo" class="preloader-logo-img">
+                <div class="preloader-floor-ripple"></div>
+            </div>
+            <div class="preloader-brand-wrap en-font">
+                <span class="preloader-brand">DevNaji</span>
+                <span class="preloader-brand-beam"></span>
+                <span class="preloader-brand-reflect">DevNaji</span>
+            </div>
         </div>
     </div>
 
