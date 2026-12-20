@@ -64,6 +64,8 @@ exports.update = async (req, res, next) => {
 
         const b = req.body || {};
         const status = ['lead', 'active', 'inactive', 'archived'].includes(b.status) ? b.status : existing[0].status;
+        const email = cleanString(b.email ?? existing[0].email, 190) || null;
+        if (b.email !== undefined && email && !isValidEmail(email)) return next(new AppError('Invalid email.', 400));
 
         await db.query(
             `UPDATE clients SET name = ?, company = ?, email = ?, phone = ?, country = ?, address = ?, notes = ?, status = ?
@@ -71,7 +73,7 @@ exports.update = async (req, res, next) => {
             [
                 cleanString(b.name ?? existing[0].name, 150),
                 cleanString(b.company ?? existing[0].company, 150) || null,
-                cleanString(b.email ?? existing[0].email, 190) || null,
+                email,
                 cleanString(b.phone ?? existing[0].phone, 50) || null,
                 cleanString(b.country ?? existing[0].country, 100) || null,
                 cleanString(b.address ?? existing[0].address, 255) || null,

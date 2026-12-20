@@ -32,7 +32,21 @@ function parseTechnologies(tech) {
     return [];
 }
 
+/**
+ * Normalises an optional date input to 'YYYY-MM-DD'.
+ * Returns null for empty input, undefined for an invalid date (caller should reject).
+ */
+function parseOptionalDate(val) {
+    if (val === null || val === undefined || val === '') return null;
+    const s = String(val).trim().slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return undefined;
+    const d = new Date(`${s}T00:00:00Z`);
+    if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== s) return undefined;
+    return s;
+}
+
 module.exports = {
+    parseOptionalDate,
     isValidEmail,
     isValidUrlOrRelative,
     cleanString,

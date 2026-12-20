@@ -8,9 +8,8 @@ exports.list = async (req, res, next) => {
              FROM audit_logs a
              LEFT JOIN users u ON u.id = a.user_id
              ORDER BY a.created_at DESC
-             LIMIT ?`,
-            [limit]
-        );
+             LIMIT ${limit}`
+        ); // limit is a clamped integer; LIMIT ? via execute() fails on MySQL 8.0.22+
         res.json({ success: true, data: rows });
     } catch (err) {
         next(err);

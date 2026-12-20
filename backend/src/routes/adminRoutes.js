@@ -7,12 +7,16 @@ const auditController = require('../controllers/auditController');
 const settingsController = require('../controllers/settingsController');
 const accountingController = require('../controllers/accountingController');
 const quotationsController = require('../controllers/quotationsController');
+const projectsController = require('../controllers/projectsController');
 const { requireAuth, requireRole, csrfProtection } = require('../middleware/auth');
 
 const router = express.Router();
 
 // All /api/v1/admin/* routes require authentication
 router.use(requireAuth);
+
+// All projects incl. draft/archived (public /projects returns published only)
+router.get('/projects', requireRole('admin', 'editor', 'viewer'), projectsController.listAdmin);
 
 // Reviews moderation list (Admin, Editor, Viewer)
 router.get('/reviews', requireRole('admin', 'editor', 'viewer'), reviewsController.listAllAdmin);

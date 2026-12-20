@@ -4,11 +4,9 @@ const env = require('../config/env');
 const { AppError } = require('./errorHandler');
 
 function getClientIp(req) {
-    const forwarded = req.headers['x-forwarded-for'];
-    if (typeof forwarded === 'string' && forwarded.length > 0) {
-        return forwarded.split(',')[0].trim().slice(0, 45);
-    }
-    return (req.ip || req.socket?.remoteAddress || '').slice(0, 45);
+    // app.set('trust proxy', 1) makes req.ip the address seen by the first (Hostinger) proxy.
+    // Reading X-Forwarded-For directly would let any client spoof the IP stored in audit logs.
+    return String(req.ip || req.socket?.remoteAddress || '').slice(0, 45);
 }
 
 async function requireAuth(req, res, next) {

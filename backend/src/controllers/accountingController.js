@@ -118,18 +118,34 @@ exports.update = async (req, res, next) => {
         const b = req.body || {};
         const currency = ['USD', 'SAR', 'TRY', 'EUR'].includes(b.currency) ? b.currency : existing[0].currency;
 
+        let projectId = existing[0].project_id;
+        if (b.project_id !== undefined) {
+            const parsed = parseInt(b.project_id, 10);
+            projectId = Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+        }
+
+        // add_collected / add_expenses: incremental quick entries applied to the stored value,
+        // so a stale browser tab cannot overwrite payments recorded elsewhere.
+        const collected = b.add_collected !== undefined
+            ? Math.round((Number(existing[0].collected_amount) + toMoney(b.add_collected)) * 100) / 100
+            : (b.collected_amount !== undefined ? toMoney(b.collected_amount) : existing[0].collected_amount);
+        const expenses = b.add_expenses !== undefined
+            ? Math.round((Number(existing[0].expenses_amount) + toMoney(b.add_expenses)) * 100) / 100
+            : (b.expenses_amount !== undefined ? toMoney(b.expenses_amount) : existing[0].expenses_amount);
+
         await db.query(
             `UPDATE project_finances SET
-              project_name = ?, client_name = ?, currency = ?,
+              project_id = ?, project_name = ?, client_name = ?, currency = ?,
               agreed_price = ?, collected_amount = ?, expenses_amount = ?, notes = ?
              WHERE id = ?`,
             [
+                projectId,
                 cleanString(b.project_name ?? existing[0].project_name, 200),
                 cleanString(b.client_name ?? existing[0].client_name, 150) || null,
                 currency,
                 b.agreed_price !== undefined ? toMoney(b.agreed_price) : existing[0].agreed_price,
-                b.collected_amount !== undefined ? toMoney(b.collected_amount) : existing[0].collected_amount,
-                b.expenses_amount !== undefined ? toMoney(b.expenses_amount) : existing[0].expenses_amount,
+                collected,
+                expenses,
                 b.notes !== undefined ? (cleanString(b.notes, 2000) || null) : existing[0].notes,
                 id,
             ]

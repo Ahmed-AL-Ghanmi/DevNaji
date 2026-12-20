@@ -50,6 +50,15 @@ exports.listPublic = async (req, res, next) => {
     }
 };
 
+exports.listAdmin = async (req, res, next) => {
+    try {
+        const rows = await db.query('SELECT * FROM projects ORDER BY sort_order ASC, created_at DESC');
+        res.json({ success: true, data: rows.map(formatProject) });
+    } catch (err) {
+        next(err);
+    }
+};
+
 exports.getById = async (req, res, next) => {
     try {
         const id = parseInt(req.params.id, 10);

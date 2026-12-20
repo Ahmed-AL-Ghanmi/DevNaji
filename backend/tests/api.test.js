@@ -75,6 +75,14 @@ function createMockPool(store) {
                     status: u.status, must_reset_password: u.must_reset_password,
                 }]];
             }
+            if (q.startsWith('DELETE FROM sessions WHERE expires_at < NOW()')) {
+                const before = store.sessions.length;
+                store.sessions = store.sessions.filter(s => new Date(s.expires_at) >= new Date());
+                return [{ affectedRows: before - store.sessions.length }];
+            }
+            if (q.startsWith('SELECT * FROM projects ORDER BY sort_order')) {
+                return [store.projects];
+            }
             if (q.startsWith('DELETE FROM sessions WHERE id = ?')) {
                 store.sessions = store.sessions.filter(s => s.id !== params[0]);
                 return [{ affectedRows: 1 }];
@@ -178,6 +186,14 @@ function createMockPool(store) {
                     expenses_amount: params[6], notes: params[7], created_at: new Date(), updated_at: new Date(),
                 });
                 return [{ insertId: id }];
+            }
+            if (q.startsWith('UPDATE project_finances SET')) {
+                const row = store.project_finances.find(x => x.id === params[8]);
+                if (row) Object.assign(row, {
+                    project_id: params[0], project_name: params[1], client_name: params[2], currency: params[3],
+                    agreed_price: params[4], collected_amount: params[5], expenses_amount: params[6], notes: params[7],
+                });
+                return [{ affectedRows: row ? 1 : 0 }];
             }
             if (q.startsWith('DELETE FROM project_finances WHERE id = ?')) {
                 const before = store.project_finances.length;
@@ -506,5 +522,77 @@ describe('DEVNAJI Backend API & Migration (Mocked MySQL Pool)', () => {
         const json = await res.json();
         assert.equal(json.data.subtotal, 1500);
         assert.equal(json.data.total_amount, 1400);
+    });
+
+    // ------------------------------------------------------------------
+    // Regression tests for the 2026-12-20 audit fixes
+    // ------------------------------------------------------------------
+    it('Admin project list includes draft projects; public list does not', async () => {
+        store.projects.push(
+            { id: 901, title: 'Published P', description_ar: 'x', status: 'published', sort_order: 0, technologies: '[]', created_at: new Date() },
+            { id: 902, title: 'Draft P', description_ar: 'x', status: 'draft', sort_order: 0, technologies: '[]', created_at: new Date() }
+        );
+        const viewer = await loginAs('viewer@example.com', 'StrongPass123!');
+        const adminRes = await fetch(`${baseUrl}/admin/projects`, { headers: { Cookie: viewer.cookies } });
+        assert.equal(adminRes.status, 200);
+        const adminIds = (await adminRes.json()).data.map(p => p.id);
+        assert.ok(adminIds.includes(902), 'draft must be visible to staff');
+
+        const publicIds = (await (await fetch(`${baseUrl}/projects`)).json()).data.map(p => p.id);
+        assert.ok(!publicIds.includes(902), 'draft must not be public');
+
+        const anon = await fetch(`${baseUrl}/admin/projects`);
+        assert.equal(anon.status, 401);
+    });
+
+    it('Rejects invalid task due_date and quotation valid_until with 400 (not 500)', async () => {
+        const admin = await loginAs('admin@example.com', 'StrongPass123!');
+        const h = { 'Content-Type': 'application/json', Cookie: admin.cookies, 'X-CSRF-Token': admin.csrfToken };
+        const t = await fetch(`${baseUrl}/admin/tasks`, { method: 'POST', headers: h, body: JSON.stringify({ project_id: 1, title: 'T', due_date: '2026-02-31' }) });
+        assert.equal(t.status, 400);
+        const q = await fetch(`${baseUrl}/admin/quotations`, {
+            method: 'POST', headers: h,
+            body: JSON.stringify({ client_name: 'A', project_title: 'B', valid_until: 'tomorrow', items: [{ title: 'x', qty: 1, unit_price: 1 }] }),
+        });
+        assert.equal(q.status, 400);
+    });
+
+    it('Accounting quick entries increment the stored amounts server-side', async () => {
+        const admin = await loginAs('admin@example.com', 'StrongPass123!');
+        const h = { 'Content-Type': 'application/json', Cookie: admin.cookies, 'X-CSRF-Token': admin.csrfToken };
+        const cr = await (await fetch(`${baseUrl}/admin/accounting`, {
+            method: 'POST', headers: h, body: JSON.stringify({ project_name: 'Inc', agreed_price: 1000, collected_amount: 100, expenses_amount: 10 }),
+        })).json();
+        const id = cr.data.id;
+        await fetch(`${baseUrl}/admin/accounting/${id}`, { method: 'PUT', headers: h, body: JSON.stringify({ add_collected: 250 }) });
+        const up = await (await fetch(`${baseUrl}/admin/accounting/${id}`, { method: 'PUT', headers: h, body: JSON.stringify({ add_expenses: 15.5 }) })).json();
+        assert.equal(up.data.collected_amount, 350);
+        assert.equal(up.data.expenses_amount, 25.5);
+        assert.equal(up.data.net_profit, 324.5);
+    });
+
+    it('Malformed JSON returns 400 and internal docs/manifests are not served', async () => {
+        const bad = await fetch(`${baseUrl}/inquiries`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{bad' });
+        assert.equal(bad.status, 400);
+        const root = baseUrl.replace('/api/v1', '');
+        for (const p of ['/docs/PROJECT_DISCOVERY_REPORT.md', '/package.json', '/backend/.env']) {
+            const r = await fetch(root + p);
+            assert.equal(r.status, 404, p + ' must not be served');
+        }
+    });
+
+    it('Audit log IP uses the proxy-appended hop, not the client-supplied X-Forwarded-For value', async () => {
+        const csrf = await fetch(`${baseUrl}/auth/csrf`);
+        const token = (await csrf.json()).csrfToken;
+        const cookie = csrf.headers.get('set-cookie').split(';')[0];
+        await fetch(`${baseUrl}/auth/login`, {
+            method: 'POST',
+            // left-most value is attacker-controlled; right-most is what the single trusted proxy appended
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': token, Cookie: cookie, 'X-Forwarded-For': '6.6.6.6, 1.2.3.4' },
+            body: JSON.stringify({ email: 'nobody@example.com', password: 'wrongpass' }),
+        });
+        const failed = store.audit_logs.filter(l => l.action === 'AUTH_LOGIN_FAILED').pop();
+        assert.ok(failed, 'failed login audited');
+        assert.equal(failed.ip_address, '1.2.3.4');
     });
 });

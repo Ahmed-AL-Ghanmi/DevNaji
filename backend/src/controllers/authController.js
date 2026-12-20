@@ -7,6 +7,9 @@ const { getClientIp } = require('../middleware/auth');
 const { isValidEmail } = require('../utils/validators');
 const { logAudit } = require('../utils/audit');
 
+// Compared against when the user does not exist, so response time does not reveal valid accounts.
+const DUMMY_HASH = bcrypt.hashSync('devnaji-timing-equaliser', 12);
+
 function setCookieOptions(httpOnly) {
     return {
         httpOnly,
@@ -38,7 +41,8 @@ exports.login = async (req, res, next) => {
         );
 
         const user = rows[0];
-        if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+        const passwordOk = await bcrypt.compare(password, user ? user.password_hash : DUMMY_HASH);
+        if (!user || !passwordOk) {
             await logAudit({
                 action: 'AUTH_LOGIN_FAILED',
                 entityType: 'user',
@@ -70,6 +74,8 @@ exports.login = async (req, res, next) => {
         );
 
         await db.query('UPDATE users SET last_login_at = NOW() WHERE id = ?', [user.id]);
+        // Housekeeping: expired sessions are otherwise never removed
+        await db.query('DELETE FROM sessions WHERE expires_at < NOW()');
 
         await logAudit({
             userId: user.id,

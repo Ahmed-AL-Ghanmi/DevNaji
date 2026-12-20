@@ -1,7 +1,7 @@
 const db = require('../database/pool');
 const { AppError } = require('../middleware/errorHandler');
 const { getClientIp } = require('../middleware/auth');
-const { cleanString } = require('../utils/validators');
+const { cleanString, parseOptionalDate } = require('../utils/validators');
 const { logAudit } = require('../utils/audit');
 
 exports.list = async (req, res, next) => {
@@ -29,11 +29,13 @@ exports.create = async (req, res, next) => {
 
         const status = ['todo', 'in_progress', 'review', 'done'].includes(b.status) ? b.status : 'todo';
         const priority = ['low', 'medium', 'high', 'urgent'].includes(b.priority) ? b.priority : 'medium';
+        const dueDate = parseOptionalDate(b.due_date);
+        if (dueDate === undefined) return next(new AppError('Invalid due_date (expected YYYY-MM-DD).', 400));
 
         const result = await db.query(
             `INSERT INTO tasks (project_id, title, description, status, priority, due_date)
              VALUES (?, ?, ?, ?, ?, ?)`,
-            [projectId, title, cleanString(b.description, 5000) || null, status, priority, b.due_date || null]
+            [projectId, title, cleanString(b.description, 5000) || null, status, priority, dueDate]
         );
 
         await logAudit({
@@ -62,6 +64,8 @@ exports.update = async (req, res, next) => {
         const b = req.body || {};
         const status = ['todo', 'in_progress', 'review', 'done'].includes(b.status) ? b.status : existing[0].status;
         const priority = ['low', 'medium', 'high', 'urgent'].includes(b.priority) ? b.priority : existing[0].priority;
+        const dueDate = b.due_date !== undefined ? parseOptionalDate(b.due_date) : existing[0].due_date;
+        if (dueDate === undefined) return next(new AppError('Invalid due_date (expected YYYY-MM-DD).', 400));
 
         await db.query(
             `UPDATE tasks SET title = ?, description = ?, status = ?, priority = ?, due_date = ? WHERE id = ?`,
@@ -70,7 +74,7 @@ exports.update = async (req, res, next) => {
                 cleanString(b.description ?? existing[0].description, 5000) || null,
                 status,
                 priority,
-                b.due_date !== undefined ? (b.due_date || null) : existing[0].due_date,
+                dueDate,
                 id,
             ]
         );

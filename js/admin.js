@@ -5,7 +5,7 @@ import {
     updateReviewStatus,
     deleteReview,
     updateReviewTranslations,
-    getProjects,
+    getAdminProjects,
     addProject,
     updateProject,
     deleteProject,
@@ -354,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadProjects() {
         try {
-            const apiProjects = await getProjects();
+            const apiProjects = await getAdminProjects();
             const localProjects = (window.portfolioProjects || []);
             const merged = [...apiProjects];
 
@@ -397,6 +397,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const safeCat = escapeHTML(project.category || 'عام');
             const safeImage = escapeHTML(sanitizeURL(project.image, 'images/logo.png'));
             const safeTech = Array.isArray(project.technologies) ? project.technologies.map(t => escapeHTML(t)).join(', ') : '';
+            const statusBadge = !project.isLocalOnly && project.status && project.status !== 'published'
+                ? `<span style="font-size:0.72rem; background:rgba(148,163,184,0.2); color:#cbd5e1; padding:2px 8px; border-radius:10px; margin-right:6px;">${project.status === 'draft' ? 'مسودة' : 'مؤرشف'}</span>`
+                : '';
             const localBadge = project.isLocalOnly
                 ? '<span style="font-size:0.72rem; background:rgba(255,193,7,0.2); color:#ffc107; padding:2px 8px; border-radius:10px; margin-right:6px;">محلي</span>'
                 : '';
@@ -406,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.innerHTML = `
                 <img src="${safeImage}" class="project-img" alt="${safeTitle}" loading="lazy">
                 <div class="project-info">
-                    <div class="project-cat">${safeCat} ${localBadge}</div>
+                    <div class="project-cat">${safeCat} ${localBadge}${statusBadge}</div>
                     <h3 style="color:#fff; margin:0 0 8px; font-size:1.1rem;">${safeTitle}</h3>
                     <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">${safeTech}</p>
                 </div>
@@ -457,6 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('pLink').value = project.link || '';
             document.getElementById('pYear').value = project.year || '';
             document.getElementById('pType').value = project.type || '';
+            document.getElementById('pStatus').value = project.isLocalOnly ? 'published' : (project.status || 'published');
             document.getElementById('pCategory').value = project.category || '';
             document.getElementById('pTech').value = Array.isArray(project.technologies) ? project.technologies.join(', ') : '';
             document.getElementById('pDescAr').value = project.description || '';
@@ -528,6 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 description_en: document.getElementById('pDescEn').value.trim(),
                 description_tr: document.getElementById('pDescTr').value.trim(),
                 image: sanitizeURL(document.getElementById('pImageUrl').value, 'images/logo.png'),
+                status: document.getElementById('pStatus')?.value || 'published',
             };
 
             if (id) await updateProject(id, projectData);
@@ -701,8 +706,11 @@ document.addEventListener('DOMContentLoaded', () => {
             clientsContainer.querySelectorAll('.delete-client-btn').forEach(btn => {
                 btn.addEventListener('click', async (e) => {
                     if (!confirm('حذف العميل؟')) return;
-                    await deleteAdminClient(e.currentTarget.getAttribute('data-id'));
-                    await loadClients();
+                    try {
+                        await deleteAdminClient(e.currentTarget.getAttribute('data-id'));
+                        showToast('🗑️ تم حذف العميل');
+                        await loadClients();
+                    } catch (err) { showToast('خطأ في الحذف: ' + err.message, true); }
                 });
             });
         } catch {
@@ -1046,9 +1054,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const addStr = prompt(`أدخل مبلغ الدفعة المحصّلة الجديدة (${rec.currency}):`, '0');
                 const addVal = parseFloat(addStr);
                 if (!Number.isFinite(addVal) || addVal <= 0) return;
-                await updateAccountingRecord(rec.id, { collected_amount: rec.collected_amount + addVal });
-                showToast('✅ تم تسجيل الدفعة المحصّلة');
-                await loadAccounting();
+                try {
+                    await updateAccountingRecord(rec.id, { add_collected: addVal });
+                    showToast('✅ تم تسجيل الدفعة المحصّلة');
+                    await loadAccounting();
+                } catch (err) { showToast('❌ ' + err.message, true); }
             });
         });
 
@@ -1059,9 +1069,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const expStr = prompt(`أدخل مبلغ المصروف/التكلفة الإضافية (${rec.currency}):`, '0');
                 const expVal = parseFloat(expStr);
                 if (!Number.isFinite(expVal) || expVal <= 0) return;
-                await updateAccountingRecord(rec.id, { expenses_amount: rec.expenses_amount + expVal });
-                showToast('✅ تم تسجيل المصروف');
-                await loadAccounting();
+                try {
+                    await updateAccountingRecord(rec.id, { add_expenses: expVal });
+                    showToast('✅ تم تسجيل المصروف');
+                    await loadAccounting();
+                } catch (err) { showToast('❌ ' + err.message, true); }
             });
         });
 
@@ -1075,9 +1087,11 @@ document.addEventListener('DOMContentLoaded', () => {
         accountingContainer.querySelectorAll('.delete-acc-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 if (!confirm('حذف السجل المالي؟')) return;
-                await deleteAccountingRecord(e.currentTarget.getAttribute('data-id'));
-                showToast('تم حذف السجل المالي');
-                await loadAccounting();
+                try {
+                    await deleteAccountingRecord(e.currentTarget.getAttribute('data-id'));
+                    showToast('تم حذف السجل المالي');
+                    await loadAccounting();
+                } catch (err) { showToast('خطأ في الحذف: ' + err.message, true); }
             });
         });
     }

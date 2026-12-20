@@ -1,7 +1,7 @@
 const db = require('../database/pool');
 const { AppError } = require('../middleware/errorHandler');
 const { getClientIp } = require('../middleware/auth');
-const { cleanString, isValidEmail } = require('../utils/validators');
+const { cleanString, isValidEmail, parseOptionalDate } = require('../utils/validators');
 const { logAudit } = require('../utils/audit');
 
 function toMoney(val) {
@@ -58,6 +58,9 @@ exports.create = async (req, res, next) => {
             return next(new AppError('Invalid client email.', 400));
         }
 
+        const validUntil = parseOptionalDate(b.valid_until);
+        if (validUntil === undefined) return next(new AppError('Invalid valid_until (expected YYYY-MM-DD).', 400));
+
         const items = normalizeItems(b.items);
         if (items.length === 0) {
             return next(new AppError('At least one quotation line item is required.', 400));
@@ -87,7 +90,7 @@ exports.create = async (req, res, next) => {
                 subtotal,
                 discount,
                 totalAmount,
-                b.valid_until || null,
+                validUntil,
                 status,
                 cleanString(b.notes, 3000) || null,
             ]

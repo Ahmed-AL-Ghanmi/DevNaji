@@ -79,7 +79,8 @@ app.use('/api/v1/admin', adminRoutes);
 
 // Block sensitive paths before static serving
 app.use((req, res, next) => {
-    if (/^\/(\.git|backend|\.env|node_modules)/i.test(req.path)) {
+    // The project root is the static root: keep internal docs, manifests and READMEs private.
+    if (/^\/(\.git|backend|\.env|node_modules|docs(\/|$)|package(-lock)?\.json$|readme)/i.test(req.path)) {
         return res.status(404).json({ success: false, error: 'Not found' });
     }
     return next();

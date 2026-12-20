@@ -177,6 +177,11 @@ export const getProjects = async () => {
     return res.data || [];
 };
 
+export const getAdminProjects = async () => {
+    const res = await apiRequest('/admin/projects');
+    return res.data || [];
+};
+
 export const addProject = async (projectData) => {
     const res = await apiRequest('/projects', {
         method: 'POST',
