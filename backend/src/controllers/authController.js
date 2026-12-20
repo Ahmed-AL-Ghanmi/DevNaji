@@ -166,3 +166,44 @@ exports.resetPassword = async (req, res, next) => {
         next(err);
     }
 };
+
+/** Security settings: the current user's active sessions (no tokens are returned) */
+exports.listSessions = async (req, res, next) => {
+    try {
+        const rows = await db.query(
+            `SELECT id, ip_address, user_agent, created_at, expires_at FROM sessions
+             WHERE user_id = ? AND expires_at > NOW() ORDER BY created_at DESC`,
+            [req.user.id]
+        );
+        res.json({
+            success: true,
+            data: rows.map((r, i) => ({
+                ref: i + 1,
+                current: r.id === req.session.id,
+                ip_address: r.ip_address,
+                user_agent: r.user_agent,
+                created_at: r.created_at,
+                expires_at: r.expires_at,
+            })),
+        });
+    } catch (err) {
+        next(err);
+    }
+};
+
+/** Signs out every other device of the current user */
+exports.revokeOtherSessions = async (req, res, next) => {
+    try {
+        const result = await db.query('DELETE FROM sessions WHERE user_id = ? AND id != ?', [req.user.id, req.session.id]);
+        await logAudit({
+            userId: req.user.id,
+            action: 'AUTH_SESSIONS_REVOKED',
+            entityType: 'session',
+            details: { count: result.affectedRows },
+            ipAddress: getClientIp(req),
+        });
+        res.json({ success: true, revoked: result.affectedRows });
+    } catch (err) {
+        next(err);
+    }
+};

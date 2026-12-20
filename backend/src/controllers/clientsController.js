@@ -6,7 +6,12 @@ const { logAudit } = require('../utils/audit');
 
 exports.list = async (req, res, next) => {
     try {
-        const rows = await db.query('SELECT * FROM clients ORDER BY created_at DESC');
+        const rows = await db.query(
+            `SELECT c.*,
+                (SELECT COUNT(*) FROM inquiries i WHERE i.client_id = c.id) AS inquiry_count,
+                (SELECT MAX(a.occurred_at) FROM client_activities a WHERE a.client_id = c.id) AS last_contact_at
+             FROM clients c ORDER BY c.created_at DESC`
+        );
         res.json({ success: true, data: rows });
     } catch (err) {
         next(err);
@@ -115,6 +120,64 @@ exports.remove = async (req, res, next) => {
         });
 
         res.json({ success: true });
+    } catch (err) {
+        next(err);
+    }
+};
+
+const ACTIVITY_TYPES = ['note', 'call', 'email', 'meeting', 'whatsapp'];
+
+/** Unified client timeline: contact log + inquiries + quotations + ledger + events + audit trail */
+exports.timeline = async (req, res, next) => {
+    try {
+        const id = parseInt(req.params.id, 10);
+        if (!Number.isInteger(id) || id <= 0) return next(new AppError('Invalid client ID.', 400));
+        const rows = await db.query('SELECT * FROM clients WHERE id = ? LIMIT 1', [id]);
+        const client = rows[0];
+        if (!client) return next(new AppError('Client not found.', 404));
+
+        const [activities, inquiries, quotations, ledger, events, audits] = await Promise.all([
+            db.query(`SELECT a.*, u.name AS user_name FROM client_activities a LEFT JOIN users u ON u.id = a.user_id
+                      WHERE a.client_id = ? ORDER BY a.occurred_at DESC`, [id]),
+            db.query('SELECT id, service, status, priority, message, created_at FROM inquiries WHERE client_id = ? ORDER BY created_at DESC', [id]),
+            db.query('SELECT id, quote_number, project_title, total_amount, currency, status, created_at FROM quotations WHERE client_id = ? ORDER BY created_at DESC', [id]),
+            db.query(`SELECT f.id, f.project_name, f.currency, f.agreed_price, f.collected_amount, f.expenses_amount, f.project_id, f.created_at
+                      FROM project_finances f WHERE f.client_name = ? ORDER BY f.created_at DESC`, [client.name]),
+            db.query('SELECT id, title, type, starts_at FROM events WHERE client_id = ? ORDER BY starts_at DESC', [id]),
+            db.query(`SELECT a.action, a.created_at, u.name AS user_name FROM audit_logs a LEFT JOIN users u ON u.id = a.user_id
+                      WHERE a.entity_type = 'client' AND a.entity_id = ? ORDER BY a.created_at DESC LIMIT 30`, [String(id)]),
+        ]);
+
+        const timeline = [
+            ...activities.map(a => ({ kind: 'activity', id: a.id, type: a.type, text: a.body, user: a.user_name, date: a.occurred_at })),
+            ...inquiries.map(i => ({ kind: 'inquiry', id: i.id, type: i.status, text: `${i.service}: ${String(i.message || '').slice(0, 200)}`, date: i.created_at })),
+            ...quotations.map(q => ({ kind: 'quotation', id: q.id, type: q.status, text: `${q.quote_number} · ${q.project_title} · ${q.total_amount} ${q.currency}`, date: q.created_at })),
+            ...events.map(e => ({ kind: 'event', id: e.id, type: e.type, text: e.title, date: e.starts_at })),
+            ...audits.map(a => ({ kind: 'audit', type: a.action, text: a.action, user: a.user_name, date: a.created_at })),
+        ].sort((x, y) => new Date(y.date) - new Date(x.date));
+
+        res.json({ success: true, data: { client, timeline, ledger, projects: [...new Set(ledger.map(l => l.project_name))] } });
+    } catch (err) {
+        next(err);
+    }
+};
+
+exports.addActivity = async (req, res, next) => {
+    try {
+        const id = parseInt(req.params.id, 10);
+        if (!Number.isInteger(id) || id <= 0) return next(new AppError('Invalid client ID.', 400));
+        const exists = await db.query('SELECT id FROM clients WHERE id = ? LIMIT 1', [id]);
+        if (!exists[0]) return next(new AppError('Client not found.', 404));
+        const b = req.body || {};
+        const body = cleanString(b.body, 5000);
+        if (!body) return next(new AppError('Activity text is required.', 400));
+        const type = ACTIVITY_TYPES.includes(b.type) ? b.type : 'note';
+        const result = await db.query(
+            'INSERT INTO client_activities (client_id, user_id, type, body) VALUES (?, ?, ?, ?)',
+            [id, req.user.id, type, body]
+        );
+        await logAudit({ userId: req.user.id, action: 'CLIENT_ACTIVITY_ADD', entityType: 'client', entityId: id, details: { type }, ipAddress: getClientIp(req) });
+        res.status(201).json({ success: true, data: { id: result.insertId, client_id: id, type, body } });
     } catch (err) {
         next(err);
     }

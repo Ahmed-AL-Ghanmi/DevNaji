@@ -1,7 +1,7 @@
 const db = require('../database/pool');
 const { AppError } = require('../middleware/errorHandler');
 const { getClientIp } = require('../middleware/auth');
-const { cleanString, isValidEmail } = require('../utils/validators');
+const { cleanString, isValidEmail, parseOptionalDate } = require('../utils/validators');
 const { logAudit } = require('../utils/audit');
 const { sendInquiryAlert } = require('../utils/mailer');
 
@@ -84,15 +84,22 @@ exports.updateAdmin = async (req, res, next) => {
             ? b.status
             : existing[0].status;
         const clientId = b.client_id !== undefined ? (parseInt(b.client_id, 10) || null) : existing[0].client_id;
+        const priority = ['low', 'medium', 'high', 'urgent'].includes(b.priority) ? b.priority : existing[0].priority;
+        const internalNotes = b.internal_notes !== undefined ? (cleanString(b.internal_notes, 5000) || null) : existing[0].internal_notes;
+        const followUp = b.follow_up_at !== undefined ? parseOptionalDate(b.follow_up_at) : existing[0].follow_up_at;
+        if (followUp === undefined) return next(new AppError('Invalid follow_up_at (expected YYYY-MM-DD).', 400));
 
-        await db.query('UPDATE inquiries SET status = ?, client_id = ? WHERE id = ?', [status, clientId, id]);
+        await db.query(
+            'UPDATE inquiries SET status = ?, client_id = ?, priority = ?, internal_notes = ?, follow_up_at = ? WHERE id = ?',
+            [status, clientId, priority, internalNotes, followUp, id]
+        );
 
         await logAudit({
             userId: req.user.id,
             action: 'INQUIRY_UPDATE',
             entityType: 'inquiry',
             entityId: id,
-            details: { status, clientId },
+            details: { status, clientId, priority },
             ipAddress: getClientIp(req),
         });
 
@@ -127,6 +134,30 @@ exports.removeAdmin = async (req, res, next) => {
         });
 
         res.json({ success: true, message: 'Inquiry deleted.' });
+    } catch (err) {
+        next(err);
+    }
+};
+
+/** Bulk actions: {ids:[], action:'status'|'delete', status?} */
+exports.bulkAdmin = async (req, res, next) => {
+    try {
+        const ids = (Array.isArray(req.body?.ids) ? req.body.ids : [])
+            .map(v => parseInt(v, 10)).filter(n => Number.isInteger(n) && n > 0).slice(0, 500);
+        if (ids.length === 0) return next(new AppError('No inquiry IDs given.', 400));
+        const marks = ids.map(() => '?').join(',');
+        const action = req.body?.action;
+        let result;
+        if (action === 'status' && ['new', 'contacted', 'quoted', 'won', 'closed'].includes(req.body.status)) {
+            result = await db.query(`UPDATE inquiries SET status = ? WHERE id IN (${marks})`, [req.body.status, ...ids]);
+        } else if (action === 'delete') {
+            if (req.user.role !== 'admin') return next(new AppError('Only admins can delete inquiries.', 403));
+            result = await db.query(`DELETE FROM inquiries WHERE id IN (${marks})`, ids);
+        } else {
+            return next(new AppError('Unknown bulk action.', 400));
+        }
+        await logAudit({ userId: req.user.id, action: `INQUIRY_BULK_${String(action).toUpperCase()}`, entityType: 'inquiry', details: { ids }, ipAddress: getClientIp(req) });
+        res.json({ success: true, affected: result.affectedRows });
     } catch (err) {
         next(err);
     }

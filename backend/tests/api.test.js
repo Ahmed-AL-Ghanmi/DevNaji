@@ -187,6 +187,9 @@ function createMockPool(store) {
                 });
                 return [{ insertId: id }];
             }
+            if (q.startsWith('INSERT INTO finance_transactions')) {
+                return [{ insertId: 1, affectedRows: 1 }];
+            }
             if (q.startsWith('UPDATE project_finances SET')) {
                 const row = store.project_finances.find(x => x.id === params[8]);
                 if (row) Object.assign(row, {
