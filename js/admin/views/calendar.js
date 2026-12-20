@@ -99,7 +99,11 @@ export default {
             } else {
                 const list = sorted(items);
                 const byDay = {};
-                list.forEach(it => { (byDay[dayOf(it)] ||= []).push(it); });
+                list.forEach(it => {
+                    const dk = dayOf(it);
+                    if (!byDay[dk]) byDay[dk] = [];
+                    byDay[dk].push(it);
+                });
                 body.innerHTML = `<div class="card-body agenda">${Object.keys(byDay).length ? Object.entries(byDay).map(([ds, arr]) => `
                     <h4 style="margin:14px 0 4px;${ds === today ? 'color:var(--brand-strong)' : ''}">${esc(fmtDay(ds, { weekday: 'long', day: 'numeric', month: 'long' }))}</h4>
                     <ul class="list">${arr.map(itemLine).join('')}</ul>`).join('') : `<div class="empty"><i class="fa-regular fa-calendar"></i><h4>${esc(t('cal_empty_day'))}</h4></div>`}</div>`;

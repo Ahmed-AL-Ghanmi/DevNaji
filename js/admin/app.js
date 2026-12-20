@@ -56,7 +56,14 @@ async function boot() {
         return;
     }
     state.user = me.user;
-    const [prefs, users] = await Promise.all([api.prefs().catch(() => ({})), api.users().catch(() => [])]);
+    const withTimeout = (promise, ms, fallback) => Promise.race([
+        promise.catch(() => fallback),
+        new Promise((resolve) => setTimeout(() => resolve(fallback), ms)),
+    ]);
+    const [prefs, users] = await Promise.all([
+        withTimeout(api.prefs(), 5000, {}),
+        withTimeout(api.users(), 5000, []),
+    ]);
     state.prefs = prefs || {};
     state.users = users || [];
     if (state.prefs.language && state.prefs.language !== getLang()) setLang(state.prefs.language);
@@ -380,7 +387,10 @@ function openPalette() {
             const res = await api.search(q);
             if (my !== seq) return;
             const grouped = {};
-            res.forEach(r => { (grouped[r.type] ||= []).push({ icon: RESULT_ICON[r.type], title: r.title, sub: r.sub ? (t('st_' + r.sub) !== 'st_' + r.sub ? t('st_' + r.sub) : r.sub) : '', route: RESULT_ROUTE[r.type](r) }); });
+            res.forEach(r => {
+                if (!grouped[r.type]) grouped[r.type] = [];
+                grouped[r.type].push({ icon: RESULT_ICON[r.type], title: r.title, sub: r.sub ? (t('st_' + r.sub) !== 'st_' + r.sub ? t('st_' + r.sub) : r.sub) : '', route: RESULT_ROUTE[r.type](r) });
+            });
             active = 0;
             draw([...base(q.toLowerCase()).filter(g => g.title !== t('recent')), ...Object.entries(grouped).map(([type, list]) => ({ title: t(RESULT_LABEL[type]), items: list }))]);
         } catch (err) {

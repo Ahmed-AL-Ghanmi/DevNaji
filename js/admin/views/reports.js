@@ -45,7 +45,8 @@ export default {
             const people = {};
             tasks.forEach(x => {
                 const k = x.assignee_name || t('t_unassigned');
-                const p = people[k] ||= { done: 0, open: 0, overdue: 0 };
+                if (!people[k]) people[k] = { done: 0, open: 0, overdue: 0 };
+                const p = people[k];
                 if (x.status === 'done') p.done++;
                 else { p.open++; if (dateOnly(x.due_date) && dateOnly(x.due_date) < today) p.overdue++; }
             });

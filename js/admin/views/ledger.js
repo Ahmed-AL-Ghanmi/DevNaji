@@ -63,7 +63,8 @@ export default {
         function drawRecords() {
             const sums = {};
             records.forEach(r => {
-                const s = sums[r.currency] ||= { agreed: 0, collected: 0, expenses: 0, n: 0 };
+                if (!sums[r.currency]) sums[r.currency] = { agreed: 0, collected: 0, expenses: 0, n: 0 };
+                const s = sums[r.currency];
                 s.agreed += r.agreed_price; s.collected += r.collected_amount; s.expenses += r.expenses_amount; s.n++;
             });
             const list = filteredRecords();

@@ -109,10 +109,16 @@ app.get(['/', '/index.html'], (req, res, next) => {
     return next();
 });
 
-// Serve images with 7-day cache, and CSS/JS with ETag revalidation so deploys apply immediately
+// Serve images with 7-day cache, and CSS/JS with strict ETag revalidation so deploys apply immediately
+const revalidateStatic = {
+    dotfiles: 'deny',
+    maxAge: 0,
+    etag: true,
+    setHeaders: (res) => { res.setHeader('Cache-Control', 'no-cache, must-revalidate'); },
+};
 app.use('/images', express.static(path.join(publicRoot, 'images'), { dotfiles: 'deny', maxAge: '7d', etag: true }));
-app.use('/css', express.static(path.join(publicRoot, 'css'), { dotfiles: 'deny', maxAge: 0, etag: true }));
-app.use('/js', express.static(path.join(publicRoot, 'js'), { dotfiles: 'deny', maxAge: 0, etag: true }));
+app.use('/css', express.static(path.join(publicRoot, 'css'), revalidateStatic));
+app.use('/js', express.static(path.join(publicRoot, 'js'), revalidateStatic));
 
 // Serve frontend static assets on same origin
 app.use(express.static(publicRoot, {

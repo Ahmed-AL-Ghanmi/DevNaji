@@ -1,5 +1,5 @@
 // Shared UI helpers: escaping, formatting, toasts, dialogs, forms, states, charts, exports.
-import { escapeHTML, sanitizeURL } from '../api-client.js';
+import { escapeHTML, sanitizeURL } from '../api-client.js?v=41.0';
 import { t, getLocale } from './i18n.js';
 
 export const esc = (v) => escapeHTML(v == null ? '' : String(v));

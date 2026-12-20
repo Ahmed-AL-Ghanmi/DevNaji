@@ -89,7 +89,7 @@ export default {
             const byCur = {};
             d.ledger.forEach(l => {
                 const k = l.currency || 'USD';
-                byCur[k] ||= { agreed: 0, collected: 0 };
+                if (!byCur[k]) byCur[k] = { agreed: 0, collected: 0 };
                 byCur[k].agreed += Number(l.agreed_price || 0);
                 byCur[k].collected += Number(l.collected_amount || 0);
             });

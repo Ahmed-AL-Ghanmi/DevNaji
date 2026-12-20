@@ -83,6 +83,17 @@ img { max-width: 100%; }
     background: var(--bg); color: var(--muted); text-align: center; padding: 24px;
 }
 .boot .spinner { width: 36px; height: 36px; margin: 0 auto 14px; }
+.boot-fallback {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px;
+    opacity: 0; pointer-events: none; animation: bootFallbackIn .35s ease 4.5s forwards;
+}
+.boot-btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px;
+    border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-weight: 700; font-size: .88rem; text-decoration: none;
+}
+.boot-btn.primary { background: var(--brand); border-color: var(--brand); color: #04252a; }
+@keyframes bootFallbackIn { to { opacity: 1; pointer-events: auto; } }
 
 /* ---------- Shell layout ---------- */
 .shell { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; transition: grid-template-columns .2s ease; }

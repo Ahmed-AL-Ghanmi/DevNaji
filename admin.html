@@ -17,13 +17,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/admin.css?v=40.0">
+    <link rel="stylesheet" href="css/admin.css?v=41.0">
 </head>
 <body>
     <div class="boot" id="boot" role="status">
         <div>
             <div class="spinner"></div>
             <p id="bootText">جاري التحقق من جلسة الإدارة...</p>
+            <div class="boot-fallback">
+                <a class="boot-btn primary" href="login.html"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</a>
+                <a class="boot-btn" href="admin.html?v=41"><i class="fa-solid fa-rotate-right"></i> إعادة المحاولة</a>
+            </div>
             <noscript><p>JavaScript is required. <a href="login.html">Sign in</a></p></noscript>
         </div>
     </div>
@@ -31,7 +35,7 @@
     <div class="print-only" id="printHeader"></div>
     <div class="shell" id="shell" hidden></div>
 
-    <script src="projects.js?v=40.0"></script>
-    <script type="module" src="js/admin/app.js?v=40.0"></script>
+    <script src="projects.js?v=41.0"></script>
+    <script type="module" src="js/admin/app.js?v=41.0"></script>
 </body>
 </html>
