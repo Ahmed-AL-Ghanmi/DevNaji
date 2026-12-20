@@ -64,14 +64,16 @@ Existing endpoints keep their behaviour. The public site and the public API were
 | Every sidebar link turned teal in dark mode | `:root[data-theme=dark] a` out-ranked `.nav-link` | Scoped to plain links |
 | Topbar overflowed on phones (profile button off-screen); bottom tabs covered the drawer's last links | Fixed min-widths; z-index order | Flexible search trigger and title; drawer layered above tabs |
 | Arabic numbers in charts were hard to read (Arabic-Indic zero looks like a dot) | `ar` locale | Arabic uses Latin digits (`ar-EG-u-nu-latn`) |
+| Daily recurring events that started more than ~13 months earlier vanished from the calendar (found in the PR #2 review) | Expansion walked from the start date with a 400-step cap | Jumps straight to the first occurrence in the viewed range; regression tests added |
+| Monthly events on the 29th–31st drifted permanently (Jan 31 → Mar 3 → Apr 3) | Each month was derived from the previous, already-overflowed date | Each occurrence is computed from the original day and clamped to short months (Jan 31 → Feb 28 → Mar 31); regression tests added |
 
 ## 7. Tests performed
 
 | Suite | Result |
 |---|---|
-| `npm test` (mocked pool, includes the Phase 1 regression tests) | 15/15 pass |
+| `npm test` (mocked pool + recurrence unit tests, includes the Phase 1 regression tests) | 21/21 pass |
 | `tests/integration.db.test.js` against local MariaDB 11.4.5 | 12/12 pass. Covers migration 005, every new module, RBAC (viewer/editor/admin), private notes, recurrence, atomic ledger totals, audit filters and session revoke |
-| New regression tests confirmed to fail without their fix | UTC session test (fails without the pool fix) |
+| New regression tests confirmed to fail without their fix | UTC session test (fails without the pool fix); 3 recurrence tests (fail on the old expansion) |
 | i18n coverage script | No missing keys across ar/en/tr |
 | `node --check` on every admin module | Pass |
 | Phase 1 security re-check on the running server | `/package.json`, `/backend/.env`, `/docs/*`, `/.git/config` → 404; admin API and admin writes without a session → 401 (CSRF enforcement for logged-in writes is covered by the integration suite); foreign CORS origin → 403; malformed JSON → 400; CSP, nosniff, Referrer-Policy and X-Frame-Options present |

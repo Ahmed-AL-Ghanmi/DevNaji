@@ -350,20 +350,43 @@ exports.deleteNote = async (req, res, next) => {
 const EVENT_TYPES = ['meeting', 'appointment', 'reminder', 'deadline'];
 const RECURRENCE = ['none', 'daily', 'weekly', 'monthly'];
 
+const DAY_MS = 86400000;
+const MAX_OCCURRENCES = 500; // the calendar range is capped at 400 days, so this is never the limiting factor
+
+/** Occurrence n of a monthly event: same day-of-month as the start, clamped to short months (Jan 31 → Feb 28 → Mar 31) */
+function monthlyOccurrence(start, n) {
+    const y = start.getUTCFullYear();
+    const m = start.getUTCMonth() + n;
+    const lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m, Math.min(start.getUTCDate(), lastDay),
+        start.getUTCHours(), start.getUTCMinutes(), start.getUTCSeconds()));
+}
+
+/** Expands a recurring event into its occurrences inside [from, to], however long ago it started */
 function expandRecurring(ev, from, to) {
     const out = [];
     // mysql2 returns DATETIME as a Date (pool timezone 'Z'); plain strings are treated as UTC too
     const start = ev.starts_at instanceof Date
         ? new Date(ev.starts_at.getTime())
         : new Date(String(ev.starts_at).replace(' ', 'T') + (String(ev.starts_at).endsWith('Z') ? '' : 'Z'));
-    if (Number.isNaN(start.getTime())) return out;
-    const step = { daily: 1, weekly: 7 }[ev.recurrence];
-    let cur = new Date(start);
-    let guard = 0;
-    while (cur <= to && guard++ < 400) {
-        if (cur >= from) out.push({ ...ev, starts_at: cur.toISOString(), occurrence: true });
-        if (ev.recurrence === 'monthly') cur = new Date(Date.UTC(cur.getUTCFullYear(), cur.getUTCMonth() + 1, cur.getUTCDate(), cur.getUTCHours(), cur.getUTCMinutes()));
-        else cur = new Date(cur.getTime() + step * 86400000);
+    if (Number.isNaN(start.getTime()) || start > to) return out;
+    const push = (d) => out.push({ ...ev, starts_at: d.toISOString(), occurrence: true });
+
+    if (ev.recurrence === 'monthly') {
+        // jump straight to the month before `from` instead of walking from the start date
+        let n = Math.max(0, (from.getUTCFullYear() - start.getUTCFullYear()) * 12 + (from.getUTCMonth() - start.getUTCMonth()) - 1);
+        for (let cur = monthlyOccurrence(start, n); cur <= to && out.length < MAX_OCCURRENCES; cur = monthlyOccurrence(start, ++n)) {
+            if (cur >= from) push(cur);
+        }
+        return out;
+    }
+
+    const stepMs = ({ daily: 1, weekly: 7 }[ev.recurrence] || 0) * DAY_MS;
+    if (!stepMs) return out;
+    // first occurrence on or after `from`
+    const skip = start < from ? Math.ceil((from - start) / stepMs) : 0;
+    for (let cur = new Date(start.getTime() + skip * stepMs); cur <= to && out.length < MAX_OCCURRENCES; cur = new Date(cur.getTime() + stepMs)) {
+        push(cur);
     }
     return out;
 }

@@ -1,6 +1,6 @@
 # TESTING REPORT — 2026-12-20
 
-> **Phase 2 update:** `npm test` 15/15 pass. The new real-database suite (`tests/integration.db.test.js`, local MariaDB 11.4.5) has 12/12 passing, and the admin UI was tested by hand in a browser (languages, dark mode, phone width, viewer role). Details and remaining gaps are in `PHASE2_REPORT.md` §7–8. The gaps below were Phase 1's; "no browser test" and "no real MySQL run" are now partly closed (local MariaDB, not MySQL 8 or production).
+> **Phase 2 update:** `npm test` 21/21 pass. The new real-database suite (`tests/integration.db.test.js`, local MariaDB 11.4.5) has 12/12 passing, and the admin UI was tested by hand in a browser (languages, dark mode, phone width, viewer role). Details and remaining gaps are in `PHASE2_REPORT.md` §7–8. The gaps below were Phase 1's; "no browser test" and "no real MySQL run" are now partly closed (local MariaDB, not MySQL 8 or production).
 
 ## Automated (`npm test`, Node test runner, mocked MySQL pool)
 **15 / 15 pass.** The 10 original tests still pass. The 5 new regression tests were also run against the **pre-fix source**, where all 5 fail, which confirms they catch the bugs.
