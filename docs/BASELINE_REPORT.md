@@ -15,7 +15,7 @@
 
 - Admin "Projects" tab lists **published projects only**, because it uses the public endpoint.
 - Invalid dates (`2026-02-31`, `tomorrow`) on tasks or quotations → **HTTP 500** with the raw SQL error shown on staging.
-- Malformed JSON body → **HTTP 500**.
+- Upload over 5 MB or other Multer error → **HTTP 500** (malformed JSON was already 400: body-parser sets `statusCode` itself; confirmed on the live site).
 - `/package.json` was publicly downloadable.
 - The audit-log IP came from the client-controlled left-most `X-Forwarded-For` value.
 - Quick payment/expense buttons sent absolute totals computed in the browser.

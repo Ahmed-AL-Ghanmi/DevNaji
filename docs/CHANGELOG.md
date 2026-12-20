@@ -4,7 +4,7 @@
 ### Fixed
 - Admin Projects tab now lists draft/archived projects (`GET /api/v1/admin/projects`). The project form gained a publish-status selector.
 - Invalid dates on tasks and quotations return 400 instead of 500.
-- Malformed JSON, oversized bodies, and upload-size errors return 400 / 413 instead of 500.
+- Upload-size (Multer) errors return 413/400 and disallowed CORS origins return 403, instead of 500.
 - Quick payment/expense entries are applied server-side (`add_collected`, `add_expenses`), so a stale tab can no longer overwrite them.
 - Editing a ledger record now saves its project link.
 - Client edits validate email.

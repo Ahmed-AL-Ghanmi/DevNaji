@@ -8,7 +8,7 @@
 | Admin project list includes drafts; public excludes them; anonymous → 401 | B1 |
 | Invalid `due_date` / `valid_until` → 400 | B2 |
 | `add_collected` / `add_expenses` increment stored amounts | B3 |
-| Malformed JSON → 400; `/docs/*`, `/package.json`, `/backend/.env` → 404 | B6, S2 |
+| Malformed JSON → 400 (guard; already true before); `/docs/*`, `/package.json`, `/backend/.env` → 404 | S2 |
 | Audit IP = proxy-appended hop | S4 |
 
 Other checks: `node --check` on `js/admin.js` and `js/api-client.js` (ES-module syntax) passed. `npm audit --omit=dev` (backend) shows 0 vulnerabilities.
