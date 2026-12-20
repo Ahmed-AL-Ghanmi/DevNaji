@@ -108,11 +108,10 @@ app.get(['/', '/index.html'], (req, res, next) => {
     return next();
 });
 
-// Serve static media, CSS, and JS with 7-day cache while keeping HTML uncached
-const staticAssetOptions = { dotfiles: 'deny', maxAge: '7d', etag: true };
-app.use('/images', express.static(path.join(publicRoot, 'images'), staticAssetOptions));
-app.use('/css', express.static(path.join(publicRoot, 'css'), staticAssetOptions));
-app.use('/js', express.static(path.join(publicRoot, 'js'), staticAssetOptions));
+// Serve images with 7-day cache, and CSS/JS with ETag revalidation so deploys apply immediately
+app.use('/images', express.static(path.join(publicRoot, 'images'), { dotfiles: 'deny', maxAge: '7d', etag: true }));
+app.use('/css', express.static(path.join(publicRoot, 'css'), { dotfiles: 'deny', maxAge: 0, etag: true }));
+app.use('/js', express.static(path.join(publicRoot, 'js'), { dotfiles: 'deny', maxAge: 0, etag: true }));
 
 // Serve frontend static assets on same origin
 app.use(express.static(publicRoot, {

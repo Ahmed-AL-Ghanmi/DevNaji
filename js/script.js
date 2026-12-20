@@ -1,29 +1,74 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- V13 Fullscreen Video Preloader --- */
+    /* --- V13 Seamless Fullscreen Motion Preloader --- */
     const preloader = document.querySelector('.preloader');
     const preloaderVideo = document.getElementById('preloaderVideo');
     let preloaderClosed = false;
+    let bootFailTimer = null;
+    let maxPlayTimer = null;
+
     const hidePreloader = () => {
         if (preloaderClosed || !preloader) return;
         preloaderClosed = true;
-        if (preloaderVideo && !preloaderVideo.paused) {
-            try { preloaderVideo.pause(); } catch {}
-        }
+        if (bootFailTimer) clearTimeout(bootFailTimer);
+        if (maxPlayTimer) clearTimeout(maxPlayTimer);
+        document.documentElement.style.overflow = '';
         preloader.classList.add('fade-out');
-        setTimeout(() => { preloader.style.display = 'none'; }, 650);
+        setTimeout(() => {
+            if (preloaderVideo && !preloaderVideo.paused) {
+                try { preloaderVideo.pause(); } catch {}
+            }
+            preloader.style.display = 'none';
+        }, 760);
     };
+
     if (preloader) {
-        preloader.addEventListener('click', hidePreloader);
+        document.documentElement.style.overflow = 'hidden';
+        preloader.addEventListener('contextmenu', (e) => e.preventDefault());
+
         if (preloaderVideo) {
+            preloaderVideo.disablePictureInPicture = true;
+            preloaderVideo.controls = false;
+
+            const markPlaying = () => {
+                if (preloaderVideo.classList.contains('is-playing')) return;
+                preloaderVideo.classList.add('is-playing');
+                if (bootFailTimer) clearTimeout(bootFailTimer);
+                if (!maxPlayTimer) {
+                    maxPlayTimer = setTimeout(hidePreloader, 14000);
+                }
+            };
+
+            preloaderVideo.addEventListener('playing', markPlaying, { once: true });
+            preloaderVideo.addEventListener('timeupdate', () => {
+                if (preloaderVideo.currentTime > 0.02) {
+                    markPlaying();
+                }
+                if (
+                    Number.isFinite(preloaderVideo.duration) &&
+                    preloaderVideo.duration > 1 &&
+                    preloaderVideo.currentTime >= preloaderVideo.duration - 0.5
+                ) {
+                    hidePreloader();
+                }
+            });
             preloaderVideo.addEventListener('ended', hidePreloader, { once: true });
             preloaderVideo.addEventListener('error', hidePreloader, { once: true });
+
+            // Fallback only if video never begins playing within 7s (e.g. strict battery saver / offline)
+            bootFailTimer = setTimeout(() => {
+                if (!preloaderVideo.classList.contains('is-playing')) {
+                    hidePreloader();
+                }
+            }, 7000);
+
             const playPromise = preloaderVideo.play();
             if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(() => setTimeout(hidePreloader, 400));
+                playPromise.catch(() => setTimeout(hidePreloader, 350));
             }
+        } else {
+            hidePreloader();
         }
-        setTimeout(hidePreloader, 10500);
     }
 
     /* --- V16 Hamburger Menu logic --- */

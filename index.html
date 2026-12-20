@@ -69,7 +69,7 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css?v=32.0">
+    <link rel="stylesheet" href="css/style.css?v=35.0">
 
     <!-- ====== HIGH-PRIORITY: Language Init (must run before render) ====== -->
     <script>
@@ -174,9 +174,9 @@
     <!-- Top Scroll Progress -->
     <div class="top-scroll-progress"></div>
 
-    <!-- V13 Fullscreen Video Preloader -->
-    <div class="preloader" aria-hidden="true">
-        <video id="preloaderVideo" class="preloader-fullscreen-video" src="images/preloader.mp4" autoplay muted playsinline preload="auto" poster="images/logo.png"></video>
+    <!-- V13 Seamless Fullscreen Motion Preloader -->
+    <div class="preloader" aria-hidden="true" oncontextmenu="return false;">
+        <video id="preloaderVideo" class="preloader-fullscreen-video" src="images/preloader.mp4" autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
     </div>
 
     <!-- Noise Overlay -->
@@ -1351,11 +1351,11 @@
 
     <!-- JS Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-    <script src="js/translations.js?v=32.0"></script>
-    <script src="projects.js?v=33.0"></script>
-    <script src="js/script.js?v=32.0"></script>
-    <script src="js/chat.js?v=32.0"></script>
-    <script type="module" src="js/reviews.js?v=1.0"></script>
+    <script src="js/translations.js?v=35.0"></script>
+    <script src="projects.js?v=35.0"></script>
+    <script src="js/script.js?v=35.0"></script>
+    <script src="js/chat.js?v=35.0"></script>
+    <script type="module" src="js/reviews.js?v=35.0"></script>
     
     <script type="module">
         import { getProjects, getPublicSettings, sanitizeURL } from './js/api-client.js';
