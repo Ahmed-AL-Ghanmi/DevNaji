@@ -1,0 +1,20 @@
+/* Sign-in page of the dashboard. Colours, fonts and controls come from css/admin.css */
+body { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+.login { width: min(420px, 100%); }
+.login-card { --cut: 28px; padding: 1.5px; background: linear-gradient(140deg, #3b82f6, rgb(96 165 250 / .35) 45%, #22c1d6); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.login-in { padding: 34px 28px 36px; background: linear-gradient(150deg, var(--surface-2), var(--surface)); clip-path: inherit; }
+.login-logo { display: block; width: 92px; height: auto; margin: 0 auto 18px; }
+.login h1 { margin: 0; font-size: 1.45rem; text-align: center; }
+.login-sub { margin: 6px 0 24px; color: var(--muted); text-align: center; }
+.login form { display: grid; gap: 16px; }
+.login label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
+.login .input { height: 48px; font-size: 16px; font-weight: 400; }
+.pass { position: relative; }
+.pass .input { padding-inline-end: 50px; }
+.pass button { position: absolute; inset-block: 2px; inset-inline-end: 2px; width: 44px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.pass button:hover { color: var(--brand-strong); }
+.login .btn { width: 100%; height: 50px; justify-content: center; font-size: 1rem; }
+.login-error { padding: 11px 14px; border: 1px solid var(--danger); border-radius: 5px; background: var(--danger-soft); color: var(--danger); font-size: .9rem; }
+.login-hint { margin: 0; color: var(--muted); font-size: .84rem; }
+.login-back { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; margin-top: 18px; color: var(--muted); font-size: .92rem; }
+.login-back:hover { color: var(--brand-strong); }

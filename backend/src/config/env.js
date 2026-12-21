@@ -28,6 +28,7 @@ module.exports = {
         connectionLimit: parseInt(process.env.DB_CONNECTION_LIMIT, 10) || 10,
         connectTimeout: parseInt(process.env.DB_CONNECT_TIMEOUT_MS, 10) || 15000,
         ssl: process.env.DB_SSL === 'true',
+        sslCa: process.env.DB_SSL_CA || '', // path of the provider's CA file: turns certificate checks on
     },
     session: {
         secret: process.env.SESSION_SECRET || 'dev-only-insecure-secret-change-in-env',

@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## Unreleased: Phase 3 public website redesign (2026-12-21)
+### Added
+- Personal portfolio design for all public pages (`css/site.css`, `js/site.js`) in Arabic, English and Turkish, with dark and light themes.
+- Project search, filters with live counts, project carousel and details.
+- Phone app bar with accounts and menu sheets. Guided request chat (not AI).
+- Skills with icons, languages with levels, education timeline, logo card, DevNaji hero picture, custom pointer, page transitions.
+- Homepage text, direction and metadata sent in the right language by the server. WebP images and a social sharing image.
+
+- Project details page with every stored field and previous/next. New home page tiles, page banners and one shared shape for the site and the dashboard.
+- HTML, CSS and JS are sent compressed.
+
+### Changed
+- The portfolio shows only published projects. All contact requests are saved in Client Requests.
+- The same request sent twice within 10 minutes is stored once.
+
+### Fixed
+- False success message when sending failed; sitemap namespace; admin contact settings ignored on the legal pages.
+
+### Security
+- Public files use an allow list on the decoded path. Uploads are checked by content. Password change is rate limited. Session ids stay out of the audit log and are stored hashed.
+- No inline scripts are allowed. Login is also limited per account, and weak passwords are refused. The link to the source code was removed.
+
+### Removed
+- `js/script.js`, `js/chat.js`, `js/reviews.js`, `images/dn.png` (unused), and statistics without a source.
+
 ## Unreleased: Phase 2 admin redesign & business management (2026-12-20)
 ### Added
 - New admin app (`js/admin/`, `css/admin.css`): sidebar/topbar shell, light and dark themes, Arabic RTL + English/Turkish LTR, mobile bottom tabs, command palette (Ctrl/Cmd+K), quick actions, keyboard shortcuts, notification center, profile menu.

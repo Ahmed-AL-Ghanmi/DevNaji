@@ -9,6 +9,11 @@ function getClientIp(req) {
     return String(req.ip || req.socket?.remoteAddress || '').slice(0, 45);
 }
 
+/** The database keeps only this hash, so a leaked copy of the sessions table cannot be used to sign in */
+function hashSessionToken(token) {
+    return crypto.createHash('sha256').update(String(token)).digest('hex');
+}
+
 async function requireAuth(req, res, next) {
     try {
         const sid = req.cookies?.[env.session.cookieName];
@@ -23,7 +28,7 @@ async function requireAuth(req, res, next) {
              INNER JOIN users u ON u.id = s.user_id
              WHERE s.id = ? AND s.expires_at > NOW()
              LIMIT 1`,
-            [sid]
+            [hashSessionToken(sid)]
         );
 
         if (!rows || rows.length === 0) {
@@ -109,6 +114,7 @@ function safeCompare(a, b) {
 
 module.exports = {
     getClientIp,
+    hashSessionToken,
     requireAuth,
     requireRole,
     csrfProtection,

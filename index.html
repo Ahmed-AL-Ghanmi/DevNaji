@@ -3,89 +3,53 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <!-- ====== SEO ====== -->
-    <title>DevNaji | Portfolio — Ahmed Al-Ghanmi Software Engineer</title>
-    <meta name="description"
-        content="Ahmed Al-Ghanmi (DevNaji) — Software Engineer specializing in full-stack web apps, mobile applications, and enterprise systems. Based in Istanbul, Turkey.">
-    <meta name="keywords"
-        content="DevNaji, Ahmed Al-Ghanmi, Software Engineer, Web Development, Full Stack, Mobile Apps, Istanbul, Turkey, React, Node.js, Laravel, Flutter">
-    <meta name="author" content="Ahmed Al-Ghanmi - DevNaji">
-    <meta name="robots" content="index, follow">
+    <title>Ahmed Al-Ghanmi (DevNaji) — Software Engineer, Web &amp; Mobile Developer</title>
+    <meta name="description" content="Portfolio of Ahmed Al-Ghanmi (DevNaji), a software engineer in Istanbul who builds web applications, mobile apps and business systems. See live projects, skills and contact details.">
+    <meta name="author" content="Ahmed Al-Ghanmi">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://devnaji.com/">
     <link rel="alternate" hreflang="ar" href="https://devnaji.com/?lang=ar">
     <link rel="alternate" hreflang="en" href="https://devnaji.com/?lang=en">
     <link rel="alternate" hreflang="tr" href="https://devnaji.com/?lang=tr">
     <link rel="alternate" hreflang="x-default" href="https://devnaji.com/">
 
-    <!-- ====== OPEN GRAPH (Social Sharing) ====== -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="profile">
+    <meta property="profile:first_name" content="Ahmed">
+    <meta property="profile:last_name" content="Al-Ghanmi">
+    <meta property="og:site_name" content="DevNaji">
     <meta property="og:url" content="https://devnaji.com/">
-    <meta property="og:title" content="DevNaji | Ahmed Al-Ghanmi — Software Engineer">
-    <meta property="og:description"
-        content="Software Engineer specializing in full-stack web apps, mobile applications, and enterprise systems. Based in Istanbul, Turkey.">
-    <meta property="og:image" content="https://devnaji.com/images/devnaji-portfolio.png">
+    <meta property="og:title" content="Ahmed Al-Ghanmi (DevNaji) — Software Engineer, Web &amp; Mobile Developer">
+    <meta property="og:description" content="Portfolio of Ahmed Al-Ghanmi (DevNaji), a software engineer in Istanbul who builds web applications, mobile apps and business systems. See live projects, skills and contact details.">
+    <meta property="og:image" content="https://devnaji.com/images/og-devnaji.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="ar_YE">
-    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image:alt" content="Ahmed Al-Ghanmi, DevNaji: software engineer, web and mobile developer">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ar_AR">
     <meta property="og:locale:alternate" content="tr_TR">
-    <meta property="og:site_name" content="DevNaji Portfolio">
-
-    <!-- ====== TWITTER CARD ====== -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@dev_naji">
-    <meta name="twitter:creator" content="@dev_naji">
-    <meta name="twitter:title" content="DevNaji | Ahmed Al-Ghanmi — Software Engineer">
-    <meta name="twitter:description"
-        content="Software Engineer specializing in full-stack web apps, mobile apps, and enterprise systems. Istanbul, Turkey.">
-    <meta name="twitter:image" content="https://devnaji.com/images/devnaji-portfolio.png">
+    <meta name="twitter:title" content="Ahmed Al-Ghanmi (DevNaji) — Software Engineer, Web &amp; Mobile Developer">
+    <meta name="twitter:description" content="Portfolio of Ahmed Al-Ghanmi (DevNaji), a software engineer in Istanbul who builds web applications, mobile apps and business systems. See live projects, skills and contact details.">
+    <meta name="twitter:image" content="https://devnaji.com/images/og-devnaji.jpg">
 
-    <!-- ====== SECURITY ====== -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+    <!-- Fallback policy for static hosting; the Node server sends the authoritative CSP header -->
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com https://wa.me;">
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- ====== ICONS & THEME ====== -->
     <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="images/logo.png">
-    <meta name="theme-color" content="#020205">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#DCE7FA" media="(prefers-color-scheme: light)">
+    <script src="js/theme.js?v=7.3" data-loader></script>
 
-    <!-- ====== PERFORMANCE: Preconnect & Preload ====== -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="preconnect" href="https://api.web3forms.com">
-    <!-- LCP Preload: hero image -->
-    <link rel="preload" as="image" href="images/dn.png" fetchpriority="high">
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="stylesheet" href="css/site.css?v=7.3">
 
-    <!-- Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700;800;900&family=Outfit:wght@300;400;500;600;800;900&display=swap"
-        rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css?v=37.0">
-
-    <!-- ====== HIGH-PRIORITY: Language Init (must run before render) ====== -->
-    <script>
-        (function () {
-            var lang = localStorage.getItem('selectedLang');
-            if (!lang) {
-                var userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-                if (userLang.indexOf('ar') !== -1) lang = 'ar';
-                else if (userLang.indexOf('tr') !== -1) lang = 'tr';
-                else lang = 'en';
-            }
-            document.documentElement.lang = lang;
-            document.documentElement.dir = (lang === 'ar' ? 'rtl' : 'ltr');
-        })();
-    </script>
-    <!-- ====== SEO SCHEMA (JSON-LD: Person, Organization, Services, FAQPage) ====== -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -94,76 +58,69 @@
           "@type": "Person",
           "@id": "https://devnaji.com/#person",
           "name": "Ahmed Al-Ghanmi",
-          "alternateName": "DevNaji",
-          "url": "https://devnaji.com/",
-          "image": "https://devnaji.com/images/logo.png",
-          "sameAs": [
-            "https://github.com/Ahmed-AL-Ghanmi",
-            "https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/",
-            "https://x.com/dev_naji",
-            "https://www.instagram.com/dev.naji/"
+          "alternateName": [
+            "DevNaji",
+            "أحمد الغانمي"
           ],
-          "jobTitle": "Software Engineer & System Architect",
-          "knowsAbout": ["Web Development", "E-Commerce", "Mobile Applications", "ERP/CRM Systems", "MySQL", "AI Automation"]
-        },
-        {
-          "@type": "Organization",
-          "@id": "https://devnaji.com/#organization",
-          "name": "DevNaji",
+          "jobTitle": "Software Engineer",
+          "description": "Software engineer in Istanbul who builds web applications, mobile apps and business systems.",
           "url": "https://devnaji.com/",
-          "logo": "https://devnaji.com/images/logo.png",
-          "email": "hello@devnaji.com",
-          "founder": { "@id": "https://devnaji.com/#person" },
+          "email": "mailto:hello@devnaji.com",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Istanbul",
             "addressCountry": "TR"
           },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer service",
-            "email": "hello@devnaji.com",
-            "availableLanguage": ["Arabic", "English", "Turkish"]
+          "knowsLanguage": [
+            "ar",
+            "en",
+            "tr"
+          ],
+          "knowsAbout": [
+            "Web development",
+            "Mobile app development",
+            "Business management systems",
+            "JavaScript",
+            "React",
+            "Flutter",
+            "PHP",
+            "Node.js",
+            "MySQL"
+          ],
+          "sameAs": [
+            "https://github.com/Ahmed-AL-Ghanmi",
+            "https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/",
+            "https://x.com/dev_naji",
+            "https://www.instagram.com/dev.naji/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://devnaji.com/#website",
+          "url": "https://devnaji.com/",
+          "name": "DevNaji",
+          "alternateName": "Ahmed Al-Ghanmi",
+          "inLanguage": [
+            "ar",
+            "en",
+            "tr"
+          ],
+          "publisher": {
+            "@id": "https://devnaji.com/#person"
           }
         },
         {
-          "@type": "Service",
-          "name": "Full-Stack Software Engineering & Digital Solutions",
-          "provider": { "@id": "https://devnaji.com/#organization" },
-          "serviceType": [
-            "Website Development",
-            "E-Commerce Platforms",
-            "Mobile Applications",
-            "Custom Business Systems",
-            "ERP & CRM Systems",
-            "UI/UX Design",
-            "API Development & Integration",
-            "Database Architecture",
-            "Automation & AI Integrations",
-            "Technical Support & Maintenance"
-          ],
-          "areaServed": ["Saudi Arabia", "Turkey", "Gulf", "Worldwide"]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What services does DevNaji provide?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "DevNaji provides full-stack web development, e-commerce stores, iOS/Android mobile apps, ERP/CRM business systems, REST APIs, database architecture, and AI automation."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How can I request a project quotation?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "You can submit your project requirements, estimated budget, and timeline directly via the quotation form on devnaji.com/#contact or through WhatsApp."
-              }
-            }
-          ]
+          "@type": "ProfilePage",
+          "@id": "https://devnaji.com/#profile",
+          "url": "https://devnaji.com/",
+          "name": "Ahmed Al-Ghanmi (DevNaji) — Software Engineer, Web & Mobile Developer",
+          "isPartOf": {
+            "@id": "https://devnaji.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://devnaji.com/#person"
+          },
+          "primaryImageOfPage": "https://devnaji.com/images/og-devnaji.jpg"
         }
       ]
     }
@@ -171,1327 +128,906 @@
 </head>
 
 <body>
-    <!-- Top Scroll Progress -->
-    <div class="top-scroll-progress"></div>
+    <!-- Shown once per visit, only while js/theme.js says so; the page below stays usable and readable -->
+    <div class="loader" aria-hidden="true"><div class="loader-in"><span class="loader-logo"><i></i></span><b class="loader-num"><span>0</span><small>%</small></b><span class="loader-line"></span></div></div>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-    <!-- V13 Cinema Code Preloader (Real 3D Logo + SVG Laser Mask + Plasma Canvas) -->
-    <div id="code-preloader" class="preloader" aria-hidden="true">
-        <canvas id="preloaderCanvas" class="preloader-canvas"></canvas>
+    <!-- Icon sprite (Feather-style strokes; brand marks are simplified single paths) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.500 10.500 12 3.500l8.500 7V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M9.500 21v-6.500h5V21"/></symbol>
+        <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="19" cy="12" r="1.500"/></g></symbol>
+        <!-- Technology marks, drawn in one colour for this site -->
+        <symbol id="t-html" viewBox="0 0 24 24"><path d="M4 2.5h16l-1.5 16.3L12 21.5l-6.5-2.7z"/><path d="M15.8 7H8.3l.35 4h6.8l-.45 4.6L12 16.8l-3-1.2-.15-1.7"/></symbol>
+        <symbol id="t-css" viewBox="0 0 24 24"><path d="M4 2.5h16l-1.5 16.3L12 21.5l-6.5-2.7z"/><path d="M8 7h8l-.75 8.6L12 16.8l-3.1-1.2-.15-1.6M8.4 11h7.2"/></symbol>
+        <symbol id="t-javascript" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"/><path d="M11 10v5.9c0 1.3-.7 2-1.9 2-.9 0-1.5-.4-1.9-1.2M17.5 11.4c-.4-.9-1-1.3-1.9-1.3-1 0-1.7.6-1.7 1.5 0 2.3 3.9 1.5 3.9 4.2 0 1.2-.9 2-2.2 2-1.2 0-2-.6-2.3-1.6"/></symbol>
+        <symbol id="t-react" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="3.9"/><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></symbol>
+        <symbol id="t-tailwind" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M12 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.76.19 1.3.74 1.9 1.35C13.4 10.85 14.5 12 17 12c2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C15.6 7.15 14.5 6 12 6z"/><path d="M7 12c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.76.19 1.3.74 1.9 1.35C8.4 16.85 9.5 18 12 18c2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C10.6 13.15 9.5 12 7 12z"/></g></symbol>
+        <symbol id="t-vite" viewBox="0 0 24 24"><path d="M8 4.8 2.3 4 12 21.5 21.7 4 16.5 4.9"/><path d="M14.8 2.5 9.2 3.7 8.8 10.5h2.7l-.8 4.5 4.6-6.8h-2.7z" fill="currentColor"/></symbol>
+        <symbol id="t-flutter" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M14.2 2 4.5 11.7l3 3L20.2 2z"/><path d="M14.2 11 9 16.2l5.7 5.8h5.6l-5.7-5.8 5.7-5.2z"/></g></symbol>
+        <symbol id="t-dart" viewBox="0 0 24 24"><path d="M4.7 15.3 2.3 12.7 12 2.8l3.7 1.5 6 6V20H12.3z"/><path d="M4.7 15.3V4.3h11M4.7 4.3 20 19.8"/></symbol>
+        <symbol id="t-pwa" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.8"/><path d="M12 6.5v7.2M9 11l3 3 3-3M10 18.2h4"/></symbol>
+        <symbol id="t-php" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.7" ry="6.6"/><path d="m5.7 15 1.1-5.5h1.7c2.3 0 1.8 3.4-.7 3.4H6.2M11.8 8l-1.1 5.3M11.5 9.7h1.3c1 0 1.2.5 1 1.3l-.45 2.3M14.6 15l1.1-5.5h1.7c2.3 0 1.8 3.4-.7 3.4h-1.6"/></symbol>
+        <symbol id="t-node" viewBox="0 0 24 24"><path d="M12 2 20.7 7v10L12 22l-8.7-5V7z"/><path d="M9 15.5v-7l6 7v-7"/></symbol>
+        <symbol id="t-express" viewBox="0 0 24 24"><path d="M2.5 12h7.2c0-2.7-1.4-4.4-3.6-4.4S2.5 9.3 2.5 12s1.5 4.4 3.8 4.4c1.5 0 2.6-.6 3.2-1.8M13 7.7l8.3 8.6M21.3 7.7 13 16.3"/></symbol>
+        <symbol id="t-mysql" viewBox="0 0 24 24"><ellipse cx="12" cy="5.3" rx="8" ry="3"/><path d="M4 5.3v13.4c0 1.7 3.6 3 8 3s8-1.3 8-3V5.3M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+        <symbol id="t-sql" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9.3h19M2.5 14.6h19M9 9.3V20"/></symbol>
+        <symbol id="t-git" viewBox="0 0 24 24"><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="2.5" transform="rotate(45 12 12)"/><path d="M9.7 6.7 12 9v6.2M12 9.2l3 3"/><g fill="currentColor"><circle cx="12" cy="8.9" r="1.2"/><circle cx="12" cy="15.7" r="1.2"/><circle cx="15.3" cy="12.3" r="1.2"/></g></symbol>
+        <symbol id="t-api" viewBox="0 0 24 24"><path d="M8 4H7a2.5 2.5 0 0 0-2.5 2.5V10L2.5 12l2 2v3.5A2.5 2.5 0 0 0 7 20h1M16 4h1a2.5 2.5 0 0 1 2.5 2.5V10l2 2-2 2v3.5A2.5 2.5 0 0 1 17 20h-1M8.8 12h.01M12 12h.01M15.2 12h.01"/></symbol>
+        <symbol id="t-script" viewBox="0 0 24 24"><path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="m10 11.5-2.3 2.5 2.3 2.5M14 11.5l2.3 2.5-2.3 2.5"/></symbol>
+        <symbol id="t-sheets" viewBox="0 0 24 24"><path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M8 11.5h8v6H8zM8 14.5h8M12 11.5v6"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.3A8.7 8.7 0 1 1 9.7 3.5a7 7 0 0 0 10.8 10.8z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 15.5c.25 1.8.95 2.5 2.7 2.75-1.75.25-2.45.95-2.7 2.75-.25-1.8-.95-2.5-2.7-2.75 1.75-.25 2.45-.95 2.7-2.75z"/></symbol>
+        <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+        <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500 19 12 7 19.500z"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+        <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65-4.8A8.5 8.5 0 1 1 7.9 19.4L3 21z"/><path d="M9 9.4c0 2.9 2.7 5.6 5.6 5.6l1.2-1.3-1.8-1-1 .8c-.9-.4-1.7-1.2-2.1-2.1l.8-1-1-1.8L9 9.4z"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .3"/></symbol>
+        <symbol id="i-xsocial" viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></symbol>
+    </svg>
 
-        <div class="preloader-center-stage">
-            <div class="preloader-logo-stage" id="preloaderLogoStage">
-                <svg class="preloader-logo-svg" id="preloaderLogoSvg" viewBox="0 0 260 164" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="dnLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#1b65c4" />
-                            <stop offset="45%" stop-color="#00f2fe" />
-                            <stop offset="100%" stop-color="#e0ffff" />
-                        </linearGradient>
-                        <mask id="dnRevealMask" maskUnits="userSpaceOnUse" x="0" y="0" width="260" height="164">
-                            <rect x="0" y="0" width="260" height="164" fill="black" />
-                            <path id="dnMaskStem" d="M 24 46 L 24 126" fill="none" stroke="white" stroke-width="56" stroke-linecap="round" />
-                            <path id="dnMaskD" d="M 0 20 L 84 20 C 122 20, 126 72, 102 112 C 82 144, 45 148, 0 148" fill="none" stroke="white" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" />
-                            <path id="dnMaskN" d="M 20 148 C 68 148, 96 112, 118 68 C 136 32, 152 16, 170 20 C 188 24, 186 82, 194 128 C 198 152, 210 152, 222 122 C 234 88, 246 40, 258 4" fill="none" stroke="white" stroke-width="60" stroke-linecap="round" stroke-linejoin="round" />
-                            <rect id="dnMaskFull" x="0" y="0" width="260" height="164" fill="white" opacity="0" />
-                        </mask>
-                    </defs>
+    <!-- ============ Header ============ -->
+    <header class="site-header" id="siteHeader">
+        <div class="scroll-line" aria-hidden="true"></div>
+        <div class="container header-inner">
+            <a class="brand" href="#home" aria-label="DevNaji">
+                <picture><source srcset="images/logo.webp" type="image/webp"><img src="images/logo.png" alt="" width="44" height="28"></picture>
+            </a>
 
-                    <!-- Actual 3D Official DN Logo progressively revealed by SVG mask -->
-                    <image href="images/logo.png" x="0" y="0" width="260" height="164" mask="url(#dnRevealMask)" />
-
-                    <!-- Glowing Energy Trace Filament along the exact DN curves -->
-                    <path id="dnLaserTrace1" class="dn-laser-trace" d="M 4 20 L 84 20 C 120 20, 122 72, 100 112 C 80 144, 45 146, 6 146" />
-                    <path id="dnLaserTrace2" class="dn-laser-trace" d="M 24 146 C 68 146, 96 110, 118 68 C 136 32, 152 18, 170 22 C 186 26, 186 82, 194 128 C 198 150, 210 150, 222 122 C 234 88, 246 40, 256 6" />
-                </svg>
-
-                <!-- 3D Floor Reflection of Logo -->
-                <img src="images/logo.png" alt="" class="preloader-logo-reflection" aria-hidden="true">
-            </div>
-
-            <!-- Brand Name + Laser Sweep + Mirror Floor Reflection -->
-            <div class="preloader-brand-box en-font">
-                <div class="preloader-brand-text" id="preloaderBrandText">DevNaji</div>
-                <div class="preloader-laser-beam" id="preloaderLaserBeam"></div>
-                <div class="preloader-brand-reflection" id="preloaderBrandReflect" aria-hidden="true">DevNaji</div>
-            </div>
-
-            <!-- Subtle Sleek Progress Line -->
-            <div class="preloader-progress-track">
-                <div class="preloader-progress-fill" id="preloaderProgressFill"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Noise Overlay -->
-    <div class="noise-overlay"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
-
-    <!-- Header -->
-    <header id="header">
-        <div class="header-container container">
-            <div class="logo">
-                <a href="#home" class="text-logo en-font"><img src="images/logo.png" alt="DevNaji"></a>
-            </div>
-
-            <nav class="nav-links">
-                <a href="#home" class="nav-link active" data-i18n="nav_home">الرئيسية</a>
-                <a href="#bento-master" class="nav-link" data-i18n="nav_about">من أنا</a>
-                <a href="#process" class="nav-link" data-i18n="nav_method">آلية العمل</a>
-                <a href="#services" class="nav-link" data-i18n="kicker_services">خدماتنا</a>
-                <a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">معرض الأعمال</a>
-                <a href="#contact" class="nav-link" data-i18n="nav_contact">تواصل معي</a>
+            <nav class="main-nav" data-i18n-aria="nav_label" aria-label="Main navigation">
+                <ul>
+                    <li class="nav-indicator" role="presentation" aria-hidden="true"></li>
+                    <li><a href="#home" data-nav="home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#about" data-nav="about" data-i18n="nav_about">About</a></li>
+                    <li><a href="#work" data-nav="work" data-i18n="nav_work">Projects</a></li>
+                    <li><a href="#services" data-nav="services" data-i18n="nav_services">What I build</a></li>
+                    <li><a href="#contact" data-nav="contact" data-i18n="nav_contact">Contact</a></li>
+                </ul>
             </nav>
 
             <div class="header-actions">
-                <div class="lang-dropdown" id="langDropdown">
-                    <button class="lang-dropdown-active" id="langDropdownActive">
-                        <span id="activeLangText">AR</span> <i class="fa-solid fa-chevron-down"></i>
+                <button type="button" class="lang-btn theme-btn" data-theme-toggle aria-pressed="true" data-i18n-aria="theme_label" aria-label="Dark mode">
+                    <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                    <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+                <div class="lang">
+                    <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langList">
+                        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                        <span id="langCurrent">EN</span>
+                        <span class="visually-hidden" data-i18n="lang_label">Language</span>
                     </button>
-                    <div class="lang-dropdown-menu">
-                        <button class="lang-btn active" data-lang="ar">AR</button>
-                        <button class="lang-btn" data-lang="en">EN</button>
-                        <button class="lang-btn" data-lang="tr">TR</button>
-                    </div>
+                    <ul class="lang-list" id="langList" hidden>
+                        <li><button type="button" data-lang="ar" lang="ar">العربية <span class="lang-code">AR</span></button></li>
+                        <li><button type="button" data-lang="en" lang="en">English <span class="lang-code">EN</span></button></li>
+                        <li><button type="button" data-lang="tr" lang="tr">Türkçe <span class="lang-code">TR</span></button></li>
+                    </ul>
                 </div>
-                <div class="hamburger magnetic-item">
-                    <div class="line"></div>
-                    <div class="line"></div>
-                    <div class="line"></div>
-                </div>
+                <a class="btn btn-primary btn-sm header-cta" href="#contact" data-i18n="cta_start">Start a project</a>
             </div>
         </div>
     </header>
 
-    <!-- V6/V7 Hero Section (Massive Typography & Aurora) -->
-    <section id="home" class="hero v6-hero">
-        <div class="hero-bg">
-            <div class="aurora-bg"></div>
-            <div class="hero-img-full"></div>
-            <div class="hero-overlay-gradient"></div>
-            <div class="grid-overlay"></div>
-        </div>
-
-        <!-- Vertical Side Social Bar - Ultra Pro -->
-        <div class="hero-side-social reveal blur-reveal delay-3">
-            <span class="social-text">Follow Me</span>
-            <div class="social-line"></div>
-            <a href="https://wa.me/905355255446" class="magnetic-item" title="WhatsApp" target="_blank"
-                rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
-            <a href="https://x.com/dev_naji" class="magnetic-item" title="Twitter" target="_blank"
-                rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
-
-            <a href="https://www.instagram.com/dev.naji/" class="magnetic-item" title="Instagram" target="_blank"
-                rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.facebook.com/profile.php?id=100079937750350" class="magnetic-item" title="Facebook"
-                target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/" class="magnetic-item" title="LinkedIn"
-                target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://github.com/Ahmed-AL-Ghanmi" class="magnetic-item" title="GitHub" target="_blank"
-                rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-        </div>
-
-        <div class="container hero-split-layout">
-            <div class="hero-text-side reveal blur-reveal">
-                <!-- V20 Extreme Bio-Widget (Consolidated Avatar & Welcome) -->
-                <div class="hero-bio-widget magnetic-item">
-                    <div class="bio-info">
-                        <div class="bio-status magnetic-item"><span class="pulse-dot"></span><span
-                                data-i18n="hero_status">متاح للمشاريع الذكية</span></div>
-                        <span class="bio-welcome" data-i18n="hero_welcome">نصحبكم في رحلة نحو المستقبل الرقمي</span>
-                        <span class="bio-name" data-i18n="hero_name">أنا أحمد الغانمي</span>
-                    </div>
-                    <div class="bio-avatar">
-                        <img src="images/dn.png" alt="Ahmed Al-Ghanmi - DevNaji Software Engineer" loading="eager"
-                            fetchpriority="high">
-                    </div>
-                </div>
-
-                <h1 class="ar-title typed-title">
-                    <span class="typed-text en-font">DevNaji — Software Engineer</span><span class="cursor-type"></span>
-                </h1>
-                <p class="hero-sub" data-i18n="hero_sub" style="font-size: 1.3rem; margin-bottom: 45px;">من الهندسة
-                    المعمارية للنظام إلى البرمجة الدقيقة. أقدم حلولاً برمجية متطورة للشركات الناشئة والمؤسسات الطموحة.
-                </p>
-
-                <!-- Hero Action Buttons -->
-                <div class="hero-cta-group" style="justify-content: center; width: 100%;">
-                    <a href="#portfolio" class="btn btn-primary btn-large hero-cta-main magnetic-item"
-                        data-i18n="hero_btn" style="width: 100%; max-width: 320px;">
-                        استكشف أعمالي <i class="fa-solid fa-arrow-left btn-arrow-icon"></i>
-                    </a>
-                </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle" hidden>
+        <div class="mobile-menu-sheet">
+            <div class="mobile-menu-top">
+                <h2 id="mobileMenuTitle" data-i18n="tab_more">More</h2>
+                <button type="button" class="menu-btn" id="menuClose" data-sheet-close data-i18n-aria="menu_close" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
             </div>
-
-            <!-- V20 Glass IDE Layout (Right Side) -->
-            <div class="hero-graphic-side reveal blur-reveal delay-3">
-                <div class="tilt-card center-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.2">
-                    <div class="profile-panel glass-card glass-ide" style="text-align: left;">
-                        <div class="ide-tabs">
-                            <div class="ide-tab active" data-file="developer">developer.js</div>
-                            <div class="ide-tab" data-file="profile">profile.json</div>
-                        </div>
-                        <div class="terminal-code en-font">
-                            <div class="code-block active" id="code-developer">
-                                <pre style="margin: 0; font-family: monospace; line-height: 1.6;">
-<span class="c-purple">const</span> <span class="c-blue">DevNaji</span> <span class="c-cyan">=</span> {
-  <span class="c-red">role</span>: <span class="c-green">'Software Engineer'</span>,
-  <span class="c-red">skills</span>: [<span class="c-green">'Web Apps'</span>, <span class="c-green">'Mobile'</span>],
-  <span class="c-red">vision</span>: <span class="c-green">'Building the Future'</span>,
-  <span class="c-red">status</span>: <span class="c-yellow">true</span>
-};
-
-<span class="c-purple">export default</span> DevNaji;
-</pre>
-                            </div>
-                            <div class="code-block" id="code-profile" style="display: none;">
-                                <pre style="margin: 0; font-family: monospace; line-height: 1.6;">
-{
-  <span class="c-red">"name"</span>: <span class="c-green">"DevNaji"</span>,
-  <span class="c-red">"title"</span>: <span class="c-green">"System Architect"</span>,
-  <span class="c-red">"location"</span>: <span class="c-green">"Istanbul, Turkey"</span>,
-  <span class="c-red">"experience"</span>: <span class="c-yellow">5</span>,
-  <span class="c-red">"available"</span>: <span class="c-yellow">true</span>
-}
-</pre>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trust Stats & Marquee -->
-    <div class="trusted-section">
-        <div class="container text-center reveal blur-reveal">
-            <span class="trust-label" data-i18n="trust_label">موثوق من قبل عملاء وشركات طموحة</span>
-            <div class="trust-stats-grid en-font">
-                <div class="trust-stat-item">
-                    <h3 class="stat-num"><span class="counter" data-target="98">0</span>%</h3>
-                    <p data-i18n="trust_stat_1" class="ar-font" style="font-family: var(--font-ar);">رضا العملاء</p>
-                </div>
-                <div class="trust-stat-item">
-                    <h3 class="stat-num"><span class="counter" data-target="10">0</span>+</h3>
-                    <p data-i18n="trust_stat_2" class="ar-font" style="font-family: var(--font-ar);">مشروع منجز</p>
-                </div>
-                <div class="trust-stat-item">
-                    <h3 class="stat-num"><span class="counter" data-target="5">0</span></h3>
-                    <p data-i18n="trust_stat_3" class="ar-font" style="font-family: var(--font-ar);">سنوات خبرة</p>
-                </div>
+            <nav data-i18n-aria="nav_label" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="nav_home">Home</span></a></li>
+                    <li><a href="#about"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="nav_about">About</span></a></li>
+                    <li><a href="#skills"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="nav_skills">Skills</span></a></li>
+                    <li><a href="#work"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav_work">Projects</span></a></li>
+                    <li><a href="#services"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="nav_services">What I build</span></a></li>
+                    <li><a href="#process"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span data-i18n="nav_process">Process</span></a></li>
+                    <li><a href="#faq"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav_faq">Questions</span></a></li>
+                    <li><a href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="nav_contact">Contact</span></a></li>
+                </ul>
+            </nav>
+            <div class="menu-langs">
+                <button type="button" data-lang="ar" lang="ar">العربية</button>
+                <button type="button" data-lang="en" lang="en">English</button>
+                <button type="button" data-lang="tr" lang="tr">Türkçe</button>
             </div>
         </div>
     </div>
 
-    <!-- Infinite Tech Slider -->
-    <div class="tech-slider border-y stagger-reveal">
-        <div class="tech-slide-track en-font">
-            <!-- First Set -->
-            <div class="slide"><span>React.js</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>Next.js</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>Vue.js</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>TypeScript</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>TailwindCSS</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>Node.js</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>Figma</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <!-- Second Set -->
-            <div class="slide"><span>React.js</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>Next.js</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>Vue.js</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>TypeScript</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>TailwindCSS</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>Node.js</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
-            <div class="slide"><span>Figma</span> <i class="fa-solid fa-star-of-life tech-star"></i></div>
+    <!-- ============ Back to top (computers) ============ -->
+    <button type="button" class="to-top" id="toTop" data-i18n-aria="to_top" aria-label="Back to top">
+        <svg class="to-top-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="26" pathLength="100"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </button>
+
+    <!-- ============ Accounts sheet (phones and tablets) ============ -->
+    <div class="mobile-menu" id="accountsSheet" role="dialog" aria-modal="true" aria-labelledby="accountsTitle" hidden>
+        <div class="mobile-menu-sheet">
+            <div class="mobile-menu-top">
+                <h2 id="accountsTitle" data-i18n="acc_title">My accounts</h2>
+                <button type="button" class="menu-btn" data-sheet-close data-i18n-aria="menu_close" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+            </div>
+            <ul class="account-list">
+                <li><a href="https://github.com/Ahmed-AL-Ghanmi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" data-social="github_url"><span class="icon-tile"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg></span></a></li>
+                <li><a href="https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" data-social="linkedin_url"><span class="icon-tile"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg></span></a></li>
+                <li><a href="https://x.com/dev_naji" target="_blank" rel="noopener noreferrer" aria-label="X" title="X" data-social="twitter_url"><span class="icon-tile"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-xsocial"/></svg></span></a></li>
+                <li><a href="https://www.instagram.com/dev.naji/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" data-social="instagram_url"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></span></a></li>
+                <li><a href="https://www.facebook.com/profile.php?id=100079937750350" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" data-social="facebook_url"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></span></a></li>
+                <li><a href="https://wa.me/905355255446" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" data-contact="whatsapp"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span></a></li>
+            </ul>
         </div>
     </div>
 
-    <!-- V6 Bento Master Grid (About + Skills) -->
-    <section id="bento-master" class="bento-section">
-        <div class="container relative-z">
-            <div class="section-title-wrap text-center reveal blur-reveal">
-                <span class="kicker en-font" data-i18n="kicker_about">[ THE ARCHITECT ]</span>
-                <h2 class="section-title" data-i18n="section_about">منظومة إبداعية <span>متكاملة</span></h2>
+    <!-- ============ App bar (phones and tablets) ============ -->
+    <nav class="tabbar" id="tabbar" data-i18n-aria="nav_label" aria-label="Main navigation">
+        <span class="tab-mark" aria-hidden="true"></span>
+        <a href="#home" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="nav_home">Home</span></a>
+        <a href="#work"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav_work">Projects</span></a>
+        <button type="button" class="tab-chat" id="tabChat" aria-haspopup="dialog" aria-controls="launcherPanel"><span class="tab-chat-disc"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span data-i18n="tab_chat">Chat</span></button>
+        <button type="button" id="accountsBtn" aria-expanded="false" aria-controls="accountsSheet" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="tab_accounts">Accounts</span></button>
+        <button type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-dots"/></svg><span data-i18n="tab_more">More</span></button>
+    </nav>
+
+    <main id="main">
+        <!-- One section is shown at a time (js/theme.js); without JavaScript they follow each other -->
+        <nav class="subnav" data-i18n-aria="nav_sections" aria-label="Parts of this section">
+            <ul data-group="about"><li><a href="#about" data-i18n="nav_about">About</a></li><li><a href="#skills" data-i18n="nav_skills">Skills</a></li></ul>
+            <ul data-group="work"><li><a href="#work" data-i18n="nav_work">Projects</a></li><li><a href="#reviews" data-i18n="reviews_eyebrow">Reviews</a></li></ul>
+            <ul data-group="services"><li><a href="#services" data-i18n="nav_services">What I build</a></li><li><a href="#process" data-i18n="nav_process">Process</a></li><li><a href="#why" data-i18n="why_tab">Why me</a></li><li><a href="#faq" data-i18n="nav_faq">Questions</a></li></ul>
+        </nav>
+
+        <!-- ============ Hero ============ -->
+        <section class="hero" id="home" aria-labelledby="heroTitle">
+            <div class="hero-bg" aria-hidden="true">
+                <span class="orb orb-blue"></span><span class="orb orb-deep"></span><span class="orb orb-teal"></span>
+                <span class="hero-grid-lines"></span>
             </div>
-
-            <div class="bento-wrapper reveal blur-reveal delay-1">
-                <!-- Large Photo Card (Editorial Style) -->
-                <div class="bento-item bento-photo glass-card tilt-card" data-tilt data-tilt-max="3"
-                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="editorial-inner">
-                        <img src="images/dn.png" alt="Ahmed Al-Ghanmi - DevNaji" class="editorial-img" loading="lazy">
-                        <div class="editorial-badge en-font">System Architect</div>
-                        <div class="photo-overlay"></div>
+            <div class="container">
+            <div class="hero-slab">
+                <div class="id-card">
+                    <div class="id-text">
+                        <p class="status-pill" data-status data-state="open"><span class="status-dot" aria-hidden="true"></span><span data-status-text data-i18n="hero_status">Available for new projects</span></p>
+                        <p class="id-name" data-i18n="hero_name">I’m Ahmed Al⁠-⁠Ghanmi</p>
+                        <p class="id-tag" data-i18n="hero_tag">Building your digital future, with a vision beyond limits</p>
                     </div>
-                    <div class="experience-badge magnetic-item">
-                        <span class="years"><span class="counter" data-target="5">0</span>+</span>
-                        <span class="txt" data-i18n="about_exp">سنوات خبرة</span>
+                    <ul class="id-facts">
+                        <li><strong dir="ltr">+<span data-years>5</span></strong><span data-i18n="id_years">Years of work</span></li>
+                        <li data-id-projects style="visibility:hidden"><strong data-id-count>0</strong><span data-i18n="id_projects">Live projects</span></li>
+                        <li><strong>3</strong><span data-i18n="id_langs">Languages</span></li>
+                    </ul>
+                    <span class="id-photo"><picture><source media="(max-width: 479px)" srcset="images/logo.webp" width="260" height="164"><img src="images/devnaji-mark.webp" alt="" width="520" height="446" decoding="async"></picture></span>
+                </div>
+                <div>
+                    <p class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">Software engineer · Web &amp; mobile developer</p>
+                    <h1 id="heroTitle" data-i18n-html="hero_title">Turning ideas into <em>powerful digital experiences.</em></h1>
+                    <p class="hero-lead" data-i18n="hero_lead">I design and develop modern web applications, mobile apps and business systems, combining clean engineering, thoughtful design and practical problem-solving.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#work">
+                            <span data-i18n="hero_cta_work">Explore my work</span>
+                            <svg class="icon icon--flip icon--nudge" aria-hidden="true"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a class="btn btn-ghost" href="#contact" data-i18n="hero_cta_contact">Let’s connect</a>
                     </div>
+                    <ul class="hero-tags">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><span data-i18n="tag_web">Web applications</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="tag_mobile">Mobile apps</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="tag_systems">Business systems</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="tag_design">UI/UX design</span></li>
+                    </ul>
+                    <ul class="socials hero-socials" data-i18n-aria="acc_title" aria-label="My accounts">
+                        <li><a href="https://github.com/Ahmed-AL-Ghanmi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" data-social="github_url"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+                        <li><a href="https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" data-social="linkedin_url"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+                        <li><a href="https://x.com/dev_naji" target="_blank" rel="noopener noreferrer" aria-label="X" title="X" data-social="twitter_url"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-xsocial"/></svg></a></li>
+                        <li><a href="https://www.instagram.com/dev.naji/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" data-social="instagram_url"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+                        <li><a href="https://www.facebook.com/profile.php?id=100079937750350" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" data-social="facebook_url"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+                    </ul>
                 </div>
 
-                <!-- Bio Block (Spans 2 cols, 1 row) -->
-                <div class="bento-item bento-bio glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400"
-                    data-tilt-glare data-tilt-max-glare="0.05">
-                    <h3 class="bento-title" data-i18n="about_title">الرؤية والاحترافية</h3>
-                    <p data-i18n="about_desc">أنا مهندس برمجيات شغوف، أكرس خبرتي لتطوير وتصميم الحلول الرقمية التي تعيد
-                        تعريف معايير السوق وتدفع بحدود الابتكار إلى آفاق جديدة.</p>
-                    <p data-i18n="about_desc_2">أمتلك خبرة عميقة في هندسة النظم البرمجية، بناء المنصات الذكية، وتطوير
-                        تطبيقات الجوال التي تدمج بين الأداء الفائق والتصميم الجمالي المعاصر.</p>
-                    <p data-i18n="about_desc_3">أؤمن بأن البرمجة هي فن حل المشكلات؛ لذا أسعى دائماً لتوظيف أحدث التقنيات
-                        لابتكار حلول تقنية تذلل العقبات وتحقق قيمة مضافة لعملائنا.</p>
-                    <p class="highlight-p" data-i18n="about_highlight"
-                        style="color: var(--primary); font-weight: 700; margin-bottom: 30px;">إذا كنت تبحث عن شريك تقني
-                        يحول رؤيتك إلى واقع رقمي ملموس، فأنا هنا لخدمتك.</p>
-                    <div class="mini-stats">
-                        <div class="m-stat"><span class="en-font num" dir="ltr"><span class="counter"
-                                    data-target="10">0</span>+</span> <span data-i18n="stat_products">مشروعاً
-                                تقنياً متكاملاً</span></div>
-                        <div class="m-stat"><span class="en-font num" dir="ltr"><span class="counter"
-                                    data-target="100">0</span>%</span> <span data-i18n="stat_reliability">موثوقية وكفاءة
-                                تشغيلية</span></div>
+                <figure class="showcase" id="showcase" aria-roledescription="carousel" data-i18n-aria="showcase_label" aria-label="DevNaji and code samples">
+                    <div class="showcase-scene">
+                    <div class="pane pane-system" aria-hidden="true">
+                        <svg viewBox="0 0 260 34">
+                            <path class="wire" d="M17 17H243"/>
+                            <path class="pulse" d="M17 17H243"/>
+                            <g class="nodes">
+                                <circle class="node" cx="17" cy="17" r="16"/><circle class="node" cx="92" cy="17" r="16"/><circle class="node" cx="168" cy="17" r="16"/><circle class="node" cx="243" cy="17" r="16"/>
+                            </g>
+                            <g class="icon"><use href="#i-monitor" x="9.5" y="9.5" width="15" height="15"/><use href="#i-phone" x="84.5" y="9.5" width="15" height="15"/><use href="#i-code" x="160.5" y="9.5" width="15" height="15"/><use href="#i-server" x="235.5" y="9.5" width="15" height="15"/></g>
+                        </svg>
+                    </div>
+                    <div class="showcase-frame">
+                        <div class="showcase-bar" aria-hidden="true">
+                            <span class="showcase-dots"><i></i><i></i><i></i></span>
+                            <span class="showcase-url"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span id="showcaseUrl">devnaji.com</span></span>
+                        </div>
+                        <div class="showcase-stage" id="showcaseStage">
+                            <div class="showcase-slide showcase-cover is-active"><img src="images/devnaji-desk.webp" alt="" width="520" height="520" fetchpriority="high" decoding="async"></div>
+                        </div>
+                    </div>
+                    <div class="pane pane-phone" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <figcaption class="showcase-caption">
+                        <span id="showcaseCaption" aria-live="polite"></span>
+                        <span class="showcase-nav" id="showcaseNav"></span>
+                    </figcaption>
+                </figure>
+            </div>
+            </div>
+        </section>
+
+        <!-- ============ The essentials (part of the first view; every tile leads to its full section) ============ -->
+        <section class="section doors" id="explore" aria-labelledby="featuredTitle">
+            <div class="container">
+                <div class="featured" id="featured">
+                    <div class="home-head">
+                        <div><p class="eyebrow" data-i18n="home_eyebrow">Selected work</p><h2 id="featuredTitle" data-i18n="home_work_t">A quick look at what I have built</h2></div>
+                        <a class="home-all" href="#work"><span data-i18n="home_all">All projects</span><span class="count" id="featuredCount" hidden></span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </div>
+                    <div class="featured-row" id="featuredRow"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
+                    <div class="feat-ctrl"><span class="feat-marks" id="featuredMarks" aria-hidden="true"></span><button class="feat-pause" id="featuredPause" type="button" data-i18n-aria="row_pause" aria-label="Pause"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button></div>
+                </div>
+                <h2 class="bento-title" data-i18n="door_title">Get to know me faster</h2>
+                <div class="bento">
+                    <article class="tile tile--wide tile--tech" data-reveal>
+                        <h3><a href="#skills"><span data-i18n="skills_title">The tools I work with</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+                        <div class="ticker"><ul class="tick"><li><svg class="tech-icon" aria-hidden="true"><use href="#t-html"/></svg>HTML</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-css"/></svg>CSS</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-javascript"/></svg>JavaScript</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-react"/></svg>React</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-tailwind"/></svg>Tailwind CSS</li></ul><ul class="tick"><li><svg class="tech-icon" aria-hidden="true"><use href="#t-vite"/></svg>Vite</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-flutter"/></svg>Flutter</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-dart"/></svg>Dart</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-php"/></svg>PHP</li></ul><ul class="tick"><li><svg class="tech-icon" aria-hidden="true"><use href="#t-node"/></svg>Node.js</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-express"/></svg>Express</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-mysql"/></svg>MySQL</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-git"/></svg>Git</li><li><svg class="tech-icon" aria-hidden="true"><use href="#t-sheets"/></svg>Google Sheets</li></ul></div>
+                    </article>
+                    <article class="tile tile--me" data-reveal>
+                        <img src="images/devnaji-mark.webp" alt="" width="520" height="446" loading="lazy" decoding="async">
+                        <div><h3><a href="#about"><span data-i18n="nav_about">About</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+                        <p><strong class="logo-years" dir="ltr">+<span data-years>5</span></strong><span data-i18n="stat_years">Years of technical work</span></p></div>
+                    </article>
+                    <article class="tile" data-reveal>
+                        <h3><a href="#services"><span data-i18n="nav_services">What I build</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+                        <ul class="tile-list">
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><span data-i18n="svc_web_t">Web applications</span></li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="svc_app_t">Mobile applications</span></li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="svc_sys_t">Business systems</span></li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="svc_ui_t">UI/UX design</span></li>
+                        </ul>
+                    </article>
+                    <article class="tile tile--wide tile--road" data-reveal>
+                        <h3><a href="#process"><span data-i18n="process_title">Six steps from idea to delivery</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+                        <div class="road">
+                            <ol>
+                                <li><span class="road-pin"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span><span class="road-t" data-i18n="step1_t">Discover</span><span class="road-d" data-i18n="step1_d">Understand the idea, the goals and the requirements.</span></li>
+                                <li><span class="road-pin"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="road-t" data-i18n="step2_t">Plan</span><span class="road-d" data-i18n="step2_d">Define the architecture, the features and the technical direction.</span></li>
+                                <li><span class="road-pin"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="road-t" data-i18n="step3_t">Design</span><span class="road-d" data-i18n="step3_d">Create an intuitive and consistent user experience.</span></li>
+                                <li><span class="road-pin"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><span class="road-t" data-i18n="step4_t">Develop</span><span class="road-d" data-i18n="step4_d">Build a reliable solution that is easy to maintain.</span></li>
+                                <li><span class="road-pin"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="road-t" data-i18n="step5_t">Test</span><span class="road-d" data-i18n="step5_d">Verify the features, every screen size and the overall quality.</span></li>
+                                <li><span class="road-pin"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></span><span class="road-t" data-i18n="step6_t">Deliver</span><span class="road-d" data-i18n="step6_d">Prepare it for launch and for the improvements that follow.</span></li>
+                            </ol>
+                        </div>
+                    </article>
+                    <article class="tile tile--wide tile--why" data-reveal>
+                        <h3><a href="#why"><span data-i18n="why_tab">Why me</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+                        <div class="why-hub">
+                            <ul class="why-mini">
+                                <li><span class="why-chip"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><span class="why-t" data-i18n="why2_t">Clean, maintainable code</span><span class="why-d" data-i18n="why2_d">Readable and organised, so the next change is easy.</span></li>
+                                <li><span class="why-chip"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="why-t" data-i18n="why3_t">User-centred design</span><span class="why-d" data-i18n="why3_d">Screens built around what people came to do.</span></li>
+                                <li><span class="why-chip"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="why-t" data-i18n="why4_t">Practical problem-solving</span><span class="why-d" data-i18n="why4_d">The simplest solution that does the job properly.</span></li>
+                                <li><span class="why-chip"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></span><span class="why-t" data-i18n="why5_t">Responsive development</span><span class="why-d" data-i18n="why5_d">Phone, tablet and desktop from the first screen.</span></li>
+                            </ul>
+                            <span class="why-core" aria-hidden="true"><img src="images/logo.webp" alt="" width="260" height="164" loading="lazy" decoding="async"></span>
+                        </div>
+                    </article>
+                    <article class="tile tile--wide tile--cta" data-reveal>
+                        <h3 data-i18n="contact_title">Have an idea worth building?</h3>
+                        <div class="tile-actions">
+                            <a class="btn btn-light" href="#contact"><span data-i18n="cta_start">Start a project</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                            <button type="button" class="btn btn-clear" id="homeChat" aria-haspopup="dialog" aria-controls="launcherPanel"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="launcher_btn">Chat with me</span></button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ About ============ -->
+        <section class="section" id="about" aria-labelledby="aboutTitle">
+            <div class="container about-grid">
+                <div class="section-head" data-reveal><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+                    <p class="eyebrow" data-i18n="about_eyebrow">About me</p>
+                    <h2 id="aboutTitle" data-i18n="about_title">Part engineering, part creativity, always problem-solving.</h2>
+                    <blockquote class="about-quote" data-i18n="about_quote">I believe details make the difference.</blockquote>
+                </div>
+                <div class="about-copy" data-reveal>
+                    <p data-i18n="about_p1">I’m a software engineer based in Istanbul, and DevNaji is the name I build under. I work on web applications, mobile apps and business management systems, from the interface people touch to the database behind it.</p>
+                    <p data-i18n="about_p2">My projects include booking websites for clinics, a news platform with its own content dashboard, a print shop’s website in three languages and a portal for a students’ union. I start with the problem, keep the solution as simple as it can be, and pay close attention to how it feels to use.</p>
+                    <p data-i18n="about_p3">I learn by building. This website, with its dashboard and API, is one of my own projects, and I keep improving it.</p>
+                    <ul class="facts">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n-html="fact_location"><strong>Istanbul, Türkiye</strong></span></li>
+                        <li class="fact-langs"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><div><strong id="langTitle" data-i18n="lang_title">Languages I speak</strong>
+                            <ul class="lang-levels" aria-labelledby="langTitle">
+                                <li><span class="lang-n" data-i18n="lang_ar">Arabic</span> <span class="lang-meter" aria-hidden="true" style="--v:4"></span> <span class="lang-l" data-i18n="level_native">Native</span></li>
+                                <li><span class="lang-n" data-i18n="lang_tr">Turkish</span> <span class="lang-meter" aria-hidden="true" style="--v:2"></span> <span class="lang-l" data-i18n="level_mid">Intermediate</span></li>
+                                <li><span class="lang-n" data-i18n="lang_en">English</span> <span class="lang-meter" aria-hidden="true" style="--v:1"></span> <span class="lang-l" data-i18n="level_start">Beginner</span></li>
+                            </ul></div></li>
+                        <li id="factProjects" hidden><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span id="factProjectsText"></span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n-html="fact_scope"><strong>You work with me directly</strong>, from first message to delivery</span></li>
+                    </ul>
+                </div>
+                <div class="about-side">
+                <figure class="logo-card card--hover" data-reveal>
+                    <img src="images/devnaji-mark.webp" alt="DevNaji" width="520" height="446" loading="lazy" decoding="async">
+                    <figcaption><strong class="logo-years" dir="ltr">+<span id="statYears">5</span></strong><span data-i18n="stat_years">Years of technical work</span></figcaption>
+                </figure>
+                <div class="pillars" data-reveal>
+                    <div class="pillar"><span class="pillar-num">01</span><h3 data-i18n="pillar1_t">Engineering</h3><p data-i18n="pillar1_d">Clear structure, readable code and data models that make sense later, not only today.</p></div>
+                    <div class="pillar"><span class="pillar-num">02</span><h3 data-i18n="pillar2_t">Creativity</h3><p data-i18n="pillar2_d">Interfaces with character that still feel obvious the first time someone opens them.</p></div>
+                    <div class="pillar"><span class="pillar-num">03</span><h3 data-i18n="pillar3_t">Problem-solving</h3><p data-i18n="pillar3_d">Understanding what is really needed before deciding what to build.</p></div>
+                </div>
+                </div>
+                <div class="edu" data-reveal>
+                    <div class="edu-head">
+                        <p class="eyebrow" data-i18n="edu_eyebrow">Education and learning</p>
+                        <h3 data-i18n="edu_title">A journey of passion and steady growth</h3>
+                    </div>
+                    <ol class="edu-list">
+                        <li><strong class="edu-year" data-i18n="edu1_y">2021 – present</strong><h4 data-i18n="edu1_t">Continuous learning</h4><p data-i18n="edu1_d">Modern software engineering methods and interface craft, applied in real projects.</p></li>
+                        <li><strong class="edu-year" data-i18n="edu2_y">2018</strong><h4 data-i18n="edu2_t">ICDL</h4><p data-i18n="edu2_d">International Computer Driving Licence.</p></li>
+                        <li><strong class="edu-year" data-i18n="edu3_y">2017 – 2018</strong><h4 data-i18n="edu3_t">Computer science studies</h4><p data-i18n="edu3_d">Foundations and principles of programming, in Yemen.</p></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Skills (only technologies used in a project or confirmed by the owner) ============ -->
+        <section class="section section--tone" id="skills" aria-labelledby="skillsTitle">
+            <div class="container">
+                <div class="section-head" data-reveal><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-cpu"/></svg></span>
+                    <p class="eyebrow" data-i18n="skills_eyebrow">Skills</p>
+                    <h2 id="skillsTitle" data-i18n="skills_title">The tools I work with</h2>
+                    <p class="lead" data-i18n="skills_lead">Grouped by what they are for. A dot marks technologies used in the projects published on this site.</p>
+                </div>
+                <div class="skills-grid">
+                    <article class="skill-group" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></span>
+                        <h3 data-i18n="sk_front_t">Frontend</h3>
+                        <p data-i18n="sk_front_d">Interfaces that respond to every screen and to right-to-left languages.</p>
+                        <ul class="skill-list"><li data-tech="html"><svg class="tech-icon" aria-hidden="true"><use href="#t-html"/></svg>HTML</li><li data-tech="css"><svg class="tech-icon" aria-hidden="true"><use href="#t-css"/></svg>CSS</li><li data-tech="javascript"><svg class="tech-icon" aria-hidden="true"><use href="#t-javascript"/></svg>JavaScript</li><li data-tech="react"><svg class="tech-icon" aria-hidden="true"><use href="#t-react"/></svg>React</li><li data-tech="tailwind css"><svg class="tech-icon" aria-hidden="true"><use href="#t-tailwind"/></svg>Tailwind CSS</li><li data-tech="vite"><svg class="tech-icon" aria-hidden="true"><use href="#t-vite"/></svg>Vite</li></ul>
+                    </article>
+                    <article class="skill-group" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                        <h3 data-i18n="sk_mobile_t">Mobile</h3>
+                        <p data-i18n="sk_mobile_d">Cross-platform apps, and web apps that install on a phone.</p>
+                        <ul class="skill-list"><li data-tech="flutter"><svg class="tech-icon" aria-hidden="true"><use href="#t-flutter"/></svg>Flutter</li><li data-tech="dart"><svg class="tech-icon" aria-hidden="true"><use href="#t-dart"/></svg>Dart</li><li data-tech="pwa"><svg class="tech-icon" aria-hidden="true"><use href="#t-pwa"/></svg>PWA</li></ul>
+                    </article>
+                    <article class="skill-group" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
+                        <h3 data-i18n="sk_back_t">Backend and databases</h3>
+                        <p data-i18n="sk_back_d">Server logic, APIs, admin dashboards and the data underneath.</p>
+                        <ul class="skill-list"><li data-tech="php"><svg class="tech-icon" aria-hidden="true"><use href="#t-php"/></svg>PHP</li><li data-tech="node.js"><svg class="tech-icon" aria-hidden="true"><use href="#t-node"/></svg>Node.js</li><li data-tech="express"><svg class="tech-icon" aria-hidden="true"><use href="#t-express"/></svg>Express</li><li data-tech="mysql"><svg class="tech-icon" aria-hidden="true"><use href="#t-mysql"/></svg>MySQL</li><li data-tech="sql"><svg class="tech-icon" aria-hidden="true"><use href="#t-sql"/></svg>SQL</li></ul>
+                    </article>
+                    <article class="skill-group" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+                        <h3 data-i18n="sk_tools_t">Tools and integrations</h3>
+                        <p data-i18n="sk_tools_d">Version control, connected services and everyday automation.</p>
+                        <ul class="skill-list"><li data-tech="git"><svg class="tech-icon" aria-hidden="true"><use href="#t-git"/></svg>Git</li><li data-tech="github"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg>GitHub</li><li data-tech="rest apis"><svg class="tech-icon" aria-hidden="true"><use href="#t-api"/></svg>REST APIs</li><li data-tech="google apps script"><svg class="tech-icon" aria-hidden="true"><use href="#t-script"/></svg>Google Apps Script</li><li data-tech="google sheets"><svg class="tech-icon" aria-hidden="true"><use href="#t-sheets"/></svg>Google Sheets</li></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Portfolio ============ -->
+        <section class="section" id="work" aria-labelledby="workTitle">
+            <div class="container">
+                <div class="work-head">
+                    <div class="section-head" data-reveal><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"/></svg></span>
+                        <p class="eyebrow" data-i18n="work_eyebrow">Projects</p>
+                        <h2 id="workTitle" data-i18n="work_title">Real projects, built and online</h2>
+                        <p class="lead" data-i18n="work_lead">Open a project to see the problem it solves, its main features and the technology behind it.</p>
+                    </div>
+                    <div class="work-tools" id="workTools" hidden>
+                        <div class="work-search" role="search">
+                            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                            <input type="search" id="workSearch" autocomplete="off" enterkeyhint="search" maxlength="60" aria-controls="workGrid" data-i18n-aria="search_label" aria-label="Search projects" data-i18n-placeholder="search_ph" placeholder="Search by name, technology or field…">
+                            <button type="button" id="workSearchClear" data-i18n-aria="search_clear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+                        </div>
+                        <div class="chips" id="workFilters" role="group" data-i18n-aria="filter_label" aria-label="Filter projects"></div>
+                        <p class="work-found" id="workFound" role="status"></p>
                     </div>
                 </div>
+                <div class="work-carousel" id="workCarousel" data-reveal>
+                <div class="work-grid" id="workGrid" role="region" tabindex="0" data-i18n-aria="work_region" aria-label="Projects, scrollable" aria-busy="true">
+                    <div class="skeleton" aria-hidden="true"></div>
+                    <div class="skeleton" aria-hidden="true"></div>
+                    <div class="skeleton" aria-hidden="true"></div>
+                    <p class="visually-hidden" data-i18n="work_loading">Loading projects…</p>
+                </div>
+                <div class="carousel-bar" id="carouselBar" hidden>
+                    <p class="carousel-hint" id="carouselHint">
+                        <span class="carousel-chevrons" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="hint-touch" data-i18n="work_hint">Swipe to explore more</span>
+                        <span class="hint-mouse" data-i18n="work_hint_drag">Drag to explore more</span>
+                    </p>
+                    <div class="carousel-progress" aria-hidden="true"><span id="carouselThumb"></span></div>
+                    <p class="carousel-pos" id="carouselPos" aria-live="polite"></p>
+                    <div class="carousel-arrows">
+                        <button type="button" class="icon-btn" id="carouselPrev" aria-controls="workGrid" data-i18n-aria="work_prev" aria-label="Previous projects"><svg class="icon icon--back" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                        <button type="button" class="icon-btn" id="carouselNext" aria-controls="workGrid" data-i18n-aria="work_next" aria-label="Next projects"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
 
-                <!-- Tech Grid Block (Spans 4 cols) -->
-                <div class="bento-item bento-tech glass-card tilt-card" data-tilt data-tilt-max="2"
-                    data-tilt-speed="400">
-                    <h3 class="bento-title" style="margin-bottom: 10px;" data-i18n="tech_title">أدوات الريادة</h3>
+        <!-- ============ Services ============ -->
+        <section class="section section--alt section--grid" id="services" aria-labelledby="servicesTitle">
+            <div class="container">
+                <div class="section-head" data-reveal><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+                    <p class="eyebrow" data-i18n="services_eyebrow">What I build</p>
+                    <h2 id="servicesTitle" data-i18n="services_title">From a single website to a complete system</h2>
+                    <p class="lead" data-i18n="services_lead">Choose what is closest to your idea and I’ll take it from there.</p>
+                </div>
+                <div class="services-grid">
+                    <article class="card card--hover service" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+                        <h3 data-i18n="svc_web_t">Web applications</h3>
+                        <p data-i18n="svc_web_d">Websites, portals and web applications with the dashboard to run them.</p>
+                        <a class="text-link" href="#contact" data-service="web"><span data-i18n="svc_cta">Talk about this</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card card--hover service" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                        <h3 data-i18n="svc_app_t">Mobile applications</h3>
+                        <p data-i18n="svc_app_d">Apps for iOS and Android, connected to the data and services they need.</p>
+                        <a class="text-link" href="#contact" data-service="app"><span data-i18n="svc_cta">Talk about this</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card card--hover service" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span>
+                        <h3 data-i18n="svc_ecom_t">E-commerce</h3>
+                        <p data-i18n="svc_ecom_d">Online stores with products, orders and payment in one place.</p>
+                        <a class="text-link" href="#contact" data-service="ecommerce"><span data-i18n="svc_cta">Talk about this</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card card--hover service" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                        <h3 data-i18n="svc_sys_t">Business systems</h3>
+                        <p data-i18n="svc_sys_d">Management systems and internal tools shaped around the way you already work.</p>
+                        <a class="text-link" href="#contact" data-service="sys"><span data-i18n="svc_cta">Talk about this</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card card--hover service" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+                        <h3 data-i18n="svc_ui_t">UI/UX design</h3>
+                        <p data-i18n="svc_ui_d">Clear, consistent screens, planned before the first line of code.</p>
+                        <a class="text-link" href="#contact" data-service="ui"><span data-i18n="svc_cta">Talk about this</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card card--hover service" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+                        <h3 data-i18n="svc_api_t">APIs &amp; integrations</h3>
+                        <p data-i18n="svc_api_d">Connections between your website, your app and the services you use.</p>
+                        <a class="text-link" href="#contact" data-service="api"><span data-i18n="svc_cta">Talk about this</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card card--hover service" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+                        <h3 data-i18n="svc_ai_t">Automation &amp; AI</h3>
+                        <p data-i18n="svc_ai_d">Repetitive steps handled by automated workflows and connected tools.</p>
+                        <a class="text-link" href="#contact" data-service="ai"><span data-i18n="svc_cta">Talk about this</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card card--hover service" data-reveal>
+                        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-buoy"/></svg></span>
+                        <h3 data-i18n="svc_support_t">Support &amp; maintenance</h3>
+                        <p data-i18n="svc_support_d">Updates, fixes and new features after your project goes live.</p>
+                        <a class="text-link" href="#contact" data-service="support"><span data-i18n="svc_cta">Talk about this</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                    <div class="tech-grid-split"
-                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px;">
-                        <div class="tech-category mt-4">
-                            <h4 class="tech-cat-title" data-i18n="tech_cat_web">منصات الويب</h4>
-                            <div class="mini-tech-wrap en-font" style="margin-top: 10px;">
-                                <div class="t-badge"><i class="fa-brands fa-react" style="color:#61dafb"></i> React
+        <!-- ============ Why DevNaji ============ -->
+        <section class="section section--grid" id="why" aria-labelledby="whyTitle">
+            <div class="container">
+                <div class="section-head" data-reveal><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span>
+                    <p class="eyebrow" data-i18n="why_eyebrow">Expertise</p>
+                    <h2 id="whyTitle" data-i18n="why_title">What I bring to every project</h2>
+                    <p class="lead" data-i18n="why_lead">The habits behind the work, whatever its size.</p>
+                </div>
+                <div class="why-panel" data-reveal><ul class="why-grid">
+                    <li class="why-item"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg><h3 data-i18n="why1_t">Engineering-focused thinking</h3><p data-i18n="why1_d">I look at the whole system first: who uses it, what data it holds and what could go wrong. Decisions about technology come after that.</p></li>
+                    <li class="why-item"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><h3 data-i18n="why2_t">Clean, maintainable code</h3><p data-i18n="why2_d">Readable and organised, so the next change is easy.</p></li>
+                    <li class="why-item"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><h3 data-i18n="why3_t">User-centred design</h3><p data-i18n="why3_d">Screens built around what people came to do.</p></li>
+                    <li class="why-item"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><h3 data-i18n="why4_t">Practical problem-solving</h3><p data-i18n="why4_d">The simplest solution that does the job properly.</p></li>
+                    <li class="why-item"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg><h3 data-i18n="why5_t">Responsive development</h3><p data-i18n="why5_d">Phone, tablet and desktop from the first screen.</p></li>
+                    <li class="why-item"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><h3 data-i18n="why6_t">Scalable architecture</h3><p data-i18n="why6_d">A structure with room for new features.</p></li>
+                    <li class="why-item"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><h3 data-i18n="why7_t">Continuous improvement</h3><p data-i18n="why7_d">I review, learn and refine after every release.</p></li>
+                </ul></div>
+            </div>
+        </section>
+
+        <!-- ============ Process ============ -->
+        <section class="section section--tone" id="process" aria-labelledby="processTitle">
+            <div class="container">
+                <div class="section-head" data-reveal><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+                    <p class="eyebrow" data-i18n="process_eyebrow">How I work</p>
+                    <h2 id="processTitle" data-i18n="process_title">Six steps from idea to delivery</h2>
+                    <p class="lead" data-i18n="process_lead">A simple process that keeps you informed and keeps surprises small.</p>
+                </div>
+                <ol class="steps">
+                    <li class="step" data-reveal><h3 data-i18n="step1_t">Discover</h3><p data-i18n="step1_d">Understand the idea, the goals and the requirements.</p></li>
+                    <li class="step" data-reveal><h3 data-i18n="step2_t">Plan</h3><p data-i18n="step2_d">Define the architecture, the features and the technical direction.</p></li>
+                    <li class="step" data-reveal><h3 data-i18n="step3_t">Design</h3><p data-i18n="step3_d">Create an intuitive and consistent user experience.</p></li>
+                    <li class="step" data-reveal><h3 data-i18n="step4_t">Develop</h3><p data-i18n="step4_d">Build a reliable solution that is easy to maintain.</p></li>
+                    <li class="step" data-reveal><h3 data-i18n="step5_t">Test</h3><p data-i18n="step5_d">Verify the features, every screen size and the overall quality.</p></li>
+                    <li class="step" data-reveal><h3 data-i18n="step6_t">Deliver</h3><p data-i18n="step6_d">Prepare it for launch and for the improvements that follow.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ Reviews (approved reviews only) ============ -->
+        <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+            <div class="container">
+                <div class="section-head" data-reveal><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                    <p class="eyebrow" data-i18n="reviews_eyebrow">Reviews</p>
+                    <h2 id="reviewsTitle" data-i18n="reviews_title">What people say about my work</h2>
+                </div>
+                <div class="reviews-grid" id="reviewsGrid"></div>
+                <p class="state-box" id="reviewsEmpty" hidden data-i18n="reviews_empty">No reviews have been published yet. Have we worked together? I would value your feedback.</p>
+                <div class="reviews-foot">
+                    <span data-i18n="reviews_note">Reviews appear here after they are approved.</span>
+                    <button type="button" class="btn btn-outline" id="openReview">
+                        <svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>
+                        <span data-i18n="reviews_write">Write a review</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section class="section section--alt" id="faq" aria-labelledby="faqTitle">
+            <div class="container">
+                <div class="section-head" data-reveal><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+                    <p class="eyebrow" data-i18n="faq_eyebrow">FAQ</p>
+                    <h2 id="faqTitle" data-i18n="faq_title">Common questions</h2>
+                </div>
+                <div class="faq-list" data-reveal>
+                    <details class="faq-item" open>
+                        <summary><span data-i18n="faq_q1">What can you build for me?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p data-i18n="faq_a1">Websites and web applications, online stores, mobile apps and business management systems, including the design, the APIs and the support after launch.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><span data-i18n="faq_q2">How long does a typical project take?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p data-i18n="faq_a2">A company website usually takes 1–3 weeks. A custom platform or business system usually takes 4–10 weeks, depending on its scope.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><span data-i18n="faq_q3">Do you offer support after launch?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p data-i18n="faq_a3">Yes. I can keep your project updated, fix problems and add features as your needs change.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><span data-i18n="faq_q4">How do I get a price?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p data-i18n="faq_a4">Send me your requirements, budget and timeline through the form below. I usually reply within 24 hours.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Contact ============ -->
+        <section class="section" id="contact" aria-labelledby="contactTitle">
+            <div class="container">
+                <div class="section-head" data-reveal><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-send"/></svg></span>
+                    <p class="eyebrow" data-i18n="contact_eyebrow">Contact</p>
+                    <h2 id="contactTitle" data-i18n="contact_title">Have an idea worth building?</h2>
+                    <p class="lead" data-i18n="contact_lead">Whether you have a project in mind, need a developer, or simply want to discuss a technical idea, I’d be glad to hear from you.</p>
+                </div>
+                <div class="contact-grid">
+                    <form class="card contact-form" id="contactForm" data-reveal novalidate
+                        toolname="request_quotation" tooldescription="Submit a structured software project quotation request to DevNaji">
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="f-website">Website</label>
+                            <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="f-name"><span data-i18n="f_name">Full name</span><span class="req" aria-hidden="true">*</span></label>
+                                <input class="input" type="text" id="f-name" name="name" autocomplete="name" maxlength="150" required aria-describedby="e-name">
+                                <span class="field-error" id="e-name"></span>
+                            </div>
+                            <div class="field">
+                                <label for="f-email"><span data-i18n="f_email">Email</span><span class="req" aria-hidden="true">*</span></label>
+                                <input class="input" type="email" id="f-email" name="email" autocomplete="email" inputmode="email" maxlength="190" required aria-describedby="e-email">
+                                <span class="field-error" id="e-email"></span>
+                            </div>
+                            <div class="field">
+                                <label for="f-phone"><span data-i18n="f_phone">Phone / WhatsApp</span> <span class="opt" data-i18n="optional">(optional)</span></label>
+                                <input class="input" type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+90 5xx xxx xx xx" aria-describedby="e-phone">
+                                <span class="field-error" id="e-phone"></span>
+                            </div>
+                            <div class="field">
+                                <label for="f-company"><span data-i18n="f_company">Company</span> <span class="opt" data-i18n="optional">(optional)</span></label>
+                                <input class="input" type="text" id="f-company" name="company" autocomplete="organization" maxlength="150">
+                            </div>
+                            <div class="field field--full">
+                                <label for="f-type"><span data-i18n="f_type">Project type</span><span class="req" aria-hidden="true">*</span></label>
+                                <select class="input" id="f-type" name="service" required aria-describedby="e-type">
+                                    <option value="" data-i18n="f_type_ph">Select a project type</option>
+                                    <option value="web" data-i18n="opt_web">Website or web platform</option>
+                                    <option value="ecommerce" data-i18n="opt_ecom">Online store</option>
+                                    <option value="app" data-i18n="opt_app">Mobile app</option>
+                                    <option value="custom" data-i18n="opt_custom">Custom business system</option>
+                                    <option value="sys" data-i18n="opt_sys">ERP / CRM or dashboard</option>
+                                    <option value="ui" data-i18n="opt_ui">UI/UX design</option>
+                                    <option value="api" data-i18n="opt_api">API development or integration</option>
+                                    <option value="database" data-i18n="opt_db">Database design</option>
+                                    <option value="ai" data-i18n="opt_ai">Automation or AI</option>
+                                    <option value="support" data-i18n="opt_support">Support and maintenance</option>
+                                    <option value="other" data-i18n="opt_other">Consultation / other</option>
+                                </select>
+                                <span class="field-error" id="e-type"></span>
+                            </div>
+                            <div class="field">
+                                <label for="f-budget"><span data-i18n="f_budget">Estimated budget</span> <span class="opt" data-i18n="optional">(optional)</span></label>
+                                <select class="input" id="f-budget" name="budget">
+                                    <option value="" data-i18n="not_sure">Not sure yet</option>
+                                    <option value="<1000" data-i18n="budget_under_1k">Under $1,000</option>
+                                    <option value="1000-3000" data-i18n="budget_1k_3k">$1,000 – $3,000</option>
+                                    <option value="3000-10000" data-i18n="budget_3k_10k">$3,000 – $10,000</option>
+                                    <option value="10000+" data-i18n="budget_10k_plus">Over $10,000</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="f-timeline"><span data-i18n="f_timeline">Timeline</span> <span class="opt" data-i18n="optional">(optional)</span></label>
+                                <select class="input" id="f-timeline" name="timeline">
+                                    <option value="" data-i18n="not_sure">Not sure yet</option>
+                                    <option value="urgent" data-i18n="timeline_urgent">Urgent (under a month)</option>
+                                    <option value="1-2m" data-i18n="timeline_1_2m">1–2 months</option>
+                                    <option value="3m+" data-i18n="timeline_3m_plus">3 months or more</option>
+                                    <option value="flexible" data-i18n="timeline_flexible">Flexible</option>
+                                </select>
+                            </div>
+                            <div class="field field--full">
+                                <label for="f-msg"><span data-i18n="f_msg">Project details</span><span class="req" aria-hidden="true">*</span></label>
+                                <textarea class="input" id="f-msg" name="message" rows="5" maxlength="4000" required aria-describedby="e-msg" data-i18n-placeholder="f_msg_ph" placeholder="What do you want to build, who is it for, and is there a deadline?"></textarea>
+                                <span class="field-error" id="e-msg"></span>
+                            </div>
+                            <fieldset class="field">
+                                <legend data-i18n="f_method">How should I reply?</legend>
+                                <div class="segmented">
+                                    <label><input type="radio" name="contact_method" value="email" checked><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="m_email">Email</span></label>
+                                    <label><input type="radio" name="contact_method" value="whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="m_whatsapp">WhatsApp</span></label>
                                 </div>
-                                <div class="t-badge"><i class="fa-brands fa-vuejs" style="color:#4fc08d"></i> Vue</div>
-                                <div class="t-badge"><i class="fa-brands fa-node-js" style="color:#68a063"></i> Node
-                                </div>
-                                <div class="t-badge"><i class="fa-brands fa-laravel" style="color:#ff2d20"></i> Laravel
-                                </div>
+                            </fieldset>
+                            <div class="field">
+                                <label for="f-lang" data-i18n="f_lang">Preferred language</label>
+                                <select class="input" id="f-lang" name="preferred_language">
+                                    <option value="ar" lang="ar">العربية</option>
+                                    <option value="en">English</option>
+                                    <option value="tr" lang="tr">Türkçe</option>
+                                </select>
                             </div>
                         </div>
-
-                        <div class="tech-category mt-4">
-                            <h4 class="tech-cat-title" data-i18n="tech_cat_app">تطبيقات الجوال</h4>
-                            <div class="mini-tech-wrap en-font" style="margin-top: 10px;">
-                                <div class="t-badge"><i class="fa-solid fa-mobile-screen" style="color:#4285F4"></i>
-                                    Flutter</div>
-                                <div class="t-badge"><i class="fa-brands fa-react" style="color:#61dafb"></i> R-Native
-                                </div>
-                                <div class="t-badge"><i class="fa-brands fa-swift" style="color:#F05138"></i> Swift
-                                </div>
-                                <div class="t-badge"><i class="fa-brands fa-android" style="color:#3DDC84"></i> Kotlin
-                                </div>
-                            </div>
+                        <div class="form-foot">
+                            <div class="form-status" id="formStatus" role="status" aria-live="polite" tabindex="-1"></div>
+                            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                                <span data-i18n="f_submit">Send message</span>
+                                <svg class="icon icon--flip" aria-hidden="true"><use href="#i-send"/></svg>
+                            </button>
+                            <p class="form-note" data-i18n-html="f_privacy">By sending this form you agree to the <a href="privacy.html">Privacy Policy</a>.</p>
                         </div>
+                    </form>
 
-                        <div class="tech-category mt-4">
-                            <h4 class="tech-cat-title" data-i18n="tech_cat_sys">أنظمة المؤسسات</h4>
-                            <div class="mini-tech-wrap en-font" style="margin-top: 10px;">
-                                <div class="t-badge"><i class="fa-solid fa-code" style="color:#512bd4"></i> .NET EXE
-                                </div>
-                                <div class="t-badge"><i class="fa-brands fa-python" style="color:#3776ab"></i>
-                                    Py-Desktop</div>
-                                <div class="t-badge"><i class="fa-solid fa-file-excel" style="color:#1D6F42"></i>
-                                    Excel-VBA</div>
-                                <div class="t-badge"><i class="fa-solid fa-chart-line" style="color:#F2C811"></i> Power
-                                    BI</div>
-                            </div>
-                        </div>
-
-                        <div class="tech-category mt-4">
-                            <h4 class="tech-cat-title" data-i18n="tech_cat_infra">البنية السحابية</h4>
-                            <div class="mini-tech-wrap en-font" style="margin-top: 10px;">
-                                <div class="t-badge"><i class="fa-brands fa-aws" style="color:#ff9900"></i> AWS</div>
-                                <div class="t-badge"><i class="fa-brands fa-docker" style="color:#2496ed"></i> Docker
-                                </div>
-                                <div class="t-badge"><i class="fa-solid fa-brain" style="color:#FFD700"></i> OpenAI
-                                </div>
-                                <div class="t-badge"><i class="fa-solid fa-database" style="color:#336791"></i> Postgres
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Short Block (Hologram Style) -->
-                <div class="bento-item bento-contact glass-card tilt-card" data-tilt data-tilt-max="3"
-                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="hologram-bg" style="background-image: url('images/dn.png');"></div>
-                    <div style="position: relative; z-index: 2;">
-                        <h3 class="bento-title" data-i18n="contact_card_title">الاستوديو</h3>
-                        <p class="en-font" data-i18n="contact_card_loc">Istanbul, Turkey</p>
-                        <a href="#contact" class="bento-link magnetic-item"><i class="fa-solid fa-arrow-left"></i></a>
-                    </div>
-                </div>
-
-                <!-- Timeline Short Block (Spans 3 cols) -->
-                <div class="bento-item bento-timeline glass-card tilt-card" data-tilt data-tilt-max="2"
-                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.05">
-                    <h3 class="bento-title" data-i18n="timeline_title">مسار الإنجاز التقني</h3>
-                    <div class="b-timeline">
-                        <div class="bt-item">
-                            <span class="bt-year en-font" data-i18n="timeline_current_year">2021 - الآن</span>
-                            <div class="bt-info" data-i18n="timeline_current_info">رحلة الإتقان والتدريب الذاتي المكثف
-                                في هندسة البرمجيات الحديثة</div>
-                        </div>
-                        <div class="bt-item">
-                            <span class="bt-year en-font" data-i18n="timeline_icdl_year">2018</span>
-                            <div class="bt-info" data-i18n="timeline_icdl_info">الحصول على الرخصة الدولية لقيادة الحاسوب
-                                (ICDL)</div>
-                        </div>
-                        <div class="bt-item">
-                            <span class="bt-year en-font" data-i18n="timeline_uni_year">2017 - 2018</span>
-                            <div class="bt-info" data-i18n="timeline_uni_info">دراسة علوم الحاسوب - الأسس الأكاديمية
-                                والمبادئ البرمجية (اليمن)</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Testimonial Legendary Block -->
-                <div class="bento-item bento-testimonial glass-card tilt-card stagger-reveal" data-tilt
-                    data-tilt-max="2" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.05" style="position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 40px; border-radius: 24px; background: rgba(10, 10, 15, 0.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 20px 40px -10px rgba(0,0,0,0.5);">
-                    
-                    <!-- Decorative Elements -->
-                    <i class="fa-solid fa-quote-right quote-icon" style="font-size: 6rem; position: absolute; top: -10px; right: -10px; color: var(--primary); opacity: 0.05; filter: blur(1px);"></i>
-                    <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: var(--primary); filter: blur(80px); opacity: 0.2; border-radius: 50%;"></div>
-                    <div style="position: absolute; bottom: -50px; left: -50px; width: 150px; height: 150px; background: var(--secondary); filter: blur(80px); opacity: 0.1; border-radius: 50%;"></div>
-
-                    <!-- Dynamic Review Container -->
-                    <div id="dynamicReviewBox" style="position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 180px; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);">
-                        <div class="review-stars" id="displayReviewStars" style="color: #FFD700; font-size: 1.3rem; margin-bottom: 20px; text-shadow: 0 0 15px rgba(255, 215, 0, 0.4); letter-spacing: 2px;"></div>
-                        <p class="testimonial-text" id="displayReviewComment" style="font-size: 1.25rem; font-weight: 500; line-height: 1.8; color: #f8f9fa; margin-bottom: 25px; font-style: italic; position: relative;">
-                            <!-- Text injected by JS -->
+                    <aside class="contact-aside" aria-labelledby="asideTitle">
+                        <h3 id="asideTitle" data-i18n="aside_title">Prefer to talk directly?</h3>
+                        <p data-i18n="aside_desc">Send me an email or a WhatsApp message. I answer in Arabic, English and Turkish.</p>
+                        <p class="status-pill" data-status data-state="open">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span data-status-text data-i18n="hero_status">Available for new projects</span>
                         </p>
-                        
-                        <!-- Dots Container -->
-                        <div id="reviewDots" style="display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; z-index: 5;"></div>
-                        
-                        <div class="testimonial-author" style="display: flex; flex-direction: column; align-items: center; gap: 10px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; width: 100%;">
-                            <div class="author-avatar" style="width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #000; box-shadow: 0 0 20px rgba(6, 196, 206, 0.3); border: 2px solid rgba(255,255,255,0.2);">
-                                <i class="fa-solid fa-user-astronaut"></i>
-                            </div>
-                            <div class="author-info" style="text-align: center;">
-                                <h4 id="displayReviewName" style="font-size: 1.15rem; font-weight: 800; color: white; margin-bottom: 4px; text-shadow: 0 0 10px rgba(255,255,255,0.1);">الزوار والعملاء</h4>
-                                <span class="en-font" id="displayReviewRole" data-i18n="review_verified" style="font-size: 0.85rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; font-weight: bold;">Verified Review</span>
-                            </div>
+                        <a class="card card--hover channel" href="mailto:hello@devnaji.com" data-contact="email">
+                            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                            <span><small data-i18n="ch_email">Email</small><span class="chan-value" data-contact-text="email">hello@devnaji.com</span></span>
+                        </a>
+                        <a class="card card--hover channel" href="https://wa.me/905355255446" target="_blank" rel="noopener noreferrer" data-contact="whatsapp">
+                            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+                            <span><small data-i18n="ch_whatsapp">WhatsApp</small><span class="chan-value" data-contact-text="whatsapp">+90 535 525 54 46</span></span>
+                        </a>
+                        <div class="card channel">
+                            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                            <span><small data-i18n="ch_location">Based in</small><span data-i18n="ch_location_v">Istanbul, Türkiye</span></span>
                         </div>
-                    </div>
-
-                    <!-- CTA Button -->
-                    <button id="openReviewBtn" style="position: relative; z-index: 10; margin-top:35px; width: 100%; border: none; border-radius: 14px; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 18px; font-size: 1.05rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease; background: rgba(255,255,255,0.03); color: white; border: 1px solid rgba(255,255,255,0.08); font-family: inherit; pointer-events: auto;">
-                        <i class="fa-solid fa-pen-nib" style="color: var(--primary); font-size: 1.2rem;"></i> <span data-i18n="review_add_btn">أضف تقييمك الآن</span>
-                    </button>
-                    
-                    <style>
-                        #openReviewBtn:hover {
-                            background: rgba(6, 196, 206, 0.1);
-                            border-color: rgba(6, 196, 206, 0.3);
-                            transform: translateY(-2px);
-                            box-shadow: 0 10px 20px -10px rgba(6, 196, 206, 0.4);
-                        }
-                    </style>
+                    </aside>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- V7 Process Section (Full Bento Flow) -->
-    <section id="process" class="process">
-        <div class="container relative-z">
-            <div class="section-title-wrap text-center reveal blur-reveal">
-                <span class="kicker en-font" data-i18n="kicker_method">[ METHODOLOGY ]</span>
-                <h2 class="section-title" data-i18n="section_method">كيف نحول الفكرة لواقع <span>عالمي</span></h2>
-            </div>
+        <nav class="next-view" id="nextView" hidden><div class="container"><a href="#about"><span><small data-i18n="next_label">Next</small><strong id="nextTitle"></strong></span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></nav>
+    </main>
 
-            <div class="bento-wrapper reveal blur-reveal delay-1">
-                <!-- Step 1 (Spans 2 cols) -->
-                <div class="bento-item process-bento glass-card magnetic-item tilt-card" data-tilt data-tilt-max="3"
-                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="process-bento-num en-font">01</div>
-                    <div class="process-bento-content" style="position: relative; z-index: 1;">
-                        <div class="glass-icon-box">
-                            <i class="fa-solid fa-chess-knight gradient-icon"></i>
-                        </div>
-                        <h3 data-i18n="method_1_title">المعمارية الاستراتيجية</h3>
-                        <p data-i18n="method_1_desc">تحليل النطاق، تصميم قواعد البيانات (Database Architecture)، ورسم
-                            مسارات النظام بمنطق برمجي سليم.</p>
-                    </div>
-                </div>
-
-                <!-- Step 2 (Spans 2 cols) -->
-                <div class="bento-item process-bento glass-card magnetic-item tilt-card" data-tilt data-tilt-max="3"
-                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="process-bento-num en-font">02</div>
-                    <div class="process-bento-content" style="position: relative; z-index: 1;">
-                        <div class="glass-icon-box">
-                            <i class="fa-solid fa-object-group gradient-icon"></i>
-                        </div>
-                        <h3 data-i18n="method_2_title">هندسة الواجهات والتجربة</h3>
-                        <p data-i18n="method_2_desc">بناء واجهات تفاعلية مذهلة تستهدف سلوك المستخدم لضمان أعلى معدلات
-                            التحويل (Conversion Rates).</p>
-                    </div>
-                </div>
-
-                <!-- Step 3 (Spans 2 cols) -->
-                <div class="bento-item process-bento glass-card magnetic-item tilt-card" data-tilt data-tilt-max="3"
-                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="process-bento-num en-font">03</div>
-                    <div class="process-bento-content" style="position: relative; z-index: 1;">
-                        <div class="glass-icon-box">
-                            <i class="fa-solid fa-code gradient-icon"></i>
-                        </div>
-                        <h3 data-i18n="method_3_title">التطوير والبرمجة المتقدمة</h3>
-                        <p data-i18n="method_3_desc">كتابة أكواد برمجية قوية وقابلة للتوسع (Scalable) باستخدام أحدث
-                            إطارات العمل العصرية.</p>
-                    </div>
-                </div>
-
-                <!-- Step 4 (Spans 2 cols) -->
-                <div class="bento-item process-bento glass-card magnetic-item tilt-card" data-tilt data-tilt-max="3"
-                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="process-bento-num en-font">04</div>
-                    <div class="process-bento-content" style="position: relative; z-index: 1;">
-                        <div class="glass-icon-box">
-                            <i class="fa-solid fa-cloud-arrow-up gradient-icon"></i>
-                        </div>
-                        <h3 data-i18n="method_4_title">السحابة والنشر (Cloud API)</h3>
-                        <p data-i18n="method_4_desc">النشر على الخدمات السحابية (AWS/GCP) ورفع التطبيقات على المتاجر
-                            الرسمية بأعلى درجات الأمان.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== V8 SERVICES SECTION ===== -->
-    <section id="services" class="services-section">
-        <div class="container relative-z">
-            <div class="section-title-wrap text-center reveal blur-reveal">
-                <span class="kicker en-font" data-i18n="kicker_services">[ SERVICES ]</span>
-                <h2 class="section-title" data-i18n="section_services">خدمات <span>بمعايير عالمية</span></h2>
-            </div>
-
-            <div class="services-grid reveal blur-reveal delay-1">
-                <!-- Service 1 -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-globe gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_web_title">تطوير مواقع ومنصات ويب</h3>
-                    <p class="service-desc" data-i18n="srv_web_desc">بناء مواقع ومنصات ويب احترافية باستخدام أحدث
-                        التقنيات وأفضل معايير الأداء والتصميم.</p>
-                    <div class="service-tags en-font">
-                        <span>React.js</span><span>Next.js</span><span>Laravel</span><span>Node.js</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-
-                <!-- Service 2 -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-mobile-screen-button gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_app_title">تطوير تطبيقات الجوال</h3>
-                    <p class="service-desc" data-i18n="srv_app_desc">تصميم وتطوير تطبيقات متعددة المنصات (iOS و Android)
-                        بأداء عالي وتجربة مستخدم استثنائية.</p>
-                    <div class="service-tags en-font">
-                        <span>Flutter</span><span>React Native</span><span>Swift</span><span>Kotlin</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-
-                <!-- Service 3 -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-server gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_sys_title">أنظمة مؤسسية ولوحات تحكم</h3>
-                    <p class="service-desc" data-i18n="srv_sys_desc">تطوير أنظمة إدارية متكاملة (ERP/CRM) ولوحات تحكم
-                        ذكية وقواعد بيانات عالية الأداء للشركات والمؤسسات.</p>
-                    <div class="service-tags en-font">
-                        <span>PHP/SQL</span><span>.NET</span><span>Python</span><span>Power BI</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-
-                <!-- Service 4 -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-pen-ruler gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_ui_title">تصميم واجهات UI/UX</h3>
-                    <p class="service-desc" data-i18n="srv_ui_desc">تصميم واجهات بصرية مذهلة تجمع بين الجمال وسهولة
-                        الاستخدام وتحقق أعلى معدلات التحويل.</p>
-                    <div class="service-tags en-font">
-                        <span>Figma</span><span>Prototyping</span><span>CSS Elite</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-service="ui" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-
-                <!-- Service 5: E-Commerce -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-cart-shopping gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_ecom_title">منصات التجارة الإلكترونية</h3>
-                    <p class="service-desc" data-i18n="srv_ecom_desc">متاجر إلكترونية متكاملة تدعم الدفع الإلكتروني، إدارة المخزون، وتتبع الطلبات بأعلى سرعة وأمان.</p>
-                    <div class="service-tags en-font">
-                        <span>Stripe</span><span>iyzico</span><span>Next.js</span><span>MySQL</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-service="ecommerce" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-
-                <!-- Service 6: Custom Business Systems -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-gears gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_custom_title">أنظمة أعمال مخصصة</h3>
-                    <p class="service-desc" data-i18n="srv_custom_desc">بناء برمجيات وأدوات تشغيلية مصممة خصيصاً لعمليات شركتك لرفع الكفاءة وتقليل التكاليف.</p>
-                    <div class="service-tags en-font">
-                        <span>Node.js</span><span>Express</span><span>Laravel</span><span>Docker</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-service="custom" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-
-                <!-- Service 7: API Development & Integration -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-plug gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_api_title">تطوير وربط الـ APIs</h3>
-                    <p class="service-desc" data-i18n="srv_api_desc">تصميم واجهات برمجة تطبيقات (REST APIs) وربط الأنظمة مع بوابات الدفع، الشحن، والخدمات السحابية.</p>
-                    <div class="service-tags en-font">
-                        <span>REST</span><span>Webhooks</span><span>OAuth2</span><span>JWT</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-service="api" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-
-                <!-- Service 8: Database Architecture -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-database gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_db_title">هندسة قواعد البيانات</h3>
-                    <p class="service-desc" data-i18n="srv_db_desc">تصميم وهيكلة قواعد بيانات MySQL وPostgreSQL عالية الأداء مع فهرسة ذكية ونسخ احتياطي آمن.</p>
-                    <div class="service-tags en-font">
-                        <span>MySQL 8</span><span>PostgreSQL</span><span>Redis</span><span>Migrations</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-service="database" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-
-                <!-- Service 9: Automation & AI -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-robot gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_ai_title">الأتمتة والذكاء الاصطناعي</h3>
-                    <p class="service-desc" data-i18n="srv_ai_desc">أتمتة المهام المتكررة ودمج نماذج الذكاء الاصطناعي (OpenAI / Agents) في خدمة العملاء والتحليلات.</p>
-                    <div class="service-tags en-font">
-                        <span>OpenAI</span><span>Python</span><span>n8n</span><span>Automation</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-service="ai" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-
-                <!-- Service 10: Technical Support & Maintenance -->
-                <div class="service-card glass-card tilt-card" data-tilt data-tilt-max="3" data-tilt-speed="400">
-                    <div class="service-icon-wrap">
-                        <i class="fa-solid fa-shield-halved gradient-icon"></i>
-                    </div>
-                    <h3 class="service-title" data-i18n="srv_support_title">الدعم الفني والصيانة</h3>
-                    <p class="service-desc" data-i18n="srv_support_desc">مراقبة مستمرة، تحديثات أمنية، تحسين السرعة، وصيانة دورية لضمان استقرار منصتك 24/7.</p>
-                    <div class="service-tags en-font">
-                        <span>Security</span><span>SEO</span><span>Performance</span><span>SLA</span>
-                    </div>
-                    <a href="#contact" class="service-cta" data-service="support" data-i18n="srv_cta">ابدأ مشروعك <i
-                            class="fa-solid fa-arrow-left"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- V6/V7 Asymmetric Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="container relative-z">
-            <div class="section-title-wrap text-center reveal blur-reveal">
-                <span class="kicker en-font" data-i18n="kicker_portfolio">[ SELECTED WORKS ]</span>
-                <h2 class="section-title" data-i18n="section_portfolio">الأعمال <span>الاستثنائية</span></h2>
-            </div>
-
-            <div class="portfolio-dashboard reveal blur-reveal delay-1">
-                <div class="portfolio-controls">
-                    <div class="search-wrap">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        <input type="text" id="projectSearch" data-i18n-placeholder="search_placeholder"
-                            placeholder="ابحث عن مشروع أو تقنية...">
-                    </div>
-
-                    <div class="filters-wrap magnetic-item">
-                        <div class="filter-indicator"></div>
-                        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">الكل</button>
-                        <button class="filter-btn" data-filter="web" data-i18n="filter_web">نظم ويب</button>
-                        <button class="filter-btn" data-filter="app" data-i18n="filter_app">تطبيقات ذكية</button>
-                        <button class="filter-btn" data-filter="sys" data-i18n="filter_sys">حلول مؤسسات</button>
-                    </div>
-                </div>
-
-                <div class="results-badge-wrap">
-                    <span class="results-count en-font">
-                        <span data-i18n="results_count_prefix">Showing</span>
-                        <span id="projectCounter">6</span>
-                        <span data-i18n="results_count_suffix">Projects</span>
-                    </span>
-                </div>
-            </div>
-
-            <div class="portfolio-bento-grid reveal blur-reveal delay-2" id="portfolio-grid-container">
-                <!-- Projects will be dynamically loaded here from projects.json -->
-            </div>
-
-            <div class="portfolio-controls reveal blur-reveal delay-1">
-                <div class="portfolio-progress-container">
-                    <div class="portfolio-progress-bar"></div>
-                </div>
-                <div class="swipe-indicator">
-                    <span data-i18n="swipe_cue">اسحب للمشاهدة</span> <i class="fa-solid fa-arrow-left-long"></i>
-                </div>
-            </div>
-
-            <!-- Dynamic UI State Templates (Hidden) -->
-            <div id="portfolio-loading" class="text-center"
-                style="display: none; padding: 40px; width: 100%; grid-column: 1 / -1;">
-                <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
-            </div>
-
-            <div id="portfolio-error" class="text-center"
-                style="display: none; padding: 40px; width: 100%; grid-column: 1 / -1;">
-                <p style="color: #ff5f56; font-size: 1.2rem;">حدث خطأ أثناء تحميل المشاريع.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Engineering FAQ Section -->
-    <section id="faq" class="faq-section">
-        <div class="container relative-z">
-            <div class="section-title-wrap text-center reveal blur-reveal">
-                <span class="kicker en-font" data-i18n="kicker_faq">[ FAQ ]</span>
-                <h2 class="section-title" data-i18n="section_faq">الأسئلة <span>الشائعة</span></h2>
-            </div>
-
-            <div class="faq-list reveal blur-reveal delay-1">
-                <div class="faq-item glass-card active">
-                    <button type="button" class="faq-question" aria-expanded="true">
-                        <span data-i18n="faq_q1">ما هي الخدمات التي يقدمها DevNaji؟</span>
-                        <i class="fa-solid fa-plus faq-icon"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p data-i18n="faq_a1">نقدم تطوير المواقع والمنصات، المتاجر الإلكترونية، تطبيقات الجوال، أنظمة الأعمال المخصصة و ERP/CRM، تكامل الـ APIs، والأتمتة بالذكاء الاصطناعي.</p>
-                    </div>
-                </div>
-                <div class="faq-item glass-card">
-                    <button type="button" class="faq-question" aria-expanded="false">
-                        <span data-i18n="faq_q2">كم يستغرق تنفيذ المشروع عادةً؟</span>
-                        <i class="fa-solid fa-plus faq-icon"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p data-i18n="faq_a2">تستغرق المواقع التعريفية من 1 إلى 3 أسابيع، بينما تستغرق المنصات المتكاملة والأنظمة المخصصة من 4 إلى 10 أسابيع حسب المتطلبات.</p>
-                    </div>
-                </div>
-                <div class="faq-item glass-card">
-                    <button type="button" class="faq-question" aria-expanded="false">
-                        <span data-i18n="faq_q3">هل يتوفر دعم فني وصيانة بعد الإطلاق؟</span>
-                        <i class="fa-solid fa-plus faq-icon"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p data-i18n="faq_a3">نعم، نوفر باقات دعم فني مستمرة، مراقبة أداء وأمان، وتحديثات دورية لضمان استقرار مشروعك ونموه.</p>
-                    </div>
-                </div>
-                <div class="faq-item glass-card">
-                    <button type="button" class="faq-question" aria-expanded="false">
-                        <span data-i18n="faq_q4">كيف أطلب عرض سعر لمشروعي؟</span>
-                        <i class="fa-solid fa-plus faq-icon"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p data-i18n="faq_a4">يمكنك تعبئة نموذج طلب عرض السعر في الأسفل وتحديد الميزانية والوقت المتوقع، وسيتواصل معك فريقنا خلال 24 ساعة.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Agency Footer -->
-    <footer id="contact" class="footer-v5">
-        <div class="footer-particles"></div>
-        <div class="container relative-z reveal blur-reveal">
-            <!-- 
-            <div class="footer-giant-text magnetic-item en-font" data-i18n="footer_giant">
-                <h2>لنعمل <span>معاً.</span></h2>
-            </div> -->
-
-            <div class="text-center mb-5">
-                <a href="mailto:hello@devnaji.com" class="btn btn-primary btn-large magnetic-item"><i
-                        class="fa-solid fa-envelope"></i>hello@devnaji.com</a>
-            </div>
-
-            <!-- V9 Elite Contact Form -->
-            <div class="contact-bento-form glass-card tilt-card" data-tilt data-tilt-max="2" data-tilt-speed="400"
-                data-tilt-glare data-tilt-max-glare="0.05">
-                <h3 class="bento-title" data-i18n="contact_title">ابدأ مشروعك الآن</h3>
-                <p data-i18n="contact_desc">دعنا نناقش كيف يمكننا تحويل أفكارك إلى منصة رقمية واقعية.</p>
-                <form class="pro-contact-form" id="contactForm" onsubmit="handleContactForm(event)"
-                    toolname="request_quotation"
-                    tooldescription="Submit a structured software engineering project quotation request to DevNaji">
-                    <p data-i18n="form_method"
-                        style="margin-bottom: 12px; font-weight: 700; color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
-                        Preferred Contact Method</p>
-                    <div class="method-selector">
-                        <label class="method-option">
-                            <input type="radio" name="contact_method" value="email" checked>
-                            <div class="method-card">
-                                <i class="fa-solid fa-envelope"></i>
-                                <span data-i18n="method_email">Email</span>
-                            </div>
-                        </label>
-                        <label class="method-option">
-                            <input type="radio" name="contact_method" value="whatsapp">
-                            <div class="method-card">
-                                <i class="fa-brands fa-whatsapp"></i>
-                                <span data-i18n="method_whatsapp">WhatsApp</span>
-                            </div>
-                        </label>
-                    </div>
-
-                    <!-- Honeypot anti-spam field -->
-                    <input type="text" id="form-website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true">
-
-                    <div class="input-group">
-                        <input type="text" id="form-name" placeholder="الاسم الكريم" data-i18n-placeholder="form_name"
-                            required>
-                        <input type="email" id="form-email" placeholder="البريد الإلكتروني"
-                            data-i18n-placeholder="form_email" required>
-                    </div>
-                    <div class="input-group">
-                        <input type="tel" id="form-phone" placeholder="رقم الهاتف / واتساب (اختياري)"
-                            data-i18n-placeholder="form_phone" style="direction: ltr; text-align: left;">
-                        <input type="text" id="form-company" placeholder="اسم الشركة أو المؤسسة (اختياري)"
-                            data-i18n-placeholder="form_company">
-                    </div>
-                    <div class="input-group">
-                        <select id="form-type" required aria-label="Service Category">
-                            <option value="" disabled selected data-i18n="form_type">نوع المشروع</option>
-                            <option value="web" data-i18n="opt_web">منصة ويب متكاملة</option>
-                            <option value="ecommerce" data-i18n="opt_ecom">متجر إلكتروني متكامل</option>
-                            <option value="app" data-i18n="opt_app">تطبيق جوال</option>
-                            <option value="custom" data-i18n="opt_custom">نظام أعمال مخصص</option>
-                            <option value="sys" data-i18n="opt_sys">نظام ERP / CRM ولوحة تحكم</option>
-                            <option value="ui" data-i18n="opt_ui">هندسة واجهات (UI/UX)</option>
-                            <option value="api" data-i18n="opt_api">تطوير وربط APIs</option>
-                            <option value="database" data-i18n="opt_db">هندسة قواعد البيانات</option>
-                            <option value="ai" data-i18n="opt_ai">أتمتة وذكاء اصطناعي</option>
-                            <option value="support" data-i18n="opt_support">دعم فني وصيانة</option>
-                            <option value="other" data-i18n="opt_other">استشارة تقنية / أخرى</option>
-                        </select>
-                        <select id="form-budget" aria-label="Estimated Budget">
-                            <option value="" selected data-i18n="form_budget">الميزانية التقديرية</option>
-                            <option value="<1000" data-i18n="budget_under_1k">أقل من $1,000</option>
-                            <option value="1000-3000" data-i18n="budget_1k_3k">$1,000 - $3,000</option>
-                            <option value="3000-10000" data-i18n="budget_3k_10k">$3,000 - $10,000</option>
-                            <option value="10000+" data-i18n="budget_10k_plus">أكثر من $10,000</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <select id="form-timeline" aria-label="Expected Delivery Time">
-                            <option value="" selected data-i18n="form_timeline">المدة المتوقعة للتنفيذ</option>
-                            <option value="urgent" data-i18n="timeline_urgent">عاجل (أقل من شهر)</option>
-                            <option value="1-2m" data-i18n="timeline_1_2m">1 - 2 شهر</option>
-                            <option value="3m+" data-i18n="timeline_3m_plus">3 أشهر أو أكثر</option>
-                            <option value="flexible" data-i18n="timeline_flexible">مرن حسب الخطة</option>
-                        </select>
-                        <select id="form-lang" aria-label="Preferred Language">
-                            <option value="" disabled data-i18n="form_lang">لغة التواصل المفضلة</option>
-                            <option value="ar" selected>العربية (Arabic)</option>
-                            <option value="en">English</option>
-                            <option value="tr">Türkçe</option>
-                        </select>
-                    </div>
-                    <textarea id="form-msg" rows="4" placeholder="حدثني عن تفاصيل رؤيتك..."
-                        data-i18n-placeholder="form_msg" required></textarea>
-                    <button type="submit" class="btn btn-primary magnetic-item" id="submitBtn"
-                        style="width: 100%; border-radius: 16px; padding: 20px 0; font-size: 1.15rem; margin-top: 10px; border:none; outline:none; font-family: var(--font-ar); cursor: none;">
-                        <span data-i18n="form_btn">إرسال الطلب</span> <i class="fa-solid fa-paper-plane"
-                            style="margin-right:8px;"></i>
-                    </button>
-                </form>
-            </div>
-
+    <!-- ============ Footer ============ -->
+    <footer class="site-footer">
+        <div class="container">
             <div class="footer-grid">
-                <div class="f-info">
-                    <a href="#home" class="logo text-logo en-font magnetic-item">Dev<span>Naji</span></a>
-                    <p data-i18n="footer_desc">أحوّل الأفكار المعقدة إلى تطبيقات ومواقع استثنائية. لا أكتب الأكواد
-                        البرمجية فحسب، بل أبني منتجات تقنية متكاملة تصنع الفارق للشركات والمؤسسات.</p>
+                <div class="footer-brand">
+                    <a class="brand" href="#home" aria-label="DevNaji">
+                        <picture><source srcset="images/logo.webp" type="image/webp"><img src="images/logo.png" alt="" width="44" height="28" loading="lazy"></picture>
+                        <span class="brand-name" aria-hidden="true">Dev<span>Naji</span></span>
+                    </a>
+                    <p data-i18n="footer_desc">Ahmed Al-Ghanmi, software engineer in Istanbul. Web applications, mobile apps and business systems.</p>
+                    <ul class="socials" data-i18n-aria="social_label" aria-label="DevNaji on social media">
+                        <li><a href="https://github.com/Ahmed-AL-Ghanmi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-social="github_url"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+                        <li><a href="https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-social="linkedin_url"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+                        <li><a href="https://x.com/dev_naji" target="_blank" rel="noopener noreferrer" aria-label="X" data-social="twitter_url"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-xsocial"/></svg></a></li>
+                        <li><a href="https://www.instagram.com/dev.naji/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-social="instagram_url"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+                        <li><a href="https://www.facebook.com/profile.php?id=100079937750350" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-social="facebook_url"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+                    </ul>
                 </div>
-
-                <div class="f-social" style="text-align: left;">
-                    <div class="social-icons" style="justify-content: flex-end; flex-wrap: wrap; gap: 15px;">
-                        <a href="https://wa.me/905355255446" class="magnetic-item" title="WhatsApp" target="_blank"
-                            rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
-                        <a href="https://x.com/dev_naji" class="magnetic-item" title="Twitter" target="_blank"
-                            rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
-
-                        <a href="https://www.instagram.com/dev.naji/" class="magnetic-item" title="Instagram"
-                            target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/profile.php?id=100079937750350" class="magnetic-item"
-                            title="Facebook" target="_blank" rel="noopener noreferrer"><i
-                                class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/" class="magnetic-item"
-                            title="LinkedIn" target="_blank" rel="noopener noreferrer"><i
-                                class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="https://github.com/Ahmed-AL-Ghanmi" class="magnetic-item" title="GitHub"
-                            target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-                    </div>
+                <div class="footer-col footer-more">
+                    <h2 data-i18n="footer_nav">Navigate</h2>
+                    <ul>
+                        <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                        <li><a href="#about" data-i18n="nav_about">About</a></li>
+                        <li><a href="#services" data-i18n="services_eyebrow">What I build</a></li>
+                        <li><a href="#work" data-i18n="nav_work">Projects</a></li>
+                        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-more">
+                    <h2 data-i18n="footer_services">What I build</h2>
+                    <ul>
+                        <li><a href="#services" data-i18n="svc_web_t">Web applications</a></li>
+                        <li><a href="#services" data-i18n="svc_app_t">Mobile applications</a></li>
+                        <li><a href="#services" data-i18n="svc_sys_t">Business systems</a></li>
+                        <li><a href="#services" data-i18n="svc_ui_t">UI/UX design</a></li>
+                        <li><a href="#services" data-i18n="svc_api_t">APIs &amp; integrations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h2 data-i18n="footer_contact">Contact</h2>
+                    <ul>
+                        <li><a href="mailto:hello@devnaji.com" class="ltr" data-contact="email" data-contact-text="email">hello@devnaji.com</a></li>
+                        <li><a href="https://wa.me/905355255446" class="ltr" target="_blank" rel="noopener noreferrer" data-contact="whatsapp" data-contact-text="whatsapp">+90 535 525 54 46</a></li>
+                        <li data-i18n="ch_location_v">Istanbul, Türkiye</li>
+                    </ul>
                 </div>
             </div>
-
             <div class="footer-bottom">
-                <p>&copy; 2026 <span data-i18n="footer_rights">جميع الحقوق محفوظة لأحمد الغانمي</span></p>
-                <div class="footer-legal-links" style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:0.88rem;">
-                    <a href="#bento-master" style="color:var(--text-muted);text-decoration:none;" data-i18n="nav_about">من أنا</a>
-                    <a href="#contact" style="color:var(--text-muted);text-decoration:none;" data-i18n="nav_contact">تواصل معي</a>
-                    <a href="terms.html" style="color:var(--text-muted);text-decoration:none;" data-i18n="footer_terms">شروط الخدمة</a>
-                    <a href="privacy.html" style="color:var(--text-muted);text-decoration:none;" data-i18n="footer_privacy">سياسة الخصوصية</a>
-                    <a href="llms.txt" style="color:var(--text-muted);text-decoration:none;">llms.txt</a>
-                </div>
+                <p>© <span id="year">2026</span> DevNaji. <span data-i18n="footer_rights">All rights reserved.</span></p>
+                <ul>
+                    <li><a href="privacy.html" data-i18n="footer_privacy">Privacy policy</a></li>
+                    <li><a href="terms.html" data-i18n="footer_terms">Terms of service</a></li>
+                </ul>
             </div>
         </div>
     </footer>
 
-    <!-- Scroll top removed as per request for cleaner layout -->
-
-    <!-- Mobile Social FAB (Left Side) -->
-    <div class="social-fab-wrap mobile-only">
-        <div class="social-fab-menu">
-            <a href="https://wa.me/905355255446" class="magnetic-item" title="WhatsApp" target="_blank"
-                rel="noopener noreferrer"><i class="fa-brands fa-whatsapp gradient-icon"></i></a>
-            <a href="https://x.com/dev_naji" class="magnetic-item" title="Twitter" target="_blank"
-                rel="noopener noreferrer"><i class="fa-brands fa-x-twitter gradient-icon"></i></a>
-
-            <a href="https://www.instagram.com/dev.naji/" class="magnetic-item" title="Instagram" target="_blank"
-                rel="noopener noreferrer"><i class="fa-brands fa-instagram gradient-icon"></i></a>
-            <a href="https://www.facebook.com/profile.php?id=100079937750350" class="magnetic-item" title="Facebook"
-                target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/" class="magnetic-item" title="LinkedIn"
-                target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://github.com/Ahmed-AL-Ghanmi" class="magnetic-item" title="GitHub" target="_blank"
-                rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-        </div>
-        <button class="social-fab-btn magnetic-item" title="Socials">
-            <i class="fa-solid fa-share-nodes"></i>
-        </button>
-    </div>
-
-    <!-- ===== SUCCESS MODAL ===== -->
-    <div id="successModal" class="success-modal-overlay" style="display:none;" role="dialog" aria-modal="true"
-        aria-labelledby="successTitle" aria-describedby="successDesc">
-        <div class="success-modal-box">
-            <div class="success-icon-wrap">
-                <div class="success-ring"></div>
-                <i class="fa-solid fa-check success-check" aria-hidden="true"></i>
-            </div>
-            <h3 class="success-title" id="successTitle">تم الإرسال بنجاح!</h3>
-            <p class="success-desc" id="successDesc">شكراً لك، سيتم التواصل معك قريباً.</p>
-            <button class="btn btn-primary success-close-btn" onclick="closeSuccessModal()" aria-label="إغلاق">
-                <span id="successCloseText">حسناً، شكراً!</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- ===== SCROLL TO TOP BUTTON (Desktop) ===== -->
-    <button id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"
-        aria-label="Scroll to top">
-        <div class="scroll-top-pulse"></div>
-        <div class="scroll-top-inner">
-            <i class="fa-solid fa-arrow-up"></i>
-        </div>
-        <svg class="scroll-top-progress-ring" viewBox="0 0 56 56">
-            <circle class="ring-track" cx="28" cy="28" r="24" />
-            <circle class="ring-fill" cx="28" cy="28" r="24" id="scrollRingFill" />
-        </svg>
-    </button>
-
-    <!-- ===== LIVE CHAT WIDGET v2.0 Elite ===== -->
-    <div id="chat-widget" class="chat-widget" role="complementary" aria-label="Live Chat">
-        <!-- Chat Bubble — Premium Pill Button -->
-        <button class="chat-bubble-btn mobile-hide" id="chatToggleBtn" aria-label="Open Chat" aria-expanded="false">
-            <div class="chat-bubble-pulse"></div>
-            <div class="chat-bubble-badge" id="chatBadge"></div>
-            <div class="chat-bubble-inner">
-                <span class="chat-bubble-icon-wrap">
-                    <i class="fa-solid fa-comment-dots chat-icon-open" aria-hidden="true"></i>
-                    <i class="fa-solid fa-xmark chat-icon-close" aria-hidden="true"></i>
-                </span>
-                <span class="chat-bubble-label" data-i18n="chat_label">ابدأ محادثة</span>
-            </div>
-        </button>
-
-        <!-- Chat Panel v2.0 -->
-        <div class="chat-panel glass-card" id="chatPanel" role="dialog" aria-modal="true"
-            aria-labelledby="chatPanelTitle">
-
-            <!-- Header -->
-            <div class="chat-panel-header">
-                <div class="chat-header-avatar">
-                    <img src="images/dn.png" alt="Ahmed Al-Ghanmi" loading="lazy">
-                    <span class="chat-online-dot" title="Online"></span>
+    <!-- ============ Contact launcher ============ -->
+    <div class="launcher" id="launcher">
+        <div class="launcher-panel" id="launcherPanel" role="dialog" aria-labelledby="launcherTitle" aria-describedby="launcherDesc" hidden>
+            <div class="launcher-head">
+                <span class="as-avatar" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+                <div>
+                    <h2 id="launcherTitle" data-i18n="as_name">DevNaji assistant</h2>
+                    <p id="launcherDesc" data-i18n="as_note">Guided chat, not an AI.</p>
                 </div>
-                <div class="chat-header-info">
-                    <h3 class="chat-header-name" id="chatPanelTitle">Ahmed Al-Ghanmi</h3>
-                    <span class="chat-header-status" data-i18n="chat_status">متاح الآن · رد خلال دقائق</span>
-                </div>
-                <button class="chat-close-btn" id="chatCloseBtn" aria-label="Close Chat">
-                    <i class="fa-solid fa-xmark"></i>
+                <button type="button" class="icon-btn" id="launcherClose" data-i18n-aria="close" aria-label="Close">
+                    <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
                 </button>
             </div>
-
-            <!-- Body -->
-            <div class="chat-body" id="chatBody">
-                <!-- Welcome State -->
-                <div class="chat-welcome" id="chatWelcome">
-                    <div class="chat-welcome-avatar">
-                        <img src="images/dn.png" alt="Ahmed" loading="lazy">
-                        <div class="chat-welcome-badge"><i class="fa-solid fa-bolt-lightning"></i></div>
-                    </div>
-                    <h4 data-i18n="chat_welcome_title">أهلاً! كيف يمكنني مساعدتك؟</h4>
-                    <p data-i18n="chat_welcome_desc">اختر موضوع المحادثة للبدء — سأرد عليك في أقرب وقت.</p>
-
-                    <!-- Quick Actions Grid -->
-                    <div class="chat-quick-actions">
-                        <button class="chat-quick-btn" id="chatQuickAbout">
-                            <i class="fa-solid fa-user-tie"></i>
-                            <span data-i18n="chat_quick_about">من أنا؟</span>
-                            <i class="fa-solid fa-chevron-left chat-arrow"></i>
-                        </button>
-                        <button class="chat-quick-btn" id="chatQuickProject">
-                            <i class="fa-solid fa-rocket"></i>
-                            <span data-i18n="chat_quick_project">مناقشة مشروع جديد</span>
-                            <i class="fa-solid fa-chevron-left chat-arrow"></i>
-                        </button>
-                        <button class="chat-quick-btn" id="chatQuickPrice">
-                            <i class="fa-solid fa-tag"></i>
-                            <span data-i18n="chat_quick_price">الاستفسار عن الأسعار</span>
-                            <i class="fa-solid fa-chevron-left chat-arrow"></i>
-                        </button>
-                        <button class="chat-quick-btn" id="chatQuickOther">
-                            <i class="fa-solid fa-circle-question"></i>
-                            <span data-i18n="chat_quick_other">سؤال آخر</span>
-                            <i class="fa-solid fa-chevron-left chat-arrow"></i>
-                        </button>
-                    </div>
-
-                    <!-- Social shortcuts -->
-                    <div class="chat-welcome-socials">
-                        <a href="https://wa.me/905355255446" target="_blank" rel="noopener noreferrer"
-                            class="chat-soc-pill wa">
-                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                        </a>
-                        <a href="mailto:hello@devnaji.com" class="chat-soc-pill em">
-                            <i class="fa-solid fa-envelope"></i> Email
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Form State (hidden by default) -->
-                <div class="chat-form-state" id="chatFormState" style="display:none;">
-                    <!-- Step Progress Bar -->
-                    <div class="chat-progress-wrap" style="display:none;">
-                        <div class="chat-step-dots">
-                            <span class="chat-step-dot active"></span>
-                            <span class="chat-step-dot"></span>
-                            <span class="chat-step-dot"></span>
-                        </div>
-                        <div class="chat-step-bar-track">
-                            <div class="chat-step-bar" id="chatStepBar"></div>
-                        </div>
-                    </div>
-
-                    <div class="chat-messages" id="chatMessages"></div>
-
-                    <div class="chat-input-area">
-                        <input type="text" id="chatNameInput" class="chat-input"
-                            data-i18n-placeholder="chat_name_placeholder" placeholder="اسمك الكريم..." maxlength="60"
-                            autocomplete="given-name">
-                        <input type="text" id="chatContactInput" class="chat-input"
-                            data-i18n-placeholder="chat_contact_placeholder"
-                            placeholder="الهاتف أو البريد الإلكتروني..." maxlength="100" style="display:none;"
-                            autocomplete="email">
-                        <textarea id="chatMessageInput" class="chat-input chat-textarea"
-                            data-i18n-placeholder="chat_msg_placeholder" placeholder="اكتب رسالتك..." maxlength="500"
-                            rows="3" style="display:none;"></textarea>
-                        <div class="chat-send-row">
-                            <button class="chat-send-btn" id="chatSendNameBtn" data-i18n="chat_next">
-                                التالي <i class="fa-solid fa-arrow-left"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Channel Picker (hidden by default) -->
-                <div class="chat-channel-state" id="chatChannelState" style="display:none;">
-                    <div class="chat-messages" id="chatChannelMessages"></div>
-                    <div class="chat-channel-options">
-                        <button class="chat-channel-btn whatsapp" id="chatSendWA">
-                            <i class="fa-brands fa-whatsapp"></i>
-                            <span data-i18n="chat_via_wa">أرسل عبر WhatsApp</span>
-                        </button>
-                        <button class="chat-channel-btn email" id="chatSendEmail">
-                            <i class="fa-solid fa-envelope"></i>
-                            <span data-i18n="chat_via_email">أرسل عبر البريد</span>
-                        </button>
-                    </div>
-                </div>
+            <div class="as-chat" id="asChat">
+                <div class="as-log" id="asLog" role="log" aria-live="polite" tabindex="0" data-i18n-aria="as_log" aria-label="Conversation"></div>
+                <div class="as-options" id="asOptions" role="group" data-i18n-aria="as_choices" aria-label="Choose an answer"></div>
+                <form class="as-composer" id="asComposer" novalidate hidden>
+                    <div class="hp-field" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+                    <p class="field-error" role="alert"></p>
+                    <input class="input" type="text" enterkeyhint="send" aria-label="">
+                    <textarea class="input" rows="1" aria-label="" hidden></textarea>
+                    <button type="submit" class="as-send" data-i18n-aria="as_send" aria-label="Send"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-send"/></svg></button>
+                </form>
             </div>
-
-            <!-- Footer -->
-            <div class="chat-panel-footer">
-                <i class="fa-solid fa-shield-halved"></i>
-                <span data-i18n="chat_footer_note">محادثة آمنة ومشفرة · DevNaji © 2026</span>
-            </div>
+            <!-- Only if the chat script cannot be loaded -->
+            <ul class="launcher-links" id="launcherLinks" hidden>
+                <li><a href="https://wa.me/905355255446" target="_blank" rel="noopener noreferrer" data-contact="whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="launcher_wa">WhatsApp</span></a></li>
+                <li><a href="mailto:hello@devnaji.com" data-contact="email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="launcher_email">Email</span></a></li>
+                <li><a href="#contact" data-launcher-close><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-i18n="launcher_form">Project form</span></a></li>
+            </ul>
         </div>
-    </div>
-    <!-- ===== END CHAT WIDGET ===== -->
-
-    <!-- Mobile Bottom Navigation (App-like) -->
-
-    <nav class="mobile-bottom-nav">
-        <a href="#home" class="bottom-nav-item active" data-section="home">
-            <i class="fa-solid fa-house"></i>
-            <span data-i18n="nav_home">الرئيسية</span>
-        </a>
-        <a href="#portfolio" class="bottom-nav-item" data-section="portfolio">
-            <i class="fa-solid fa-briefcase"></i>
-            <span data-i18n="nav_portfolio">أعمالي</span>
-        </a>
-        <a href="javascript:void(0)" class="bottom-nav-item center-chat-btn" id="mobChatNavBtn"
-            onclick="event.stopPropagation(); if(typeof window.toggleChat==='function'){window.toggleChat(event);}">
-            <div class="chat-circle">
-                <i class="fa-solid fa-comment-dots"></i>
-                <div class="badge"></div>
-            </div>
-            <span data-i18n="nav_chat">محادثة</span>
-        </a>
-        <a href="javascript:void(0)" class="bottom-nav-item" id="mobSocialBtn"
-            onclick="document.getElementById('socialActionSheet').classList.add('active')">
-            <i class="fa-solid fa-share-nodes"></i>
-            <span data-i18n="nav_socials">حساباتي</span>
-        </a>
-        <a href="#contact" class="bottom-nav-item" data-section="contact">
-            <i class="fa-solid fa-envelope"></i>
-            <span data-i18n="nav_contact">تواصل</span>
-        </a>
-    </nav>
-
-    <!-- Native App-like Social Action Sheet -->
-    <div class="social-action-sheet" id="socialActionSheet">
-        <div class="sheet-overlay" onclick="document.getElementById('socialActionSheet').classList.remove('active')">
-        </div>
-        <div class="sheet-content">
-            <div class="sheet-handle"></div>
-            <h3 data-i18n="hero_social_label"
-                style="text-align:center; margin-bottom:25px; font-size:1.2rem; color:#fff;">حساباتي</h3>
-            <div class="sheet-social-grid">
-                <a href="https://wa.me/905355255446" class="sheet-soc-btn wa" target="_blank"><i
-                        class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
-                <a href="https://x.com/dev_naji" class="sheet-soc-btn tw" target="_blank"><i
-                        class="fa-brands fa-x-twitter"></i><span>Twitter</span></a>
-                <a href="https://www.facebook.com/profile.php?id=100079937750350" class="sheet-soc-btn fb"
-                    target="_blank"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
-                <a href="https://www.instagram.com/dev.naji/" class="sheet-soc-btn ig" target="_blank"><i
-                        class="fa-brands fa-instagram"></i><span>Instagram</span></a>
-                <a href="https://www.linkedin.com/in/ahmed-al-ghanmi-31b21b3b9/" class="sheet-soc-btn li"
-                    target="_blank"><i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
-                <a href="https://github.com/Ahmed-AL-Ghanmi" class="sheet-soc-btn gh" target="_blank"><i
-                        class="fa-brands fa-github"></i><span>GitHub</span></a>
-            </div>
-        </div>
+        <button type="button" class="launcher-btn" id="launcherBtn" aria-expanded="false" aria-controls="launcherPanel">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+            <span class="launcher-label" data-i18n="launcher_btn">Chat with me</span>
+        </button>
+        <span class="launcher-tip" aria-hidden="true" data-i18n="launcher_tip">Send your request in a short chat</span>
     </div>
 
-    <!-- Project Case-Study Modal -->
-    <div id="projectDetailModal" class="project-modal-backdrop" aria-hidden="true">
-        <div class="project-modal-card glass-card">
-            <button type="button" id="closeProjectModalBtn" class="project-modal-close" aria-label="Close">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="project-modal-media">
-                <img id="projModalImg" src="images/logo.png" alt="Project preview" loading="lazy" decoding="async">
+    <!-- ============ Project details dialog ============ -->
+    <dialog class="modal modal--page" id="projectDialog" aria-labelledby="pdTitle">
+        <button type="button" class="icon-btn modal-close" data-close-dialog data-i18n-aria="dlg_close" aria-label="Close">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+        <div class="pd-hero">
+            <div class="pd-frame">
+                <div class="pd-bar" aria-hidden="true"><i></i><i></i><i></i><span id="pdHost" dir="ltr"></span></div>
+                <div class="modal-media"><img id="pdImg" src="images/logo.webp" alt="" width="800" height="500"></div>
             </div>
-            <div class="project-modal-body">
-                <div class="project-modal-meta en-font">
-                    <span id="projModalYear">2025</span>
-                    <span class="dot">•</span>
-                    <span id="projModalType">Web Platform</span>
-                </div>
-                <h3 id="projModalTitle" class="project-modal-title"></h3>
-                <p id="projModalDesc" class="project-modal-desc"></p>
-                <div class="project-modal-tech-wrap">
-                    <span class="project-modal-tech-label" data-i18n="proj_modal_tech">التقنيات المستخدمة</span>
-                    <div id="projModalTech" class="project-tech"></div>
-                </div>
-                <div class="project-modal-actions">
-                    <a id="projModalVisitBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic-item">
-                        <span data-i18n="proj_modal_visit">زيارة الموقع المباشر</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <div class="pd-intro">
+                <div class="project-meta" id="pdMeta"></div>
+                <h2 id="pdTitle" tabindex="-1"></h2>
+                <p id="pdDesc"></p>
+                <div class="modal-actions">
+                    <a class="btn btn-primary" id="pdVisit" href="#" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="dlg_visit">Visit the live site</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-external"/></svg>
                     </a>
-                    <button type="button" id="projModalSimilarBtn" class="btn btn-outline magnetic-item">
-                        <span data-i18n="proj_modal_similar">اطلب مشروع مشابه</span>
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
+                    <button type="button" class="btn btn-outline" id="pdSimilar"><span data-i18n="dlg_similar">Request a similar project</span></button>
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- Review Modal -->
-    <div id="reviewModal" style="display: none; opacity: 0; visibility: hidden; flex-direction: column; padding: 20px; position: fixed; inset: 0; z-index: 100000; background: rgba(2,2,5,0.85); backdrop-filter: blur(10px); align-items: center; justify-content: center; transition: opacity 0.3s, visibility 0.3s;">
-        <div class="glass-card" style="padding: 40px; max-width: 500px; width: 100%; position: relative;">
-            <button id="closeReviewBtn" style="position: absolute; top: 20px; left: 20px; background: transparent; border: none; color: white; font-size: 1.5rem; cursor: pointer; outline: none;"><i class="fa-solid fa-xmark"></i></button>
-            <h3 style="margin-bottom: 20px; font-size: 1.5rem; color: var(--text);" data-i18n="review_modal_title">أضف تقييمك</h3>
-            <form id="reviewForm">
-                <div class="form-group" style="margin-bottom: 15px; text-align: right;">
-                    <label style="display: block; margin-bottom: 5px; color: var(--text-muted);" data-i18n="review_modal_name">الاسم</label>
-                    <input type="text" id="reviewName" required style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none; font-family: inherit;">
-                </div>
-                <div class="form-group" style="margin-bottom: 15px; text-align: right;">
-                    <label style="display: block; margin-bottom: 5px; color: var(--text-muted);" data-i18n="review_modal_rating">التقييم</label>
-                    <div class="star-rating" id="reviewStars" role="group" aria-label="Star rating" style="display: flex; gap: 10px; font-size: 1.5rem; direction: rtl; justify-content: flex-start;">
-                        <button type="button" class="star-btn" data-rating="5" aria-label="5 stars" style="background:none;border:none;color:#555;font-size:1.5rem;cursor:pointer;padding:2px;"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-rating="4" aria-label="4 stars" style="background:none;border:none;color:#555;font-size:1.5rem;cursor:pointer;padding:2px;"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-rating="3" aria-label="3 stars" style="background:none;border:none;color:#555;font-size:1.5rem;cursor:pointer;padding:2px;"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-rating="2" aria-label="2 stars" style="background:none;border:none;color:#555;font-size:1.5rem;cursor:pointer;padding:2px;"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-rating="1" aria-label="1 star" style="background:none;border:none;color:#555;font-size:1.5rem;cursor:pointer;padding:2px;"><i class="fa-solid fa-star"></i></button>
-                    </div>
-                    <input type="hidden" id="reviewRating" value="0" required>
-                </div>
-                <div class="form-group" style="margin-bottom: 25px; text-align: right;">
-                    <label style="display: block; margin-bottom: 5px; color: var(--text-muted);" data-i18n="review_modal_comment">التعليق</label>
-                    <textarea id="reviewComment" rows="4" required style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none; resize: none; font-family: inherit;"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" id="submitReviewBtn" data-i18n="review_modal_submit">إرسال التقييم للرفع</button>
-            </form>
+        <div class="pd-body">
+            <dl class="pd-facts" id="pdFacts"></dl>
+            <div class="pd-cols">
+                <section class="pd-block" id="pdProblemWrap" hidden><span class="why-chip" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span><h3 data-i18n="dlg_problem">The problem it solves</h3><p id="pdProblem"></p></section>
+                <section class="pd-block" id="pdFeaturesWrap" hidden><span class="why-chip" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span><h3 data-i18n="dlg_features">Main features</h3><ul class="pd-features" id="pdFeatures"></ul></section>
+                <section class="pd-block pd-block--wide" id="pdTechWrap"><span class="why-chip" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span><h3 data-i18n="dlg_tech">Technologies</h3><ul class="skill-list pd-tech" id="pdTech"></ul></section>
+            </div>
+            <nav class="pd-nav" id="pdNav" data-i18n-aria="pd_nav" aria-label="Other projects">
+                <button type="button" id="pdPrev"><svg class="icon icon--back" aria-hidden="true"><use href="#i-arrow"/></svg><span><small data-i18n="pd_prev">Previous project</small><strong></strong></span></button>
+                <button type="button" id="pdNext"><span><small data-i18n="pd_next">Next project</small><strong></strong></span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </nav>
         </div>
-    </div>
+    </dialog>
 
-    <!-- JS Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-    <script src="js/translations.js?v=37.0"></script>
-    <script src="projects.js?v=37.0"></script>
-    <script src="js/script.js?v=37.0"></script>
-    <script src="js/chat.js?v=37.0"></script>
-    <script type="module" src="js/reviews.js?v=37.0"></script>
-    
-    <script type="module">
-        import { getProjects, getPublicSettings, sanitizeURL } from './js/api-client.js?v=37.0';
-        
-        // Fetch Live Projects from MySQL REST API
-        async function fetchLiveProjects() {
-            try {
-                const liveProjects = await getProjects();
-                if(liveProjects && liveProjects.length > 0) {
-                    const localProjects = (window.portfolioProjects || []);
-                    const mergedProjects = [...liveProjects];
+    <!-- ============ Review dialog ============ -->
+    <dialog class="modal modal--sm" id="reviewDialog" aria-labelledby="rvTitle">
+        <form class="modal-body" id="reviewForm" novalidate>
+            <button type="button" class="icon-btn modal-close" data-close-dialog data-i18n-aria="dlg_close" aria-label="Close">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
+            <h2 id="rvTitle" data-i18n="review_dlg_title">Write a review</h2>
+            <div class="form-grid form-grid--single">
+                <div class="field">
+                    <label for="rv-name" data-i18n="review_name">Your name</label>
+                    <input class="input" id="rv-name" maxlength="100" autocomplete="name" aria-describedby="rve-name">
+                    <span class="field-error" id="rve-name"></span>
+                </div>
+                <fieldset class="field">
+                    <legend data-i18n="review_rating">Rating</legend>
+                    <div class="rating" id="rvRating"></div>
+                    <span class="field-error" id="rve-rating"></span>
+                </fieldset>
+                <div class="field">
+                    <label for="rv-comment" data-i18n="review_comment">Your review</label>
+                    <textarea class="input" id="rv-comment" maxlength="1000" aria-describedby="rve-comment"></textarea>
+                    <span class="field-error" id="rve-comment"></span>
+                </div>
+            </div>
+            <div class="form-foot">
+                <div class="form-status" id="reviewStatus" role="status" aria-live="polite"></div>
+                <button type="submit" class="btn btn-primary btn-block" id="reviewSubmit"><span data-i18n="review_submit">Send review</span></button>
+            </div>
+        </form>
+    </dialog>
 
-                    localProjects.forEach(localP => {
-                        const exists = mergedProjects.some(lp => 
-                            (lp.id && localP.id && String(lp.id) === String(localP.id)) ||
-                            (lp.title && localP.title && lp.title.trim() === localP.title.trim()) ||
-                            (lp.link && localP.link && lp.link !== '#' && lp.link === localP.link)
-                        );
-                        if (!exists) {
-                            mergedProjects.push(localP);
-                        }
-                    });
-
-                    const signature = (list) => list.map(p => `${(p.title || '').trim()}|${(p.link || '').trim()}|${(p.image || '').trim()}`).join('||');
-                    const changed = signature(mergedProjects) !== signature(localProjects);
-
-                    window.portfolioProjects = mergedProjects;
-                    if (changed && typeof window.loadProjects === 'function') {
-                        window.loadProjects();
-                    }
-                }
-            } catch(e) {
-                console.error("API Projects Error:", e);
-            }
-        }
-
-        // Apply Dynamic Site Settings from Admin CMS
-        async function applySiteSettings() {
-            try {
-                const s = await getPublicSettings();
-                if (!s || Object.keys(s).length === 0) return;
-                if (s.contact_email) {
-                    document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
-                        a.href = `mailto:${s.contact_email}`;
-                        if (a.textContent.includes('@')) {
-                            a.innerHTML = `<i class="fa-solid fa-envelope"></i>${s.contact_email}`;
-                        }
-                    });
-                }
-                if (s.whatsapp_number) {
-                    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
-                        a.href = `https://wa.me/${s.whatsapp_number.replace(/[^0-9]/g, '')}`;
-                    });
-                }
-                const socialMap = {
-                    github_url: 'a[title="GitHub"], a.gh',
-                    linkedin_url: 'a[title="LinkedIn"], a.li',
-                    twitter_url: 'a[title="Twitter"], a.tw',
-                    instagram_url: 'a[title="Instagram"], a.ig',
-                    facebook_url: 'a[title="Facebook"], a.fb',
-                };
-                Object.entries(socialMap).forEach(([key, sel]) => {
-                    if (s[key]) {
-                        document.querySelectorAll(sel).forEach(a => { a.href = sanitizeURL(s[key], '#'); });
-                    }
-                });
-                const bioStatus = document.querySelector('.bio-status');
-                const bioStatusText = bioStatus ? bioStatus.querySelector('[data-i18n]') : null;
-                if (bioStatus && bioStatusText) {
-                    bioStatus.classList.remove('bio-status--limited', 'bio-status--busy');
-                    let statusKey = 'hero_status';
-                    if (s.hero_available === 'false') {
-                        bioStatus.classList.add('bio-status--busy');
-                        statusKey = 'hero_status_busy';
-                    } else if (s.hero_available === 'limited') {
-                        bioStatus.classList.add('bio-status--limited');
-                        statusKey = 'hero_status_limited';
-                    }
-                    bioStatusText.setAttribute('data-i18n', statusKey);
-                    const lang = localStorage.getItem('selectedLang') || localStorage.getItem('devnaji_lang') || document.documentElement.lang || 'ar';
-                    const translated = window.translations?.[lang]?.[statusKey] || window.translations?.ar?.[statusKey];
-                    if (translated) bioStatusText.textContent = translated;
-                }
-            } catch {
-                // Keep static defaults if settings endpoint unavailable
-            }
-        }
-
-        // Fetch live projects & site settings immediately
-        fetchLiveProjects();
-        applySiteSettings();
-    </script>
-
+    <script src="js/translations.js?v=7.3" defer></script>
+    <script src="js/project-details.js?v=7.3" defer></script>
+    <script type="module" src="js/site.js?v=7.3"></script>
 </body>
 
 </html>

@@ -1,8 +1,10 @@
+const fs = require('fs/promises');
 const db = require('../database/pool');
 const { AppError } = require('../middleware/errorHandler');
 const { getClientIp } = require('../middleware/auth');
 const { cleanString, isValidUrlOrRelative, parseTechnologies } = require('../utils/validators');
 const { logAudit } = require('../utils/audit');
+const { detectImageFile } = require('../utils/imageType');
 
 function formatProject(row) {
     let technologies = [];
@@ -39,12 +41,18 @@ function formatProject(row) {
     };
 }
 
+/** Public view: without internal fields */
+function formatPublicProject(row) {
+    const { firebase_id, status, sort_order, createdAt, updatedAt, ...rest } = formatProject(row);
+    return rest;
+}
+
 exports.listPublic = async (req, res, next) => {
     try {
         const rows = await db.query(
             `SELECT * FROM projects WHERE status = 'published' ORDER BY sort_order ASC, created_at DESC`
         );
-        res.json({ success: true, data: rows.map(formatProject) });
+        res.json({ success: true, data: rows.map(formatPublicProject) });
     } catch (err) {
         next(err);
     }
@@ -66,10 +74,10 @@ exports.getById = async (req, res, next) => {
             return next(new AppError('Invalid project ID.', 400));
         }
         const rows = await db.query('SELECT * FROM projects WHERE id = ? LIMIT 1', [id]);
-        if (!rows[0] || (rows[0].status !== 'published' && !req.user)) {
+        if (!rows[0] || rows[0].status !== 'published') {
             return next(new AppError('Project not found.', 404));
         }
-        res.json({ success: true, data: formatProject(rows[0]) });
+        res.json({ success: true, data: formatPublicProject(rows[0]) });
     } catch (err) {
         next(err);
     }
@@ -201,6 +209,11 @@ exports.uploadImage = async (req, res, next) => {
     try {
         if (!req.file) {
             return next(new AppError('Please select an image file to upload.', 400));
+        }
+        // The declared type comes from the client: check the content, and drop the file if it is no image
+        if ((await detectImageFile(req.file.path)) !== req.file.mimetype) {
+            await fs.unlink(req.file.path).catch(() => {});
+            return next(new AppError('The file content is not a valid PNG, JPG, WEBP or GIF image.', 400));
         }
         const relativePath = `images/uploads/${req.file.filename}`;
         await logAudit({

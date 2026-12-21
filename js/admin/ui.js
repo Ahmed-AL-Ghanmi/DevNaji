@@ -1,5 +1,5 @@
 // Shared UI helpers: escaping, formatting, toasts, dialogs, forms, states, charts, exports.
-import { escapeHTML, sanitizeURL } from '../api-client.js?v=41.0';
+import { escapeHTML, sanitizeURL } from '../api-client.js?v=44.0';
 import { t, getLocale } from './i18n.js';
 
 export const esc = (v) => escapeHTML(v == null ? '' : String(v));
@@ -349,7 +349,7 @@ function shortNum(v) {
     if (v >= 1e3) return `${+(v / 1e3).toFixed(1)}k`;
     return String(Math.round(v * 100) / 100);
 }
-export const COLORS = { brand: '#06c4ce', success: '#22c55e', warning: '#f59e0b', danger: '#ef4444', info: '#3b82f6', violet: '#8b5cf6', muted: '#94a3b8' };
+export const COLORS = { brand: '#3b82f6', success: '#22c55e', warning: '#f59e0b', danger: '#ef4444', info: '#22c1d6', violet: '#8b5cf6', muted: '#94a3b8' };
 
 /** Wires checkbox selection for bulk actions in a list. Returns helpers. */
 export function selection(onChange) {

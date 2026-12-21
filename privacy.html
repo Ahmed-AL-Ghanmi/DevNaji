@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>سياسة الخصوصية | DevNaji — هندسة البرمجيات والحلول الرقمية</title>
     <meta name="description" content="سياسة الخصوصية وحماية البيانات لمنصة DevNaji لتطوير البرمجيات والحلول الرقمية (devnaji.com).">
     <link rel="canonical" href="https://devnaji.com/privacy.html">
@@ -11,273 +12,136 @@
     <link rel="alternate" hreflang="tr" href="https://devnaji.com/privacy.html?lang=tr">
     <link rel="alternate" hreflang="x-default" href="https://devnaji.com/privacy.html">
     <meta property="og:title" content="Privacy Policy | DevNaji">
-    <meta property="og:description" content="Official Privacy & Data Protection Policy — DevNaji Software Engineering & Digital Solutions (devnaji.com).">
+    <meta property="og:description" content="Official Privacy & Data Protection Policy — DevNaji Software Engineer, Web & Mobile Developer (devnaji.com).">
     <meta property="og:url" content="https://devnaji.com/privacy.html">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#020205">
+    <meta property="og:site_name" content="DevNaji">
+    <meta property="og:image" content="https://devnaji.com/images/og-devnaji.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#DCE7FA" media="(prefers-color-scheme: light)">
+    <script src="js/theme.js?v=7.3"></script>
     <link rel="icon" href="images/logo.png" type="image/png">
-    <link rel="stylesheet" href="css/style.css?v=37.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        * { cursor: auto !important; box-sizing: border-box; }
-        body.legal-body {
-            min-height: 100vh;
-            background: radial-gradient(circle at 82% 12%, rgba(6, 196, 206, 0.11) 0%, transparent 42%),
-                        radial-gradient(circle at 18% 26%, rgba(79, 172, 254, 0.1) 0%, transparent 45%),
-                        #020205;
-            color: #fff;
-            overflow-x: hidden;
-        }
-        .legal-home-icon-btn {
-            width: 34px; height: 34px; border-radius: 50%;
-            background: #121214; border: 1px solid rgba(255, 255, 255, 0.08);
-            color: var(--primary); display: inline-flex; align-items: center; justify-content: center;
-            font-size: 0.85rem; transition: 0.25s ease; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
-        }
-        .legal-home-icon-btn:hover { border-color: var(--primary); color: #fff; transform: translateY(-1px); }
-
-        .legal-main { max-width: 1040px; margin: 0 auto; padding: 112px 22px 72px; position: relative; z-index: 2; }
-        .legal-hero {
-            text-align: center; max-width: 780px; margin: 0 auto 40px;
-        }
-        .legal-pills {
-            display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
-        }
-        .legal-pill {
-            display: inline-flex; align-items: center; gap: 7px;
-            padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-            background: rgba(6, 196, 206, 0.1); border: 1px solid rgba(6, 196, 206, 0.28); color: var(--primary);
-        }
-        .legal-pill.muted {
-            background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); color: var(--text-muted);
-        }
-        .legal-hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); margin: 8px 0 16px; line-height: 1.2; }
-        .legal-hero h1 span {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
-        .legal-intro { color: var(--text-muted); font-size: 1.04rem; line-height: 1.8; }
-
-        .legal-tabs-bar {
-            display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 36px;
-        }
-        .legal-doc-tab {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 10px 20px; border-radius: 14px; font-weight: 700; font-size: 0.92rem;
-            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09);
-            color: var(--text-muted); transition: 0.25s ease;
-        }
-        .legal-doc-tab:hover { color: #fff; border-color: rgba(255, 255, 255, 0.22); }
-        .legal-doc-tab.active {
-            background: rgba(6, 196, 206, 0.13); border-color: rgba(6, 196, 206, 0.45);
-            color: #fff; box-shadow: 0 10px 28px -10px rgba(6, 196, 206, 0.45);
-        }
-        .legal-doc-tab.active i { color: var(--primary); }
-
-        .legal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-        .legal-card {
-            background: rgba(15, 16, 24, 0.62);
-            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 22px; padding: 26px;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-        .legal-card:hover { transform: translateY(-3px); border-color: rgba(6, 196, 206, 0.32); }
-        .legal-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-        .legal-num {
-            width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-            background: rgba(6, 196, 206, 0.12); border: 1px solid rgba(6, 196, 206, 0.28);
-            color: var(--primary); font-family: var(--font-en); font-weight: 800; font-size: 0.95rem;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .legal-card h2 { font-size: 1.15rem; color: #fff; margin: 0; letter-spacing: 0; line-height: 1.35; }
-        .legal-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin: 0; }
-
-        .legal-cta-box {
-            margin-top: 32px;
-            background: linear-gradient(135deg, rgba(6, 196, 206, 0.1), rgba(79, 172, 254, 0.06));
-            border: 1px solid rgba(6, 196, 206, 0.28);
-            border-radius: 24px; padding: 30px;
-            display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap;
-        }
-        .legal-cta-text { flex: 1; min-width: 250px; }
-        .legal-cta-text h3 { font-size: 1.25rem; margin: 0 0 6px; color: #fff; letter-spacing: 0; }
-        .legal-cta-text p { margin: 0; color: var(--text-muted); font-size: 0.94rem; line-height: 1.7; }
-        .legal-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-        .legal-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-            padding: 12px 20px; border-radius: 14px; font-weight: 700; font-size: 0.92rem; transition: 0.25s ease;
-        }
-        .legal-btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #020205;
-            box-shadow: 0 10px 24px -8px rgba(6, 196, 206, 0.55);
-        }
-        .legal-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
-        .legal-btn-wa {
-            background: rgba(37, 211, 102, 0.14); border: 1px solid rgba(37, 211, 102, 0.35); color: #4ade80;
-        }
-        .legal-btn-wa:hover { background: rgba(37, 211, 102, 0.22); transform: translateY(-2px); }
-
-        .legal-footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
-            padding: 24px 22px 34px; text-align: center; color: var(--text-muted); font-size: 0.86rem;
-        }
-        .legal-footer-links {
-            display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 10px;
-        }
-        .legal-footer-links a { color: var(--text-muted); }
-        .legal-footer-links a:hover { color: var(--primary); }
-
-        @media (max-width: 768px) {
-            .legal-grid { grid-template-columns: 1fr; }
-            .legal-main { padding: 88px 16px 54px; }
-            .legal-card { padding: 20px 18px; border-radius: 18px; }
-            .legal-cta-box { padding: 22px 18px; flex-direction: column; align-items: stretch; text-align: center; }
-            .legal-cta-actions { flex-direction: column; }
-            .legal-btn { width: 100%; }
-        }
-    </style>
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="stylesheet" href="css/site.css?v=7.3">
 </head>
-<body class="legal-body" data-legal-page="privacy">
-    <div class="noise-overlay"></div>
 
-    <!-- Same App Bar Header as Homepage -->
-    <header id="header">
-        <div class="header-container container">
-            <div class="logo">
-                <a href="index.html" class="text-logo en-font"><img src="images/logo.png" alt="DevNaji"></a>
-            </div>
+<body class="legal-page" data-legal-page="privacy">
+    <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.3A8.7 8.7 0 1 1 9.7 3.5a7 7 0 0 0 10.8 10.8z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65-4.8A8.5 8.5 0 1 1 7.9 19.4L3 21z"/><path d="M9 9.4c0 2.9 2.7 5.6 5.6 5.6l1.2-1.3-1.8-1-1 .8c-.9-.4-1.7-1.2-2.1-2.1l.8-1-1-1.8L9 9.4z"/></symbol>
+    </svg>
 
-            <nav class="nav-links">
-                <a href="index.html" class="nav-link" data-i18n="nav_back_home">العودة للرئيسية</a>
-                <a href="terms.html" class="nav-link" data-i18n="nav_terms">شروط الخدمة</a>
-                <a href="privacy.html" class="nav-link active" data-i18n="nav_privacy">سياسة الخصوصية</a>
-                <a href="index.html#contact" class="nav-link" data-i18n="nav_contact_cta">اطلب عرض سعر</a>
-            </nav>
-
+    <header class="site-header is-solid">
+        <div class="container header-inner">
+            <a class="brand" href="/" aria-label="DevNaji">
+                <picture><source srcset="images/logo.webp" type="image/webp"><img src="images/logo.png" alt="" width="44" height="28"></picture>
+            </a>
             <div class="header-actions">
-                <a href="index.html" class="legal-home-icon-btn" aria-label="Home" title="Home">
-                    <i class="fa-solid fa-house"></i>
-                </a>
-                <div class="lang-dropdown" id="langDropdown">
-                    <button type="button" class="lang-dropdown-active" id="langDropdownActive">
-                        <span id="activeLangText">AR</span> <i class="fa-solid fa-chevron-down"></i>
+                <button type="button" class="lang-btn theme-btn" data-theme-toggle aria-pressed="true" data-i18n-aria="theme_label" aria-label="Dark mode">
+                    <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                    <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+                <div class="lang">
+                    <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langList">
+                        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                        <span id="langCurrent">AR</span>
+                        <span class="visually-hidden" data-i18n="lang_label">اللغة</span>
                     </button>
-                    <div class="lang-dropdown-menu">
-                        <button type="button" class="lang-btn legal-lang-btn active" data-lang="ar">AR</button>
-                        <button type="button" class="lang-btn legal-lang-btn" data-lang="en">EN</button>
-                        <button type="button" class="lang-btn legal-lang-btn" data-lang="tr">TR</button>
-                    </div>
+                    <ul class="lang-list" id="langList" hidden>
+                        <li><button type="button" data-lang="ar" lang="ar">العربية <span class="lang-code">AR</span></button></li>
+                        <li><button type="button" data-lang="en" lang="en">English <span class="lang-code">EN</span></button></li>
+                        <li><button type="button" data-lang="tr" lang="tr">Türkçe <span class="lang-code">TR</span></button></li>
+                    </ul>
                 </div>
+                <a class="btn btn-primary btn-sm header-cta" href="/#contact" data-i18n="nav_contact_cta">اطلب عرض سعر</a>
             </div>
         </div>
     </header>
 
-    <main class="legal-main">
+    <main id="main">
         <div class="legal-hero">
-            <div class="legal-pills">
-                <span class="legal-pill"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="badge_legal">وثيقة قانونية رسمية</span></span>
-                <span class="legal-pill muted"><i class="fa-regular fa-calendar-check"></i> <span data-i18n="updated_label">آخر تحديث: ديسمبر 2026</span></span>
-                <span class="legal-pill muted"><i class="fa-solid fa-location-dot"></i> <span data-i18n="jurisdiction_label">إسطنبول، تركيا — DevNaji (أحمد الغانمي)</span></span>
+            <div class="container">
+                <div class="section-head"><span class="head-art" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+                    <a class="legal-home" href="/"><svg class="icon icon--back" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="nav_back_home">العودة للرئيسية</span></a>
+                    <h1 data-i18n="privacy_h1">سياسة <span>الخصوصية وحماية البيانات</span></h1>
+                    <p data-i18n="privacy_intro">نلتزم في DevNaji بأعلى معايير الأمان والشفافية في حماية بيانات زوارنا وعملائنا. توضح هذه السياسة ماهية البيانات التي نجمعها وكيفية تأمينها ومعالجتها.</p>
+                    <div class="legal-meta">
+                        <span data-i18n="updated_label">آخر تحديث: ديسمبر 2026</span>
+                        <span data-i18n="jurisdiction_label">إسطنبول، تركيا — DevNaji (أحمد الغانمي)</span>
+                    </div>
+                    <nav class="legal-tabs" data-i18n-aria="tabs_label" aria-label="الوثائق القانونية">
+                        <a href="terms.html" data-i18n="nav_terms">شروط الخدمة</a>
+                        <a href="privacy.html" aria-current="page" data-i18n="nav_privacy">سياسة الخصوصية</a>
+                    </nav>
+                </div>
             </div>
-            <span class="kicker en-font" data-i18n="privacy_kicker">[ PRIVACY POLICY ]</span>
-            <h1 data-i18n="privacy_h1">سياسة <span>الخصوصية وحماية البيانات</span></h1>
-            <p class="legal-intro" data-i18n="privacy_intro">نلتزم في DevNaji بأعلى معايير الأمان والشفافية في حماية بيانات زوارنا وعملائنا. توضح هذه السياسة ماهية البيانات التي نجمعها وكيفية تأمينها ومعالجتها.</p>
         </div>
-
-        <nav class="legal-tabs-bar" aria-label="Legal documents">
-            <a href="terms.html" class="legal-doc-tab">
-                <i class="fa-solid fa-file-contract"></i>
-                <span data-i18n="nav_terms">شروط الخدمة</span>
-            </a>
-            <a href="privacy.html" class="legal-doc-tab active">
-                <i class="fa-solid fa-user-shield"></i>
-                <span data-i18n="nav_privacy">سياسة الخصوصية</span>
-            </a>
-            <a href="index.html#contact" class="legal-doc-tab">
-                <i class="fa-solid fa-paper-plane"></i>
-                <span data-i18n="nav_contact_cta">اطلب عرض سعر</span>
-            </a>
-        </nav>
-
-        <section class="legal-grid" aria-label="Privacy sections">
-            <article class="legal-card">
-                <div class="legal-card-head">
-                    <span class="legal-num">01</span>
-                    <h2 data-i18n="privacy_s1_title">البيانات التي نجمعها</h2>
+        <div class="section">
+            <div class="container">
+                <div class="legal-body">
+                <article class="card legal-card">
+                    <h2><span class="num" aria-hidden="true">01</span><span data-i18n="privacy_s1_title">البيانات التي نجمعها</span></h2>
+                    <p data-i18n="privacy_s1_body">نجمع فقط البيانات التي تزودنا بها طوعاً عند تعبئة نموذج طلب عرض السعر، استخدام المحادثة التفاعلية، أو إرسال تقييم، وتشمل: الاسم، البريد الإلكتروني، رقم الهاتف/واتساب، اسم الشركة (اختياري)، وتفاصيل المشروع والميزانية التقديرية.</p>
+                </article>
+                <article class="card legal-card">
+                    <h2><span class="num" aria-hidden="true">02</span><span data-i18n="privacy_s2_title">أغراض استخدام البيانات ومعالجتها</span></h2>
+                    <p data-i18n="privacy_s2_body">تُستخدم بياناتك حصرياً لدراسة طلبك، إعداد عروض الأسعار الفنية والمالية، التواصل معك بشأن مشروعك، وإدارة علاقة العمل. لا نقوم ببيع أو تأجير أو مشاركة بياناتك الشخصية مع أي وسطاء إعلانات أو جهات تسويقية خارجية.</p>
+                </article>
+                <article class="card legal-card">
+                    <h2><span class="num" aria-hidden="true">03</span><span data-i18n="privacy_s3_title">أمان قواعد البيانات والجلسات وملفات الارتباط</span></h2>
+                    <p data-i18n="privacy_s3_body">تُحفظ البيانات في قواعد بيانات MySQL مؤمنة عبر اتصالات مشفرة (HTTPS/TLS) واستعلامات محمية ضد الحقن البرمجي. لا نستخدم ملفات تعريف ارتباط إعلانية لتتبع الزوار؛ وتقتصر الكوكيز الأمنية (HttpOnly, SameSite) وحماية CSRF على جلسات الإدارة المصرح لها وتفضيل اللغة المختارة.</p>
+                </article>
+                <article class="card legal-card">
+                    <h2><span class="num" aria-hidden="true">04</span><span data-i18n="privacy_s4_title">مدة الاحتفاظ بالبيانات والخدمات المساندة</span></h2>
+                    <p data-i18n="privacy_s4_body">نحتفظ بسجلات الاستفسارات والتعاقدات للمدة اللازمة لتقديم الخدمة والوفاء بالالتزامات المهنية والمحاسبية، ويمكن للعميل طلب أرشفتها أو حذفها في أي وقت متى انتفت الحاجة التعاقدية إليها.</p>
+                </article>
+                <article class="card legal-card">
+                    <h2><span class="num" aria-hidden="true">05</span><span data-i18n="privacy_s5_title">حقوقك القانونية (الوصول، التصحيح، والحذف)</span></h2>
+                    <p data-i18n="privacy_s5_body">تماشياً مع مبادئ حماية البيانات العالمية (GDPR / KVKK / PDPL)، يحق لك طلب الاطلاع على بياناتك المسجلة لدينا، تصحيحها، أو طلب حذف استفسارك أو تقييمك المنشور عبر مراسلتنا من نفس بريدك الإلكتروني.</p>
+                </article>
+                <article class="card legal-card">
+                    <h2><span class="num" aria-hidden="true">06</span><span data-i18n="privacy_s6_title">التواصل الرسمي وطلبات الخصوصية</span></h2>
+                    <p data-i18n="privacy_s6_body">لأي طلب يتعلق ببياناتك الشخصية أو استفسار حول ممارسات الأمان والخصوصية في DevNaji، يرجى مراسلتنا مباشرة عبر البريد الرسمي أو واتساب وسيتم الرد عليك خلال 24 ساعة عمل.</p>
+                </article>
+                <div class="card legal-cta">
+                    <div>
+                        <h2 data-i18n="cta_box_title">هل لديك استفسار حول مشروعك أو شروط التعاقد؟</h2>
+                        <p data-i18n="cta_box_sub">تواصل معنا مباشرة عبر البريد الرسمي أو واتساب للحصول على توضيح فوري وعرض سعر مفصل.</p>
+                    </div>
+                    <div class="legal-cta-actions">
+                        <a class="btn btn-primary" href="mailto:hello@devnaji.com" data-dynamic-email><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="cta_email_btn">مراسلة عبر البريد</span></a>
+                        <a class="btn btn-outline" href="https://wa.me/905355255446" data-dynamic-wa target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="cta_wa_btn">تواصل عبر واتساب</span></a>
+                    </div>
                 </div>
-                <p data-i18n="privacy_s1_body">نجمع فقط البيانات التي تزودنا بها طوعاً عند تعبئة نموذج طلب عرض السعر، استخدام المحادثة التفاعلية، أو إرسال تقييم، وتشمل: الاسم، البريد الإلكتروني، رقم الهاتف/واتساب، اسم الشركة (اختياري)، وتفاصيل المشروع والميزانية التقديرية.</p>
-            </article>
-
-            <article class="legal-card">
-                <div class="legal-card-head">
-                    <span class="legal-num">02</span>
-                    <h2 data-i18n="privacy_s2_title">أغراض استخدام البيانات ومعالجتها</h2>
                 </div>
-                <p data-i18n="privacy_s2_body">تُستخدم بياناتك حصرياً لدراسة طلبك، إعداد عروض الأسعار الفنية والمالية، التواصل معك بشأن مشروعك، وإدارة علاقة العمل. لا نقوم ببيع أو تأجير أو مشاركة بياناتك الشخصية مع أي وسطاء إعلانات أو جهات تسويقية خارجية.</p>
-            </article>
-
-            <article class="legal-card">
-                <div class="legal-card-head">
-                    <span class="legal-num">03</span>
-                    <h2 data-i18n="privacy_s3_title">أمان قواعد البيانات والجلسات وملفات الارتباط</h2>
-                </div>
-                <p data-i18n="privacy_s3_body">تُحفظ البيانات في قواعد بيانات MySQL مؤمنة عبر اتصالات مشفرة (HTTPS/TLS) واستعلامات محمية ضد الحقن البرمجي. لا نستخدم ملفات تعريف ارتباط إعلانية لتتبع الزوار؛ وتقتصر الكوكيز الأمنية (HttpOnly, SameSite) وحماية CSRF على جلسات الإدارة المصرح لها وتفضيل اللغة المختارة.</p>
-            </article>
-
-            <article class="legal-card">
-                <div class="legal-card-head">
-                    <span class="legal-num">04</span>
-                    <h2 data-i18n="privacy_s4_title">مدة الاحتفاظ بالبيانات والخدمات المساندة</h2>
-                </div>
-                <p data-i18n="privacy_s4_body">نحتفظ بسجلات الاستفسارات والتعاقدات للمدة اللازمة لتقديم الخدمة والوفاء بالالتزامات المهنية والمحاسبية، ويمكن للعميل طلب أرشفتها أو حذفها في أي وقت متى انتفت الحاجة التعاقدية إليها.</p>
-            </article>
-
-            <article class="legal-card">
-                <div class="legal-card-head">
-                    <span class="legal-num">05</span>
-                    <h2 data-i18n="privacy_s5_title">حقوقك القانونية (الوصول، التصحيح، والحذف)</h2>
-                </div>
-                <p data-i18n="privacy_s5_body">تماشياً مع مبادئ حماية البيانات العالمية (GDPR / KVKK / PDPL)، يحق لك طلب الاطلاع على بياناتك المسجلة لدينا، تصحيحها، أو طلب حذف استفسارك أو تقييمك المنشور عبر مراسلتنا من نفس بريدك الإلكتروني.</p>
-            </article>
-
-            <article class="legal-card">
-                <div class="legal-card-head">
-                    <span class="legal-num">06</span>
-                    <h2 data-i18n="privacy_s6_title">التواصل الرسمي وطلبات الخصوصية</h2>
-                </div>
-                <p data-i18n="privacy_s6_body">لأي طلب يتعلق ببياناتك الشخصية أو استفسار حول ممارسات الأمان والخصوصية في DevNaji، يرجى مراسلتنا مباشرة عبر البريد الرسمي أو واتساب وسيتم الرد عليك خلال 24 ساعة عمل.</p>
-            </article>
-        </section>
-
-        <div class="legal-cta-box">
-            <div class="legal-cta-text">
-                <h3 data-i18n="cta_box_title">هل لديك استفسار حول مشروعك أو شروط التعاقد؟</h3>
-                <p data-i18n="cta_box_sub">تواصل معنا مباشرة عبر البريد الرسمي أو واتساب للحصول على توضيح فوري وعرض سعر مفصل.</p>
-            </div>
-            <div class="legal-cta-actions">
-                <a href="mailto:hello@devnaji.com" data-dynamic-email class="legal-btn legal-btn-primary">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span data-i18n="cta_email_btn">مراسلة عبر البريد</span>
-                </a>
-                <a href="https://wa.me/905355255446" data-dynamic-wa target="_blank" rel="noopener noreferrer" class="legal-btn legal-btn-wa">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span data-i18n="cta_wa_btn">تواصل عبر واتساب</span>
-                </a>
             </div>
         </div>
     </main>
 
-    <footer class="legal-footer">
-        <p>&copy; 2026 <span data-i18n="footer_rights">جميع الحقوق محفوظة لأحمد الغانمي — DevNaji</span></p>
-        <div class="legal-footer-links">
-            <a href="index.html" data-i18n="nav_back_home">العودة للرئيسية</a>
-            <a href="terms.html" data-i18n="nav_terms">شروط الخدمة</a>
-            <a href="privacy.html" data-i18n="nav_privacy">سياسة الخصوصية</a>
-            <a href="llms.txt" class="en-font">llms.txt</a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© <span id="year">2026</span> <span data-i18n="footer_rights">جميع الحقوق محفوظة لأحمد الغانمي — DevNaji</span></p>
+                <ul>
+                    <li><a href="/" data-i18n="nav_back_home">العودة للرئيسية</a></li>
+                    <li><a href="privacy.html" data-i18n="nav_privacy">سياسة الخصوصية</a></li>
+                    <li><a href="terms.html" data-i18n="nav_terms">شروط الخدمة</a></li>
+                </ul>
+            </div>
         </div>
     </footer>
 
-    <script src="js/legal.js?v=37.0"></script>
+    <script src="js/legal.js?v=7.3"></script>
 </body>
+
 </html>

@@ -5,6 +5,10 @@
 (function () {
     const LEGAL_I18N = {
         ar: {
+            skip: 'تخطَّ إلى المحتوى',
+            lang_label: 'اللغة',
+            theme_label: 'الوضع الداكن',
+            tabs_label: 'الوثائق القانونية',
             brand_sub: 'هندسة البرمجيات والحلول الرقمية',
             nav_back_home: 'العودة للرئيسية',
             nav_terms: 'شروط الخدمة',
@@ -45,7 +49,7 @@
             privacy_h1: 'سياسة <span>الخصوصية وحماية البيانات</span>',
             privacy_intro: 'نلتزم في DevNaji بأعلى معايير الأمان والشفافية في حماية بيانات زوارنا وعملائنا. توضح هذه السياسة ماهية البيانات التي نجمعها وكيفية تأمينها ومعالجتها.',
             privacy_s1_title: 'البيانات التي نجمعها',
-            privacy_s1_body: 'نجمع فقط البيانات التي تزودنا بها طوعاً عند تعبئة نموذج طلب عرض السعر، استخدام المحادثة التفاعلية، أو إرسال تقييم، وتشمل: الاسم، البريد الإلكتروني، رقم الهاتف/واتساب، اسم الشركة (اختياري)، وتفاصيل المشروع والميزانية التقديرية.',
+            privacy_s1_body: 'نجمع فقط البيانات التي تزودنا بها طوعاً عند تعبئة نموذج طلب عرض السعر، نموذج الرسالة السريعة، أو إرسال تقييم، وتشمل: الاسم، البريد الإلكتروني، رقم الهاتف/واتساب، اسم الشركة (اختياري)، وتفاصيل المشروع والميزانية التقديرية.',
             privacy_s2_title: 'أغراض استخدام البيانات ومعالجتها',
             privacy_s2_body: 'تُستخدم بياناتك حصرياً لدراسة طلبك، إعداد عروض الأسعار الفنية والمالية، التواصل معك بشأن مشروعك، وإدارة علاقة العمل. لا نقوم ببيع أو تأجير أو مشاركة بياناتك الشخصية مع أي وسطاء إعلانات أو جهات تسويقية خارجية.',
             privacy_s3_title: 'أمان قواعد البيانات والجلسات وملفات الارتباط',
@@ -58,7 +62,11 @@
             privacy_s6_body: 'لأي طلب يتعلق ببياناتك الشخصية أو استفسار حول ممارسات الأمان والخصوصية في DevNaji، يرجى مراسلتنا مباشرة عبر البريد الرسمي أو واتساب وسيتم الرد عليك خلال 24 ساعة عمل.'
         },
         en: {
-            brand_sub: 'Software Engineering & Digital Solutions',
+            skip: 'Skip to content',
+            lang_label: 'Language',
+            theme_label: 'Dark mode',
+            tabs_label: 'Legal documents',
+            brand_sub: 'Software Engineer, Web & Mobile Developer',
             nav_back_home: 'Back to Home',
             nav_terms: 'Terms of Service',
             nav_privacy: 'Privacy Policy',
@@ -73,7 +81,7 @@
             cta_wa_btn: 'Chat on WhatsApp',
 
             // Terms of Service
-            terms_meta_title: 'Terms of Service | DevNaji — Software Engineering & Digital Solutions',
+            terms_meta_title: 'Terms of Service | DevNaji — Software Engineer, Web & Mobile Developer',
             terms_meta_desc: 'Terms of Service governing platform access and software engineering engagements with DevNaji (devnaji.com).',
             terms_kicker: '[ TERMS OF SERVICE ]',
             terms_h1: 'Terms of <span>Service & Engagement</span>',
@@ -92,13 +100,13 @@
             terms_s6_body: 'We provide post-launch warranty coverage for defects within the agreed scope, alongside optional ongoing maintenance and SLA support plans. For contractual inquiries, contact us through the official channels below.',
 
             // Privacy Policy
-            privacy_meta_title: 'Privacy Policy | DevNaji — Software Engineering & Digital Solutions',
-            privacy_meta_desc: 'Privacy Policy and data protection practices for DevNaji Software Engineering & Digital Solutions (devnaji.com).',
+            privacy_meta_title: 'Privacy Policy | DevNaji — Software Engineer, Web & Mobile Developer',
+            privacy_meta_desc: 'Privacy Policy and data protection practices for DevNaji Software Engineer, Web & Mobile Developer (devnaji.com).',
             privacy_kicker: '[ PRIVACY POLICY ]',
             privacy_h1: 'Privacy <span>& Data Protection Policy</span>',
             privacy_intro: 'At DevNaji, security and privacy are engineered into every layer of our platform. This policy explains what data we collect, how it is protected, and your rights.',
             privacy_s1_title: 'Information We Collect',
-            privacy_s1_body: 'We collect only the information you voluntarily submit through our quotation request form, interactive chat widget, or client review form: your name, email address, phone/WhatsApp number, optional company name, and project specifications.',
+            privacy_s1_body: 'We collect only the information you voluntarily submit through our quotation request form, quick message form, or client review form: your name, email address, phone/WhatsApp number, optional company name, and project specifications.',
             privacy_s2_title: 'How We Use & Process Your Data',
             privacy_s2_body: 'Submitted details are used strictly to evaluate project requirements, prepare technical quotations, communicate regarding your inquiry, and deliver contracted services. We never sell, rent, or trade personal data to advertisers or data brokers.',
             privacy_s3_title: 'Database Security, Sessions & Cookies',
@@ -111,7 +119,11 @@
             privacy_s6_body: 'To exercise your data rights or ask questions regarding our security practices, contact us directly via official email or WhatsApp below. We respond within 24 business hours.'
         },
         tr: {
-            brand_sub: 'Yazılım Mühendisliği ve Dijital Çözümler',
+            skip: 'İçeriğe geç',
+            lang_label: 'Dil',
+            theme_label: 'Koyu tema',
+            tabs_label: 'Yasal belgeler',
+            brand_sub: 'Yazılım Mühendisi, Web ve Mobil Geliştirici',
             nav_back_home: 'Ana Sayfaya Dön',
             nav_terms: 'Hizmet Şartları',
             nav_privacy: 'Gizlilik Politikası',
@@ -126,7 +138,7 @@
             cta_wa_btn: 'WhatsApp İletişim',
 
             // Terms of Service
-            terms_meta_title: 'Hizmet Şartları | DevNaji — Yazılım Mühendisliği ve Dijital Çözümler',
+            terms_meta_title: 'Hizmet Şartları | DevNaji — Yazılım Mühendisi, Web ve Mobil Geliştirici',
             terms_meta_desc: 'DevNaji (devnaji.com) platform kullanımı ve yazılım geliştirme hizmet sözleşmelerine ilişkin Hizmet Şartları.',
             terms_kicker: '[ HİZMET ŞARTLARI ]',
             terms_h1: 'Hizmet <span>ve Çalışma Şartları</span>',
@@ -145,13 +157,13 @@
             terms_s6_body: 'Yayın sonrasında mutabık kalınan kapsam dahilindeki teknik hatalara karşı garanti desteği ve isteğe bağlı sürekli bakım paketleri sunuyoruz. Sözleşme sorularınız için aşağıdaki resmi kanallardan bize ulaşabilirsiniz.',
 
             // Privacy Policy
-            privacy_meta_title: 'Gizlilik Politikası | DevNaji — Yazılım Mühendisliği ve Dijital Çözümler',
-            privacy_meta_desc: 'DevNaji Yazılım Mühendisliği ve Dijital Çözümler (devnaji.com) gizlilik ve kişisel verilerin korunması politikası.',
+            privacy_meta_title: 'Gizlilik Politikası | DevNaji — Yazılım Mühendisi, Web ve Mobil Geliştirici',
+            privacy_meta_desc: 'DevNaji Yazılım Mühendisi, Web ve Mobil Geliştirici (devnaji.com) gizlilik ve kişisel verilerin korunması politikası.',
             privacy_kicker: '[ GİZLİLİK POLİTİKASI ]',
             privacy_h1: 'Gizlilik <span>ve Veri Koruma Politikası</span>',
             privacy_intro: 'DevNaji olarak ziyaretçilerimizin ve müşterilerimizin veri güvenliğini en üst düzeyde tutuyoruz. Bu politika hangi verileri topladığımızı, nasıl koruduğumuzu ve yasal haklarınızı açıklar.',
             privacy_s1_title: 'Topladığımız Bilgiler',
-            privacy_s1_body: 'Yalnızca teklif talep formu, canlı sohbet asistanı veya müşteri değerlendirme formu aracılığıyla kendi isteğinizle paylaştığınız bilgileri (ad, e-posta, telefon/WhatsApp, isteğe bağlı şirket adı ve proje detayları) topluyoruz.',
+            privacy_s1_body: 'Yalnızca teklif talep formu, hızlı mesaj formu veya müşteri değerlendirme formu aracılığıyla kendi isteğinizle paylaştığınız bilgileri (ad, e-posta, telefon/WhatsApp, isteğe bağlı şirket adı ve proje detayları) topluyoruz.',
             privacy_s2_title: 'Verilerin Kullanım ve İşlenme Amaçları',
             privacy_s2_body: 'Paylaştığınız bilgiler yalnızca talebinizi analiz etmek, teknik teklif hazırlamak ve proje iletişimini yürütmek amacıyla kullanılır. Kişisel verileriniz hiçbir koşulda reklam ağlarına veya üçüncü taraf veri aracılarında satılmaz ve paylaşılmaz.',
             privacy_s3_title: 'Veritabanı Güvenliği, Oturumlar ve Çerezler',
@@ -179,13 +191,15 @@
         return 'en';
     }
 
-    function applyLegalLanguage(lang) {
+    function applyLegalLanguage(lang, remember = false) {
         const safeLang = LEGAL_I18N[lang] ? lang : 'ar';
         const dict = LEGAL_I18N[safeLang];
         const pageType = document.body.getAttribute('data-legal-page') || 'terms';
 
-        localStorage.setItem('selectedLang', safeLang);
-        localStorage.setItem('devnaji_lang', safeLang);
+        if (remember) { // only a choice the visitor made; otherwise the device language decides
+            localStorage.setItem('selectedLang', safeLang);
+            localStorage.setItem('devnaji_lang', safeLang);
+        }
 
         document.documentElement.lang = safeLang;
         document.documentElement.dir = safeLang === 'ar' ? 'rtl' : 'ltr';
@@ -206,19 +220,20 @@
             }
         });
 
-        const activeLangText = document.getElementById('activeLangText');
-        if (activeLangText) activeLangText.textContent = safeLang.toUpperCase();
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+            const value = dict[el.getAttribute('data-i18n-aria')];
+            if (value) el.setAttribute('aria-label', value);
+        });
 
-        document.querySelectorAll('.legal-lang-btn, .lang-btn').forEach((btn) => {
-            const active = btn.getAttribute('data-lang') === safeLang;
-            btn.classList.toggle('active', active);
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        document.getElementById('langCurrent').textContent = safeLang.toUpperCase();
+        document.querySelectorAll('[data-lang]').forEach((btn) => {
+            btn.setAttribute('aria-current', String(btn.getAttribute('data-lang') === safeLang));
         });
     }
 
     async function syncPublicContactSettings() {
         try {
-            const res = await fetch('/api/v1/settings/public', { headers: { Accept: 'application/json' } });
+            const res = await fetch('/api/v1/settings', { headers: { Accept: 'application/json' } });
             if (!res.ok) return;
             const json = await res.json();
             const s = json && json.data ? json.data : {};
@@ -241,38 +256,43 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-        const initialLang = detectInitialLang();
-        applyLegalLanguage(initialLang);
-
-        const langDropdown = document.getElementById('langDropdown');
-        const langDropdownActive = document.getElementById('langDropdownActive');
-        if (langDropdown && langDropdownActive) {
-            langDropdownActive.addEventListener('click', (e) => {
-                e.stopPropagation();
-                langDropdown.classList.toggle('open');
-            });
-            document.addEventListener('click', (e) => {
-                if (!langDropdown.contains(e.target)) {
-                    langDropdown.classList.remove('open');
-                }
-            });
-        }
-
-        document.querySelectorAll('.legal-lang-btn, .lang-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                applyLegalLanguage(btn.getAttribute('data-lang'));
-                if (langDropdown) langDropdown.classList.remove('open');
-            });
+    function initLanguageMenu() {
+        const btn = document.getElementById('langBtn');
+        const list = document.getElementById('langList');
+        const items = Array.from(list.querySelectorAll('button'));
+        const close = (focusBtn) => {
+            list.hidden = true;
+            btn.setAttribute('aria-expanded', 'false');
+            if (focusBtn) btn.focus();
+        };
+        btn.addEventListener('click', () => {
+            const open = list.hidden;
+            list.hidden = !open;
+            btn.setAttribute('aria-expanded', String(open));
+            if (open) (list.querySelector('[aria-current="true"]') || items[0]).focus();
         });
+        list.addEventListener('keydown', (e) => {
+            const i = items.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+            if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+            if (e.key === 'Escape') close(true);
+        });
+        document.addEventListener('click', (e) => {
+            if (!list.hidden && !e.target.closest('.lang')) close(false);
+        });
+        items.forEach((item) => item.addEventListener('click', () => {
+            const lang = item.getAttribute('data-lang');
+            applyLegalLanguage(lang, true);
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', url);
+            close(true);
+        }));
+    }
 
-        const headerEl = document.getElementById('header');
-        if (headerEl) {
-            window.addEventListener('scroll', () => {
-                headerEl.classList.toggle('scrolled', window.scrollY > 30);
-            }, { passive: true });
-        }
-
-        syncPublicContactSettings();
-    });
+    // The script sits at the end of <body>, so the page is ready to be translated before first paint
+    applyLegalLanguage(detectInitialLang());
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+    initLanguageMenu();
+    syncPublicContactSettings();
 })();

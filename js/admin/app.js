@@ -86,7 +86,7 @@ const media = window.matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(pref) {
     const dark = pref === 'dark' || (pref === 'system' && media.matches);
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a0d14' : '#ffffff');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b1120' : '#e9f0fc');
     try { localStorage.setItem('dn_admin_theme', pref); } catch { /* ignore */ }
 }
 media.addEventListener?.('change', () => applyTheme(state.prefs.theme || 'system'));
@@ -128,7 +128,7 @@ function renderShell() {
     shell.innerHTML = `
         <aside class="sidebar" id="sidebar" aria-label="${esc(t('app_name'))}">
             <div class="sidebar-head">
-                <a class="brand" href="#/dashboard"><span class="brand-mark"><i class="fa-solid fa-code"></i></span><span class="brand-text">Dev<b>Naji</b></span></a>
+                <a class="brand" href="#/dashboard"><span class="brand-mark"><img src="images/logo.webp" alt="" width="260" height="164"></span><span class="brand-text">Dev<b>Naji</b></span></a>
             </div>
             <div class="nav-search"><div class="input-icon"><i class="fa-solid fa-magnifying-glass"></i><input class="input" id="navFilter" type="search" placeholder="${esc(t('nav_search'))}" aria-label="${esc(t('nav_search'))}"></div></div>
             <nav class="nav" id="nav">${nav}</nav>

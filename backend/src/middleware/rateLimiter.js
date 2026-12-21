@@ -18,4 +18,16 @@ const loginLimiter = rateLimit({
     message: { success: false, error: 'Too many failed login attempts. Please wait 15 minutes.' },
 });
 
-module.exports = { apiLimiter, loginLimiter };
+// The limit above is per address; this one is per account, for guesses spread over many addresses.
+// It is high on purpose: a low one would let a stranger lock the owner out.
+const accountLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 50,
+    standardHeaders: false,
+    legacyHeaders: false,
+    skipSuccessfulRequests: true,
+    keyGenerator: req => `account:${typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase().slice(0, 190) : ''}`,
+    message: { success: false, error: 'Too many failed login attempts. Please wait 15 minutes.' },
+});
+
+module.exports = { apiLimiter, loginLimiter, accountLimiter };

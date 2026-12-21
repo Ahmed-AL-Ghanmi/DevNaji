@@ -1,7 +1,7 @@
 {
   "name": "devnaji-platform",
   "version": "1.0.0",
-  "description": "DevNaji Software Engineering & Digital Solutions — Public portfolio, services, reviews, and project quotation API.",
+  "description": "Portfolio of Ahmed Al-Ghanmi (DevNaji), software engineer: published projects, approved reviews and contact requests.",
   "homepage": "https://devnaji.com/",
   "endpoint": "https://devnaji.com/api/v1",
   "transport": {

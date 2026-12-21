@@ -93,6 +93,7 @@ const ar = {
     rep_month: 'الشهر', rep_net: 'الصافي', rep_pipeline: 'مسار الطلبات', rep_tasks: 'إنتاجية المهام', rep_generated: 'تاريخ التقرير',
     // settings
     s_sub: 'إعدادات الموقع، المظهر، اللغة، الإشعارات والأمان.', s_general: 'عام', s_website: 'الموقع', s_appearance: 'المظهر واللغة', s_notifications: 'الإشعارات', s_security: 'الأمان',
+    s_hero_text: 'نصوص بداية الموقع', s_hero_text_hint: 'تظهر في أول شاشة من موقعك. اترك الحقل فارغًا ليظهر النص الأصلي.', s_hero_tag: 'العبارة', s_hero_lead: 'النبذة', s_open_site: 'فتح الموقع',
     s_site_name: 'اسم الموقع / العلامة التجارية', s_hero: 'حالة التوفر للعمل', s_hero_true: 'متاح للمشاريع الجديدة', s_hero_limited: 'متاح لمشاريع مختارة', s_hero_false: 'مشغول حالياً',
     s_contact_email: 'البريد الظاهر في الموقع', s_notify_email: 'بريد استلام تنبيهات الطلبات', s_whatsapp: 'رقم الواتساب (بدون +)', s_social: 'روابط التواصل', s_stats: 'أرقام الصفحة الرئيسية',
     s_stat_satisfaction: 'نسبة رضا العملاء (%)', s_stat_projects: 'عدد المشاريع المنجزة', s_stat_experience: 'سنوات الخبرة', s_admin_only: 'تعديل إعدادات الموقع متاح للمدير فقط.',
@@ -187,6 +188,7 @@ const en = {
     rep_sub: 'Real monthly reports from dated ledger transactions and client requests.', rep_year: 'Year', rep_monthly: 'Monthly financial report', rep_untracked: '{n} older records have no dated transactions and are not in the monthly report.',
     rep_month: 'Month', rep_net: 'Net', rep_pipeline: 'Request pipeline', rep_tasks: 'Task productivity', rep_generated: 'Generated',
     s_sub: 'Website settings, appearance, language, notifications and security.', s_general: 'General', s_website: 'Website', s_appearance: 'Appearance & language', s_notifications: 'Notifications', s_security: 'Security',
+    s_hero_text: 'First view texts', s_hero_text_hint: 'Shown at the top of your website. Leave a field empty to show the original text.', s_hero_tag: 'Tagline', s_hero_lead: 'Introduction', s_open_site: 'Open website',
     s_site_name: 'Site / brand name', s_hero: 'Availability status', s_hero_true: 'Available for new projects', s_hero_limited: 'Available for selected projects', s_hero_false: 'Currently busy',
     s_contact_email: 'Public contact email', s_notify_email: 'Email for new-request alerts', s_whatsapp: 'WhatsApp number (no +)', s_social: 'Social links', s_stats: 'Homepage figures',
     s_stat_satisfaction: 'Client satisfaction (%)', s_stat_projects: 'Completed projects', s_stat_experience: 'Years of experience', s_admin_only: 'Only admins can change website settings.',
@@ -279,6 +281,7 @@ const tr = {
     rep_sub: 'Tarihli finans işlemlerinden ve müşteri taleplerinden gerçek aylık raporlar.', rep_year: 'Yıl', rep_monthly: 'Aylık finans raporu', rep_untracked: 'Tarihli işlemi olmayan {n} eski kayıt aylık raporda yer almıyor.',
     rep_month: 'Ay', rep_net: 'Net', rep_pipeline: 'Talep hattı', rep_tasks: 'Görev verimliliği', rep_generated: 'Oluşturulma',
     s_sub: 'Site ayarları, görünüm, dil, bildirimler ve güvenlik.', s_general: 'Genel', s_website: 'Site', s_appearance: 'Görünüm ve dil', s_notifications: 'Bildirimler', s_security: 'Güvenlik',
+    s_hero_text: 'İlk ekran metinleri', s_hero_text_hint: 'Sitenizin en üstünde görünür. Özgün metin için alanı boş bırakın.', s_hero_tag: 'Slogan', s_hero_lead: 'Tanıtım', s_open_site: 'Siteyi aç',
     s_site_name: 'Site / marka adı', s_hero: 'Uygunluk durumu', s_hero_true: 'Yeni projelere açık', s_hero_limited: 'Seçili projelere açık', s_hero_false: 'Şu an meşgul',
     s_contact_email: 'Sitede görünen e-posta', s_notify_email: 'Yeni talep uyarıları için e-posta', s_whatsapp: 'WhatsApp numarası (+ olmadan)', s_social: 'Sosyal bağlantılar', s_stats: 'Ana sayfa rakamları',
     s_stat_satisfaction: 'Müşteri memnuniyeti (%)', s_stat_projects: 'Tamamlanan projeler', s_stat_experience: 'Deneyim yılı', s_admin_only: 'Site ayarlarını yalnızca yöneticiler değiştirebilir.',

@@ -19,6 +19,9 @@ const ALLOWED_KEYS = [
     'stat_projects',
     'stat_experience',
     'admin_scratchpad',
+    // Words of the first view, one per language; an empty one shows the text written in js/translations.js
+    'hero_tag_ar', 'hero_tag_en', 'hero_tag_tr',
+    'hero_lead_ar', 'hero_lead_en', 'hero_lead_tr',
 ];
 
 exports.getPublic = async (_req, res, next) => {

@@ -18,7 +18,8 @@ function isValidUrlOrRelative(url) {
 }
 
 function cleanString(val, maxLen = 500) {
-    if (val === null || val === undefined) return '';
+    // Objects and arrays are malformed input, not text (they would be stored as "[object Object]")
+    if (val === null || val === undefined || typeof val === 'object') return '';
     return String(val).trim().slice(0, maxLen);
 }
 

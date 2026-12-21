@@ -1,3 +1,4 @@
+const fs = require('fs');
 const mysql = require('mysql2/promise');
 const env = require('../config/env');
 
@@ -20,7 +21,9 @@ function getPool() {
             multipleStatements: false,
         };
         if (env.db.ssl) {
-            poolConfig.ssl = { rejectUnauthorized: false };
+            poolConfig.ssl = env.db.sslCa
+                ? { ca: fs.readFileSync(env.db.sslCa, 'utf8'), rejectUnauthorized: true }
+                : { rejectUnauthorized: false };
         }
         pool = mysql.createPool(poolConfig);
         // The driver reads/writes DATETIME as UTC ('Z'); make the server session agree, so NOW(),

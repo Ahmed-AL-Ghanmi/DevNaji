@@ -40,6 +40,20 @@ exports.createPublic = async (req, res, next) => {
             ? `[${metaParts.join(' | ')}]\n${rawMessage}`
             : rawMessage;
 
+        // A double click, a retried request or a resubmitted form must not create a second inquiry:
+        // the same email + message within 10 minutes returns the inquiry that already exists.
+        const duplicate = await db.query(
+            `SELECT id FROM inquiries WHERE email = ? AND message = ?
+             AND created_at >= (UTC_TIMESTAMP() - INTERVAL 10 MINUTE) ORDER BY id DESC LIMIT 1`,
+            [email, message]
+        );
+        if (duplicate[0]) {
+            return res.status(200).json({
+                success: true,
+                data: { id: duplicate[0].id, status: 'new', duplicate: true },
+            });
+        }
+
         const result = await db.query(
             `INSERT INTO inquiries (name, email, phone, company, service, budget, message, status, source)
              VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?)`,

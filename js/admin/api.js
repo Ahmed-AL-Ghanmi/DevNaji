@@ -1,5 +1,5 @@
 // Thin admin API layer on top of the shared, CSRF-aware request helper.
-import { apiRequest, uploadProjectImage, logoutAdmin, resetPassword, observeAuth } from '../api-client.js?v=41.0';
+import { apiRequest, uploadProjectImage, logoutAdmin, resetPassword, observeAuth } from '../api-client.js?v=44.0';
 
 const enc = encodeURIComponent;
 const json = (method, body) => ({ method, body: JSON.stringify(body ?? {}) });

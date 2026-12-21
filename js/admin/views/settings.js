@@ -34,19 +34,21 @@ export default {
             body.innerHTML = `<form class="stack" id="siteForm" novalidate>
                 ${ro ? `<div class="bulkbar"><i class="fa-solid fa-lock"></i> ${esc(t('s_admin_only'))}</div>` : ''}
                 <section class="card"><div class="card-head"><h3><i class="fa-solid fa-globe"></i>${esc(t('s_general'))}</h3></div><div class="card-body form-grid">
-                    ${field({ name: 'site_name', label: t('s_site_name'), value: s.site_name || 'DevNaji', required: true, attrs: `maxlength="100" ${dis}` })}
                     ${field({ name: 'hero_available', label: t('s_hero'), type: 'select', value: s.hero_available || 'true', options: [['true', t('s_hero_true')], ['limited', t('s_hero_limited')], ['false', t('s_hero_false')]], attrs: dis })}
                     ${field({ name: 'contact_email', label: t('s_contact_email'), type: 'email', value: s.contact_email || '', attrs: `dir="ltr" ${dis}` })}
                     ${field({ name: 'notify_email', label: t('s_notify_email'), type: 'email', value: s.notify_email || '', attrs: `dir="ltr" ${dis}` })}
                     ${field({ name: 'whatsapp_number', label: t('s_whatsapp'), value: s.whatsapp_number || '', attrs: `dir="ltr" inputmode="numeric" pattern="[0-9]*" maxlength="20" ${dis}` })}
+                </div></section>
+                <section class="card"><div class="card-head"><h3><i class="fa-solid fa-pen-nib"></i>${esc(t('s_hero_text'))}</h3><a class="btn btn-sm btn-ghost" href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${esc(t('s_open_site'))}</a></div><div class="card-body form-grid">
+                    <p class="t-sub" style="grid-column:1/-1;margin:0">${esc(t('s_hero_text_hint'))}</p>
+                    ${LANGS.map(l => field({ name: `hero_tag_${l.code}`, label: `${t('s_hero_tag')} (${l.label})`, value: s[`hero_tag_${l.code}`] || '', attrs: `dir="auto" maxlength="120" ${dis}` })).join('')}
+                    ${LANGS.map(l => field({ name: `hero_lead_${l.code}`, label: `${t('s_hero_lead')} (${l.label})`, type: 'textarea', value: s[`hero_lead_${l.code}`] || '', attrs: `dir="auto" maxlength="400" ${dis}` })).join('')}
                 </div></section>
                 <section class="card"><div class="card-head"><h3><i class="fa-solid fa-share-nodes"></i>${esc(t('s_social'))}</h3></div><div class="card-body form-grid">
                     ${[['github_url', 'fa-github', 'GitHub'], ['linkedin_url', 'fa-linkedin', 'LinkedIn'], ['twitter_url', 'fa-x-twitter', 'X / Twitter'], ['instagram_url', 'fa-instagram', 'Instagram'], ['facebook_url', 'fa-facebook', 'Facebook']]
                         .map(([k, , l]) => field({ name: k, label: l, type: 'url', value: s[k] || '', attrs: `dir="ltr" placeholder="https://" ${dis}` })).join('')}
                 </div></section>
                 <section class="card"><div class="card-head"><h3><i class="fa-solid fa-chart-simple"></i>${esc(t('s_stats'))}</h3></div><div class="card-body form-grid">
-                    ${field({ name: 'stat_satisfaction', label: t('s_stat_satisfaction'), type: 'number', value: s.stat_satisfaction || '98', attrs: `min="0" max="100" ${dis}` })}
-                    ${field({ name: 'stat_projects', label: t('s_stat_projects'), type: 'number', value: s.stat_projects || '10', attrs: `min="0" max="100000" ${dis}` })}
                     ${field({ name: 'stat_experience', label: t('s_stat_experience'), type: 'number', value: s.stat_experience || '5', attrs: `min="0" max="80" ${dis}` })}
                 </div></section>
                 ${ro ? '' : `<div><button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i>${esc(t('save'))}</button></div>`}
@@ -56,7 +58,7 @@ export default {
                 const f = e.currentTarget;
                 if (!validateForm(f)) return;
                 const v = formValues(f);
-                ['stat_satisfaction', 'stat_projects', 'stat_experience'].forEach(k => { v[k] = v[k] == null ? '' : String(v[k]); });
+                v.stat_experience = v.stat_experience == null ? '' : String(v.stat_experience);
                 await withBusy(f.querySelector('[type=submit]'), () => api.saveSettings(v), { success: t('saved') }).catch(() => {});
             });
         }
