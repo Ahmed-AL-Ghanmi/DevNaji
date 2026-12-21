@@ -675,7 +675,7 @@ main :is(h1, h2):focus { outline: 0; }
 .road-d { grid-area: 2 / 2; color: var(--muted); font-size: .86rem; line-height: 20px; text-wrap: balance; }
 .road li:nth-child(even) .road-pin { grid-area: 1 / 2 / 3 / 3; }
 .road li:nth-child(even) .road-t { grid-area: 1 / 1; text-align: end; } .road li:nth-child(even) .road-d { grid-area: 2 / 1; text-align: end; }
-@media (min-width: 900px) { .bento :is(.tile--road, .tile--why, .tile--cta) { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .bento :is(.tile--road, .tile--why, .tile--rev, .tile--cta) { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: no-preference) {
     .road.is-staged li > * { transition: opacity 520ms var(--ease), transform 620ms var(--ease); transition-delay: var(--wait, 0ms); }
     .road.is-staged li::before, .road.is-staged li::after { clip-path: inset(-2px); transition: clip-path 380ms calc(var(--wait, 0ms) + 260ms) ease-in; }
@@ -1132,15 +1132,32 @@ main :is(h1, h2):focus { outline: 0; }
 @media (min-width: 1000px) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
 
 /* ---------- Reviews ---------- */
-.reviews-grid { display: grid; gap: var(--s-4); }
+.rev-row { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rev-row[hidden], .rev-ctrl[hidden] { display: none; }
+.rev-row::-webkit-scrollbar { display: none; }
+.rev-row > * { min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.rev-row.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.rev-page { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+.is-paged .rev-page { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.review blockquote { max-height: 9.6em; overflow-y: auto; overflow-wrap: anywhere; scrollbar-width: thin; }
+.review figcaption { display: flex; align-items: center; gap: 12px; min-width: 0; overflow-wrap: anywhere; } .review figcaption span:last-child { min-width: 0; }
+.rev-mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; background: linear-gradient(135deg, #2563EB, #0E7490); color: #fff; font-weight: 700; }
+.feat-ctrl.rev-ctrl:not([hidden]) { display: flex; margin-block-start: var(--s-4); } .rev-ctrl .feat-marks:has(i:nth-child(13)) { gap: 2px; }
+#reviewsCtrl { max-width: 460px; margin-inline: auto; } /* in the middle: the chat button floats in the corner */
+.review .is-long { padding-block-end: 1.4em; -webkit-mask-image: linear-gradient(#000 calc(100% - 1.7em), transparent); mask-image: linear-gradient(#000 calc(100% - 1.7em), transparent); }
+.tile--rev .is-long { padding: 0; -webkit-mask-image: none; mask-image: none; }
+.tile--rev .rev-ctrl:not([hidden]) { margin-block-start: 0; }
+.tile--rev .review { padding: clamp(18px, 3vw, 30px); border: 0; box-shadow: none; background: linear-gradient(rgb(96 165 250 / .06) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, rgb(96 165 250 / .06) 1px, transparent 1px) 0 0 / 24px 100%, radial-gradient(70% 120% at 50% 0%, rgb(37 99 235 / .2), transparent 75%), rgb(var(--tint) / .05); }
+.tile--rev blockquote { max-height: none; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.7; }
 .review { margin: 0; padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-4); }
 .stars { display: flex; gap: 2px; color: var(--accent-hi); }
 .stars .icon { width: 18px; height: 18px; }
 .review blockquote { margin: 0; font-size: 1.05rem; }
 .review figcaption { margin-block-start: auto; font-weight: 600; }
 .reviews-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); margin-block-start: var(--s-5); color: var(--muted); font-size: .95rem; }
-@media (min-width: 700px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) { .rev-page { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .rev-page { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@supports (corner-shape: bevel) { .rev-mark { corner-shape: bevel; border-radius: 2px 10px 2px 10px; } }
 
 /* ---------- FAQ ---------- */
 .faq-list { max-width: 840px; margin-inline: auto; display: grid; gap: var(--s-3); interpolate-size: allow-keywords; }

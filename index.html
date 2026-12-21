@@ -45,10 +45,10 @@
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#DCE7FA" media="(prefers-color-scheme: light)">
-    <script src="js/theme.js?v=7.3" data-loader></script>
+    <script src="js/theme.js?v=7.5" data-loader></script>
 
     <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
-    <link rel="stylesheet" href="css/site.css?v=7.3">
+    <link rel="stylesheet" href="css/site.css?v=7.5">
 
     <script type="application/ld+json">
     {
@@ -445,6 +445,11 @@
                             <span class="why-core" aria-hidden="true"><img src="images/logo.webp" alt="" width="260" height="164" loading="lazy" decoding="async"></span>
                         </div>
                     </article>
+                    <article class="tile tile--wide tile--rev" id="homeReviews" data-reveal hidden>
+                        <h3><a href="#reviews"><span data-i18n="reviews_title">What people say about my work</span><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3>
+                        <div class="rev-row" id="homeReviewsRow"></div>
+                        <div class="feat-ctrl rev-ctrl" id="homeReviewsCtrl" hidden><span class="feat-marks" id="homeReviewsMarks" aria-hidden="true"></span><button class="feat-pause" id="homeReviewsPause" type="button" data-i18n-aria="rev_pause" aria-label="Pause the moving reviews"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button></div>
+                    </article>
                     <article class="tile tile--wide tile--cta" data-reveal>
                         <h3 data-i18n="contact_title">Have an idea worth building?</h3>
                         <div class="tile-actions">
@@ -692,7 +697,8 @@
                     <p class="eyebrow" data-i18n="reviews_eyebrow">Reviews</p>
                     <h2 id="reviewsTitle" data-i18n="reviews_title">What people say about my work</h2>
                 </div>
-                <div class="reviews-grid" id="reviewsGrid"></div>
+                <div class="rev-row" id="reviewsGrid"></div>
+                <div class="feat-ctrl rev-ctrl" id="reviewsCtrl" hidden><button class="feat-pause" id="reviewsPrev" type="button" data-i18n-aria="rev_prev" aria-label="Previous reviews"><svg class="icon icon--back" aria-hidden="true"><use href="#i-arrow"/></svg></button><span class="feat-marks" id="reviewsMarks" aria-hidden="true"></span><button class="feat-pause" id="reviewsPause" type="button" data-i18n-aria="rev_pause" aria-label="Pause the moving reviews"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button><button class="feat-pause" id="reviewsNext" type="button" data-i18n-aria="rev_next" aria-label="Next reviews"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
                 <p class="state-box" id="reviewsEmpty" hidden data-i18n="reviews_empty">No reviews have been published yet. Have we worked together? I would value your feedback.</p>
                 <div class="reviews-foot">
                     <span data-i18n="reviews_note">Reviews appear here after they are approved.</span>
@@ -1025,9 +1031,9 @@
         </form>
     </dialog>
 
-    <script src="js/translations.js?v=7.3" defer></script>
-    <script src="js/project-details.js?v=7.3" defer></script>
-    <script type="module" src="js/site.js?v=7.3"></script>
+    <script src="js/translations.js?v=7.5" defer></script>
+    <script src="js/project-details.js?v=7.5" defer></script>
+    <script type="module" src="js/site.js?v=7.5"></script>
 </body>
 
 </html>

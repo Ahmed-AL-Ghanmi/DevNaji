@@ -719,8 +719,14 @@ function initRoadRunner() {
 // On phones one project stands in the middle and the next one follows by itself. A bar per project fills up
 // until then. Touching or dragging the row holds it for a moment; the button stops it for good.
 function initFeatured() {
-    const STAY = 3600, TICK = 100;
-    const row = $('#featuredRow'), marks = $('#featuredMarks'), btn = $('#featuredPause');
+    initMovingRow({ row: $('#featuredRow'), marks: $('#featuredMarks'), btn: $('#featuredPause'), words: ['row_pause', 'row_play'] });
+    ['reviews', 'homeReviews'].forEach(id => initMovingRow({
+        row: $(id === 'reviews' ? '#reviewsGrid' : '#homeReviewsRow'), marks: $(`#${id}Marks`), btn: $(`#${id}Pause`), prev: $(`#${id}Prev`), next: $(`#${id}Next`),
+        ctrl: $(`#${id}Ctrl`), stay: id === 'reviews' ? 8000 : 5500, words: ['rev_pause', 'rev_play'], // longer: there is text to read
+    }));
+}
+function initMovingRow({ row, marks, btn, prev, next, ctrl, stay: STAY = 3600, words }) {
+    const TICK = 100;
     const sign = () => (document.documentElement.dir === 'rtl' ? -1 : 1);
     const room = () => row.scrollWidth - row.clientWidth;
     const step = () => { const c = row.children; return c.length > 1 ? Math.abs(c[1].offsetLeft - c[0].offsetLeft) : 0; };
@@ -734,22 +740,29 @@ function initFeatured() {
         [...cards].forEach((c, i) => c.classList.toggle('is-now', i === at));
         [...marks.children].forEach((m, i) => { m.className = i < at ? 'is-past' : i === at ? 'is-now' : ''; m.style.removeProperty('--fill'); });
     };
-    const rebuild = () => { now = -1; marks.replaceChildren(...[...row.children].map(() => h('i', {}))); mark(); };
-    const label = () => { btn.setAttribute('aria-label', t(stopped ? 'row_play' : 'row_pause')); $('use', btn).setAttribute('href', stopped ? '#i-play' : '#i-pause'); marks.classList.toggle('is-still', stopped); };
+    // Past the last one it fades back to the first instead of racing through all of them
+    const turn = by => {
+        const n = row.children.length, to = (now + by + n) % n;
+        if (!ctrl || Math.abs(to - now) < 2 || reduceMotion || !row.animate) return go(to, reduceMotion ? 'instant' : 'smooth');
+        row.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).onfinish = () => { go(to, 'instant'); row.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320 }); };
+    };
+    const rebuild = () => { if (ctrl) ctrl.hidden = row.children.length < 2; now = -1; marks.replaceChildren(...[...row.children].map(() => h('i', {}))); mark(); };
+    const label = () => { btn.setAttribute('aria-label', t(words[stopped ? 1 : 0])); $('use', btn).setAttribute('href', stopped ? '#i-play' : '#i-pause'); marks.classList.toggle('is-still', stopped); };
     row.addEventListener('scroll', mark, { passive: true });
     new MutationObserver(() => { rebuild(); label(); }).observe(row, { childList: true });
     window.addEventListener('resize', mark);
     btn.addEventListener('click', () => { stopped = !stopped; restUntil = 0; label(); });
+    [[prev, -1], [next, 1]].forEach(([b, by]) => b?.addEventListener('click', () => { rest(4000); spent = 0; turn(by); }));
     // A finger or the mouse takes over at once, also in the middle of a move
     ['pointerdown', 'touchstart'].forEach(n => row.addEventListener(n, () => { rest(4000); row.scrollTo({ left: row.scrollLeft, behavior: 'instant' }); }, { passive: true }));
     ['touchmove', 'wheel', 'keydown'].forEach(n => row.addEventListener(n, () => rest(4000), { passive: true }));
     if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.5 }).observe(row);
+        new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.4 }).observe(row);
         setInterval(() => {
             if (stopped || !onScreen || document.hidden || drag || performance.now() < restUntil || room() < 8 || $('dialog[open]') || row.querySelector(':focus-visible')) return;
             spent += TICK;
             marks.children[now]?.style.setProperty('--fill', Math.min(1, spent / STAY));
-            if (spent >= STAY) { spent = 0; go(now + 1 < row.children.length ? now + 1 : 0); }
+            if (spent >= STAY) { spent = 0; turn(1); }
         }, TICK);
     }
     rebuild();
@@ -1314,7 +1327,7 @@ function initLauncher() {
     const startAssistant = async () => {
         if (state.assistant) { state.assistant.focus(); return; }
         try {
-            const { createAssistant } = await import('./assistant.js?v=7.3');
+            const { createAssistant } = await import('./assistant.js?v=7.5');
             if (state.assistant) return;
             const whatsappUrl = text => `https://wa.me/${waNumber()}?text=${encodeURIComponent(text)}`;
             state.assistant = createAssistant({
@@ -1361,23 +1374,34 @@ async function loadReviews() {
     try { state.reviews = (await getJSON('/reviews')) || []; } catch { state.reviews = []; }
     renderReviews();
 }
+const revWide = window.matchMedia('(min-width: 1100px)'), revMid = window.matchMedia('(min-width: 700px)');
+function reviewCard(r) {
+    const rating = Math.max(0, Math.min(5, parseInt(r.rating, 10) || 0));
+    const comment = r[`comment_${state.lang}`] || r.comment || '';
+    const name = (r[`name_${state.lang}`] || r.name || '').trim();
+    return h('figure', { class: 'card review' },
+        h('div', { class: 'stars', role: 'img', 'aria-label': t('star_n', { n: rating }) },
+            Array.from({ length: rating }, () => icon('star', 'icon--fill'))),
+        h('blockquote', { dir: 'auto', class: comment.length > 150 ? 'is-long' : '' }, h('p', { text: comment })),
+        h('figcaption', {}, h('span', { class: 'rev-mark', 'aria-hidden': 'true', text: ([...name][0] || '').toUpperCase() }), h('span', { dir: 'auto', text: name })));
+}
+// Homepage: one card at a time. Reviews page: two rows, six cards on a desktop, four on a tablet, two on a phone.
+// More than that becomes further pages that move sideways.
 function renderReviews() {
     const grid = $('#reviewsGrid');
     if (!grid) return;
-    const list = state.reviews.slice(0, 6);
+    const list = state.reviews;
+    const size = revWide.matches ? 6 : revMid.matches ? 4 : 2;
     $('#reviewsEmpty').hidden = list.length > 0;
     grid.hidden = !list.length;
-    grid.replaceChildren(...list.map(r => {
-        const rating = Math.max(0, Math.min(5, parseInt(r.rating, 10) || 0));
-        const comment = r[`comment_${state.lang}`] || r.comment || '';
-        const name = r[`name_${state.lang}`] || r.name || '';
-        return h('figure', { class: 'card review' },
-            h('div', { class: 'stars', role: 'img', 'aria-label': t('star_n', { n: rating }) },
-                Array.from({ length: rating }, () => icon('star', 'icon--fill'))),
-            h('blockquote', { dir: 'auto' }, h('p', { text: comment })),
-            h('figcaption', { dir: 'auto', text: name }));
-    }));
+    const pages = [];
+    for (let i = 0; i < list.length; i += size) pages.push(h('div', { class: 'rev-page' }, list.slice(i, i + size).map(reviewCard)));
+    grid.classList.toggle('is-paged', pages.length > 1);
+    grid.replaceChildren(...pages);
+    $('#homeReviews').hidden = !list.length;
+    $('#homeReviewsRow').replaceChildren(...list.map(reviewCard));
 }
+[revWide, revMid].forEach(m => m.addEventListener('change', renderReviews));
 let ratingValue = 0;
 function renderRating() {
     const wrap = $('#rvRating');
