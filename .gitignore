@@ -1,8 +1,26 @@
+# Dependencies & Environment
 node_modules/
 backend/node_modules/
-backend/.env
 .env
+.env.*
+backend/.env
+backend/.env.*
+
+# Documentation, Screenshots & Explanations (local only — do not deploy)
+docs/
+README.md
+backend/README.md
+css/fonts/*.txt
+
+# Tests & Offline Dev/Migration Scripts (local only — not needed on Hostinger runtime)
+backend/tests/
+backend/scripts/
+backend/.gitignore
+backend/migration-report.json
+
+# Local Tooling, Backups & Packaging Artifacts
+.claude/
+backups/
 deploy_hostinger/
 deploy_hostinger.zip
 *.log
-backend/migration-report.json
