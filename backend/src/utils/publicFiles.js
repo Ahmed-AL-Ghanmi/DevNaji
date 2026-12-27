@@ -7,7 +7,7 @@ const path = require('path');
  * The check runs on the decoded, normalised path. Checking the raw URL is not enough: the static
  * file server decodes it afterwards, so "/%62ackend/…", "//backend/…" or "/./backend/…" would pass.
  */
-const PUBLIC_DIRS = new Set(['images', 'css', 'js', '.well-known']);
+const PUBLIC_DIRS = new Set(['images', 'css', 'js', 'cv', '.well-known']);
 // Pages and well-known root files (robots.txt, sitemap.xml, favicon.ico, search engine verification pages…)
 const PUBLIC_ROOT_FILE = /^[a-z0-9_-]+\.(html|txt|xml|ico|webmanifest)$/i;
 const PUBLIC_ROOT_NAMES = new Set(['index.md', 'projects.js']);

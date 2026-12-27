@@ -314,6 +314,8 @@ window.translations = {
         level_native: 'Native',
         level_mid: 'Intermediate',
         level_start: 'Beginner',
+        cv_btn: 'Download CV',
+        cv_choose: 'Choose CV language to download',
     },
 
     ar: {
@@ -628,6 +630,8 @@ window.translations = {
         level_native: 'اللغة الأم',
         level_mid: 'متوسط',
         level_start: 'مبتدئ',
+        cv_btn: 'تحميل السيرة الذاتية (CV)',
+        cv_choose: 'اختر لغة السيرة الذاتية للتحميل',
     },
 
     tr: {
@@ -942,5 +946,7 @@ window.translations = {
         level_native: 'Ana dil',
         level_mid: 'Orta',
         level_start: 'Başlangıç',
+        cv_btn: 'CV İndir',
+        cv_choose: 'İndirmek için CV dilini seçin',
     },
 };

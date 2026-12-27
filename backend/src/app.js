@@ -140,6 +140,17 @@ const revalidateStatic = {
     setHeaders: (res) => { res.setHeader('Cache-Control', 'no-cache, must-revalidate'); },
 };
 app.use('/images', express.static(path.join(publicRoot, 'images'), { dotfiles: 'deny', maxAge: '7d', etag: true }));
+app.use('/cv', express.static(path.join(publicRoot, 'cv'), {
+    dotfiles: 'deny',
+    maxAge: '1d',
+    etag: true,
+    setHeaders: (res, filePath) => {
+        if (filePath.toLowerCase().endsWith('.pdf')) {
+            res.setHeader('Content-Type', 'application/pdf');
+            res.setHeader('Content-Disposition', `attachment; filename="${path.basename(filePath)}"`);
+        }
+    },
+}));
 app.use(compressedStatic(publicRoot)); // CSS, JS and HTML; the handlers below take whatever is left
 app.use('/css', express.static(path.join(publicRoot, 'css'), revalidateStatic));
 app.use('/js', express.static(path.join(publicRoot, 'js'), revalidateStatic));

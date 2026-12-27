@@ -192,6 +192,7 @@
         <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
         <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
         <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
         <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65-4.8A8.5 8.5 0 1 1 7.9 19.4L3 21z"/><path d="M9 9.4c0 2.9 2.7 5.6 5.6 5.6l1.2-1.3-1.8-1-1 .8c-.9-.4-1.7-1.2-2.1-2.1l.8-1-1-1.8L9 9.4z"/></symbol>
         <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
         <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
@@ -260,6 +261,14 @@
                     <li><a href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="nav_contact">Contact</span></a></li>
                 </ul>
             </nav>
+            <div class="menu-cv">
+                <p class="menu-cv-title"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cv_choose">Choose CV language to download</span></p>
+                <div class="menu-cv-links">
+                    <a href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf" download="Ahmed_Al-Ghanmi_CV_AR.pdf" lang="ar">العربية <span class="lang-code">PDF</span></a>
+                    <a href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf" download="Ahmed_Al-Ghanmi_CV_EN.pdf" lang="en">English <span class="lang-code">PDF</span></a>
+                    <a href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf" download="Ahmed_Al-Ghanmi_CV_TR.pdf" lang="tr">Türkçe <span class="lang-code">PDF</span></a>
+                </div>
+            </div>
             <div class="menu-langs">
                 <button type="button" data-lang="ar" lang="ar">العربية</button>
                 <button type="button" data-lang="en" lang="en">English</button>
@@ -340,6 +349,19 @@
                             <span data-i18n="hero_cta_work">Explore my work</span>
                             <svg class="icon icon--flip icon--nudge" aria-hidden="true"><use href="#i-arrow"/></svg>
                         </a>
+                        <div class="cv-menu" data-cv-menu>
+                            <button type="button" class="btn btn-ghost cv-btn" data-cv-toggle aria-haspopup="true" aria-expanded="false">
+                                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                                <span data-i18n="cv_btn">Download CV</span>
+                                <svg class="icon cv-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+                            </button>
+                            <ul class="lang-list cv-list" data-cv-list hidden>
+                                <li class="cv-list-head" data-i18n="cv_choose">Choose CV language to download</li>
+                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf" download="Ahmed_Al-Ghanmi_CV_AR.pdf" data-cv-lang="ar" lang="ar"><span>العربية</span><span class="lang-code">AR · PDF</span></a></li>
+                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf" download="Ahmed_Al-Ghanmi_CV_EN.pdf" data-cv-lang="en" lang="en"><span>English</span><span class="lang-code">EN · PDF</span></a></li>
+                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf" download="Ahmed_Al-Ghanmi_CV_TR.pdf" data-cv-lang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">TR · PDF</span></a></li>
+                            </ul>
+                        </div>
                         <a class="btn btn-ghost" href="#contact" data-i18n="hero_cta_contact">Let’s connect</a>
                     </div>
                     <ul class="hero-tags">
@@ -484,6 +506,21 @@
                         <li id="factProjects" hidden><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span id="factProjectsText"></span></li>
                         <li><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n-html="fact_scope"><strong>You work with me directly</strong>, from first message to delivery</span></li>
                     </ul>
+                    <div class="about-cv">
+                        <div class="cv-menu" data-cv-menu>
+                            <button type="button" class="btn btn-outline cv-btn" data-cv-toggle aria-haspopup="true" aria-expanded="false">
+                                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                                <span data-i18n="cv_btn">Download CV</span>
+                                <svg class="icon cv-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+                            </button>
+                            <ul class="lang-list cv-list" data-cv-list hidden>
+                                <li class="cv-list-head" data-i18n="cv_choose">Choose CV language to download</li>
+                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf" download="Ahmed_Al-Ghanmi_CV_AR.pdf" data-cv-lang="ar" lang="ar"><span>العربية</span><span class="lang-code">AR · PDF</span></a></li>
+                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf" download="Ahmed_Al-Ghanmi_CV_EN.pdf" data-cv-lang="en" lang="en"><span>English</span><span class="lang-code">EN · PDF</span></a></li>
+                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf" download="Ahmed_Al-Ghanmi_CV_TR.pdf" data-cv-lang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">TR · PDF</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div class="about-side">
                 <figure class="logo-card card--hover" data-reveal>

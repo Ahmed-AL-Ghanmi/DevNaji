@@ -68,6 +68,7 @@ function applyLanguage(lang, { persist = false, updateUrl = false } = {}) {
 
     $('#langCurrent').textContent = lang.toUpperCase();
     $$('[data-lang]').forEach(b => b.setAttribute('aria-current', String(b.dataset.lang === lang)));
+    $$('[data-cv-lang]').forEach(a => a.setAttribute('aria-current', String(a.dataset.cvLang === lang)));
     const formLang = $('#f-lang');
     if (formLang && !formLang.dataset.touched) formLang.value = lang;
     renderNext();
@@ -144,7 +145,49 @@ function initHeader() {
     // Bottom sheets of the app bar: the menu and the accounts
     initSheet($('#mobileMenu'), $('#menuBtn'));
     initSheet($('#accountsSheet'), $('#accountsBtn'));
+    initCvMenus();
     initPageMoves();
+}
+
+function initCvMenus() {
+    const menus = $$('[data-cv-menu]');
+    if (!menus.length) return;
+    const closeMenu = (menu, focusBtn = false) => {
+        const list = $('[data-cv-list]', menu);
+        const btn = $('[data-cv-toggle]', menu);
+        if (!list || list.hidden) return;
+        list.hidden = true;
+        btn?.setAttribute('aria-expanded', 'false');
+        if (focusBtn) btn?.focus();
+    };
+    menus.forEach(menu => {
+        const btn = $('[data-cv-toggle]', menu);
+        const list = $('[data-cv-list]', menu);
+        if (!btn || !list) return;
+        btn.addEventListener('click', () => {
+            const willOpen = list.hidden;
+            menus.forEach(m => { if (m !== menu) closeMenu(m, false); });
+            list.hidden = !willOpen;
+            btn.setAttribute('aria-expanded', String(willOpen));
+            if (willOpen) {
+                (list.querySelector('[aria-current="true"]') || list.querySelector('a'))?.focus();
+            }
+        });
+        list.addEventListener('keydown', e => {
+            const items = $$('a', list);
+            const i = items.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length]?.focus(); }
+            if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length]?.focus(); }
+            if (e.key === 'Escape') { e.preventDefault(); closeMenu(menu, true); }
+            if (e.key === 'Tab') closeMenu(menu, false);
+        });
+        $$('a', list).forEach(a => a.addEventListener('click', () => closeMenu(menu, false)));
+    });
+    document.addEventListener('click', e => {
+        menus.forEach(menu => {
+            if (!menu.contains(e.target)) closeMenu(menu, false);
+        });
+    });
 }
 // Changes the page behind a short transition; without support, or with reduced motion, at once
 // Which menu entry a section belongs to, and the order they are read in
