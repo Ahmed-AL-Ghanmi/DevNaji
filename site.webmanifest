@@ -1,0 +1,24 @@
+{
+  "name": "DevNaji — Ahmed Al-Ghanmi",
+  "short_name": "DevNaji",
+  "description": "Ahmed Al-Ghanmi (DevNaji) — Software Engineer, Web & Mobile Developer",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "icons": [
+    {
+      "src": "images/logo.png",
+      "sizes": "260x164",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/devnaji-mark.webp",
+      "sizes": "520x446",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

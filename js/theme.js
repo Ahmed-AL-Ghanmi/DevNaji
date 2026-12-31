@@ -76,7 +76,7 @@
         ]));
         let isReady = false;
         Promise.race([ready, pause(2100)]).then(() => { isReady = true; });
-        // The number and the liquid: they wait at 92% until the first view is ready, then run to 100%
+        // The liquid rises smoothly inside the logo: waits at 92% until the first view is ready, then fills to 100%
         let p = 0, last = performance.now();
         const start = last;
         const tick = now => {
@@ -85,7 +85,7 @@
             p = Math.min(goal, p + Math.max(0, now - last) * 0.13);
             last = now;
             const box = document.querySelector('.loader');
-            if (box) { box.style.setProperty('--p', p.toFixed(1)); box.querySelector('.loader-num span').textContent = String(Math.round(p)); }
+            if (box) box.style.setProperty('--p', p.toFixed(1));
             if (p >= 100) setTimeout(finish, 240); else requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);

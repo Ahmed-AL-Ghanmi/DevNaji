@@ -1249,6 +1249,34 @@ function initContactForm() {
     const guard = sentGuard(form);
     $('#f-lang').addEventListener('change', e => { e.target.dataset.touched = '1'; });
 
+    // Live character counter & session draft persistence (protects long briefs across accidental refresh)
+    const DRAFT_KEY = 'devnaji_quote_draft';
+    const draftIds = ['f-name', 'f-email', 'f-phone', 'f-company', 'f-type', 'f-budget', 'f-timeline', 'f-msg'];
+    const msgEl = $('#f-msg');
+    const msgCount = $('#msgCount');
+    const syncMsgCount = () => {
+        if (msgCount && msgEl) msgCount.textContent = `${msgEl.value.length} / ${msgEl.maxLength || 4000}`;
+    };
+    try {
+        const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+            draftIds.forEach(id => {
+                const el = $(`#${id}`);
+                if (el && typeof saved[id] === 'string' && !el.value) el.value = saved[id];
+            });
+        }
+    } catch { /* sessionStorage unavailable */ }
+    syncMsgCount();
+    form.addEventListener('input', () => {
+        syncMsgCount();
+        try {
+            const snap = {};
+            draftIds.forEach(id => { const el = $(`#${id}`); if (el && el.value) snap[id] = el.value; });
+            if (Object.keys(snap).length) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(snap));
+            else sessionStorage.removeItem(DRAFT_KEY);
+        } catch { /* ignore */ }
+    });
+
     // Service cards pre-select the project type
     $$('[data-service]').forEach(a => a.addEventListener('click', () => {
         const sel = $('#f-type');
@@ -1328,6 +1356,8 @@ function initContactForm() {
             statusBox(box, 'success', t('ok_title', { name }), result.data?.duplicate ? `${desc} ${t('ok_dup')}` : desc, actions);
             const keepLang = $('#f-lang').value;
             form.reset();
+            try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+            syncMsgCount();
             guard.mark();
             $('#f-lang').value = keepLang;
         } else {
@@ -1531,7 +1561,47 @@ function registerAgentTools() {
                 return { content: [{ type: 'text', text: JSON.stringify(data) }] };
             },
         });
+        mc.registerTool({
+            name: 'get_cv_links',
+            description: 'Get direct download and preview URLs for Ahmed Al-Ghanmi (DevNaji) official CV in Arabic, English, and Turkish.',
+            inputSchema: { type: 'object', properties: {} },
+            execute: async () => ({
+                content: [{
+                    type: 'text',
+                    text: JSON.stringify({
+                        ar: { download: '/cv/Ahmed_Al-Ghanmi_CV_AR.pdf', preview: '/cv/Ahmed_Al-Ghanmi_CV_AR.pdf?view=1' },
+                        en: { download: '/cv/Ahmed_Al-Ghanmi_CV_EN.pdf', preview: '/cv/Ahmed_Al-Ghanmi_CV_EN.pdf?view=1' },
+                        tr: { download: '/cv/Ahmed_Al-Ghanmi_CV_TR.pdf', preview: '/cv/Ahmed_Al-Ghanmi_CV_TR.pdf?view=1' },
+                    }),
+                }],
+            }),
+        });
     } catch { /* agent API not available */ }
+}
+
+function initContactCopy() {
+    $$('[data-copy-contact]').forEach(btn => {
+        let timer = null;
+        btn.addEventListener('click', async () => {
+            const kind = btn.dataset.copyContact;
+            const value = kind === 'email' ? contactEmail() : `+${waNumber()}`;
+            try {
+                await navigator.clipboard.writeText(value);
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = value;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch { /* ignore */ }
+                ta.remove();
+            }
+            btn.classList.add('is-copied');
+            clearTimeout(timer);
+            timer = setTimeout(() => btn.classList.remove('is-copied'), 1800);
+        });
+    });
 }
 
 // ---------------------------------------------------------------------
@@ -1563,6 +1633,7 @@ function boot() {
     initCarousel();
     initSearch();
     initContactForm();
+    initContactCopy();
     initLauncher();
     initReviewForm();
     applyLanguage(state.lang);

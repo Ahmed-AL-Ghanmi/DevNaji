@@ -140,14 +140,18 @@ const revalidateStatic = {
     setHeaders: (res) => { res.setHeader('Cache-Control', 'no-cache, must-revalidate'); },
 };
 app.use('/images', express.static(path.join(publicRoot, 'images'), { dotfiles: 'deny', maxAge: '7d', etag: true }));
-app.use('/cv', express.static(path.join(publicRoot, 'cv'), {
+app.use('/cv', (req, res, next) => {
+    res.locals.cvInline = req.query && req.query.view === '1';
+    next();
+}, express.static(path.join(publicRoot, 'cv'), {
     dotfiles: 'deny',
     maxAge: '1d',
     etag: true,
     setHeaders: (res, filePath) => {
         if (filePath.toLowerCase().endsWith('.pdf')) {
+            const disp = res.locals.cvInline ? 'inline' : 'attachment';
             res.setHeader('Content-Type', 'application/pdf');
-            res.setHeader('Content-Disposition', `attachment; filename="${path.basename(filePath)}"`);
+            res.setHeader('Content-Disposition', `${disp}; filename="${path.basename(filePath)}"`);
         }
     },
 }));

@@ -316,6 +316,11 @@ window.translations = {
         level_start: 'Beginner',
         cv_btn: 'Download CV',
         cv_choose: 'Choose CV language to download',
+        cv_preview: 'Preview CV in browser',
+        cv_footer: 'CV (PDF)',
+        copy_email: 'Copy email address',
+        copy_phone: 'Copy phone number',
+        copied_ok: 'Copied',
     },
 
     ar: {
@@ -632,6 +637,11 @@ window.translations = {
         level_start: 'مبتدئ',
         cv_btn: 'تحميل السيرة الذاتية (CV)',
         cv_choose: 'اختر لغة السيرة الذاتية للتحميل',
+        cv_preview: 'معاينة السيرة الذاتية في المتصفح',
+        cv_footer: 'السيرة الذاتية (PDF)',
+        copy_email: 'نسخ البريد الإلكتروني',
+        copy_phone: 'نسخ رقم الهاتف',
+        copied_ok: 'تم النسخ',
     },
 
     tr: {
@@ -948,5 +958,10 @@ window.translations = {
         level_start: 'Başlangıç',
         cv_btn: 'CV İndir',
         cv_choose: 'İndirmek için CV dilini seçin',
+        cv_preview: 'CV’yi tarayıcıda önizle',
+        cv_footer: 'Özgeçmiş (PDF)',
+        copy_email: 'E-posta adresini kopyala',
+        copy_phone: 'Telefon numarasını kopyala',
+        copied_ok: 'Kopyalandı',
     },
 };

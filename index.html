@@ -42,13 +42,14 @@
 
     <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="images/logo.png">
+    <link rel="manifest" href="site.webmanifest">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#DCE7FA" media="(prefers-color-scheme: light)">
-    <script src="js/theme.js?v=7.5" data-loader></script>
+    <script src="js/theme.js?v=7.6" data-loader></script>
 
     <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
-    <link rel="stylesheet" href="css/site.css?v=7.5">
+    <link rel="stylesheet" href="css/site.css?v=7.6">
 
     <script type="application/ld+json">
     {
@@ -129,7 +130,7 @@
 
 <body>
     <!-- Shown once per visit, only while js/theme.js says so; the page below stays usable and readable -->
-    <div class="loader" aria-hidden="true"><div class="loader-in"><span class="loader-logo"><i></i></span><b class="loader-num"><span>0</span><small>%</small></b><span class="loader-line"></span></div></div>
+    <div class="loader" aria-hidden="true"><div class="loader-in"><span class="loader-logo"><i></i></span></div></div>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <!-- Icon sprite (Feather-style strokes; brand marks are simplified single paths) -->
@@ -193,6 +194,8 @@
         <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
         <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
         <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
         <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65-4.8A8.5 8.5 0 1 1 7.9 19.4L3 21z"/><path d="M9 9.4c0 2.9 2.7 5.6 5.6 5.6l1.2-1.3-1.8-1-1 .8c-.9-.4-1.7-1.2-2.1-2.1l.8-1-1-1.8L9 9.4z"/></symbol>
         <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
         <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
@@ -357,9 +360,9 @@
                             </button>
                             <ul class="lang-list cv-list" data-cv-list hidden>
                                 <li class="cv-list-head" data-i18n="cv_choose">Choose CV language to download</li>
-                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf" download="Ahmed_Al-Ghanmi_CV_AR.pdf" data-cv-lang="ar" lang="ar"><span>العربية</span><span class="lang-code">AR · PDF</span></a></li>
-                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf" download="Ahmed_Al-Ghanmi_CV_EN.pdf" data-cv-lang="en" lang="en"><span>English</span><span class="lang-code">EN · PDF</span></a></li>
-                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf" download="Ahmed_Al-Ghanmi_CV_TR.pdf" data-cv-lang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">TR · PDF</span></a></li>
+                                <li class="cv-row"><a href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf" download="Ahmed_Al-Ghanmi_CV_AR.pdf" data-cv-lang="ar" lang="ar"><span>العربية</span><span class="lang-code">AR · PDF</span></a><a class="cv-view" href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf?view=1" target="_blank" rel="noopener noreferrer" data-i18n-aria="cv_preview" aria-label="Preview CV"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></a></li>
+                                <li class="cv-row"><a href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf" download="Ahmed_Al-Ghanmi_CV_EN.pdf" data-cv-lang="en" lang="en"><span>English</span><span class="lang-code">EN · PDF</span></a><a class="cv-view" href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf?view=1" target="_blank" rel="noopener noreferrer" data-i18n-aria="cv_preview" aria-label="Preview CV"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></a></li>
+                                <li class="cv-row"><a href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf" download="Ahmed_Al-Ghanmi_CV_TR.pdf" data-cv-lang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">TR · PDF</span></a><a class="cv-view" href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf?view=1" target="_blank" rel="noopener noreferrer" data-i18n-aria="cv_preview" aria-label="Preview CV"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></a></li>
                             </ul>
                         </div>
                         <a class="btn btn-ghost" href="#contact" data-i18n="hero_cta_contact">Let’s connect</a>
@@ -515,9 +518,9 @@
                             </button>
                             <ul class="lang-list cv-list" data-cv-list hidden>
                                 <li class="cv-list-head" data-i18n="cv_choose">Choose CV language to download</li>
-                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf" download="Ahmed_Al-Ghanmi_CV_AR.pdf" data-cv-lang="ar" lang="ar"><span>العربية</span><span class="lang-code">AR · PDF</span></a></li>
-                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf" download="Ahmed_Al-Ghanmi_CV_EN.pdf" data-cv-lang="en" lang="en"><span>English</span><span class="lang-code">EN · PDF</span></a></li>
-                                <li><a href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf" download="Ahmed_Al-Ghanmi_CV_TR.pdf" data-cv-lang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">TR · PDF</span></a></li>
+                                <li class="cv-row"><a href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf" download="Ahmed_Al-Ghanmi_CV_AR.pdf" data-cv-lang="ar" lang="ar"><span>العربية</span><span class="lang-code">AR · PDF</span></a><a class="cv-view" href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf?view=1" target="_blank" rel="noopener noreferrer" data-i18n-aria="cv_preview" aria-label="Preview CV"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></a></li>
+                                <li class="cv-row"><a href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf" download="Ahmed_Al-Ghanmi_CV_EN.pdf" data-cv-lang="en" lang="en"><span>English</span><span class="lang-code">EN · PDF</span></a><a class="cv-view" href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf?view=1" target="_blank" rel="noopener noreferrer" data-i18n-aria="cv_preview" aria-label="Preview CV"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></a></li>
+                                <li class="cv-row"><a href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf" download="Ahmed_Al-Ghanmi_CV_TR.pdf" data-cv-lang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">TR · PDF</span></a><a class="cv-view" href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf?view=1" target="_blank" rel="noopener noreferrer" data-i18n-aria="cv_preview" aria-label="Preview CV"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></a></li>
                             </ul>
                         </div>
                     </div>
@@ -849,7 +852,10 @@
                                 </select>
                             </div>
                             <div class="field field--full">
-                                <label for="f-msg"><span data-i18n="f_msg">Project details</span><span class="req" aria-hidden="true">*</span></label>
+                                <div class="field-head">
+                                    <label for="f-msg"><span data-i18n="f_msg">Project details</span><span class="req" aria-hidden="true">*</span></label>
+                                    <span class="char-count" id="msgCount" dir="ltr" aria-hidden="true">0 / 4000</span>
+                                </div>
                                 <textarea class="input" id="f-msg" name="message" rows="5" maxlength="4000" required aria-describedby="e-msg" data-i18n-placeholder="f_msg_ph" placeholder="What do you want to build, who is it for, and is there a deadline?"></textarea>
                                 <span class="field-error" id="e-msg"></span>
                             </div>
@@ -886,14 +892,28 @@
                             <span class="status-dot" aria-hidden="true"></span>
                             <span data-status-text data-i18n="hero_status">Available for new projects</span>
                         </p>
-                        <a class="card card--hover channel" href="mailto:hello@devnaji.com" data-contact="email">
-                            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
-                            <span><small data-i18n="ch_email">Email</small><span class="chan-value" data-contact-text="email">hello@devnaji.com</span></span>
-                        </a>
-                        <a class="card card--hover channel" href="https://wa.me/905355255446" target="_blank" rel="noopener noreferrer" data-contact="whatsapp">
-                            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-                            <span><small data-i18n="ch_whatsapp">WhatsApp</small><span class="chan-value" data-contact-text="whatsapp">+90 535 525 54 46</span></span>
-                        </a>
+                        <div class="channel-wrap">
+                            <a class="card card--hover channel" href="mailto:hello@devnaji.com" data-contact="email">
+                                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                                <span><small data-i18n="ch_email">Email</small><span class="chan-value" data-contact-text="email">hello@devnaji.com</span></span>
+                            </a>
+                            <button type="button" class="chan-copy" data-copy-contact="email" data-i18n-aria="copy_email" aria-label="Copy email address">
+                                <svg class="icon copy-ic" aria-hidden="true"><use href="#i-copy"/></svg>
+                                <svg class="icon check-ic" aria-hidden="true"><use href="#i-check"/></svg>
+                                <span class="copy-badge" data-i18n="copied_ok">Copied</span>
+                            </button>
+                        </div>
+                        <div class="channel-wrap">
+                            <a class="card card--hover channel" href="https://wa.me/905355255446" target="_blank" rel="noopener noreferrer" data-contact="whatsapp">
+                                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+                                <span><small data-i18n="ch_whatsapp">WhatsApp</small><span class="chan-value" data-contact-text="whatsapp">+90 535 525 54 46</span></span>
+                            </a>
+                            <button type="button" class="chan-copy" data-copy-contact="whatsapp" data-i18n-aria="copy_phone" aria-label="Copy phone number">
+                                <svg class="icon copy-ic" aria-hidden="true"><use href="#i-copy"/></svg>
+                                <svg class="icon check-ic" aria-hidden="true"><use href="#i-check"/></svg>
+                                <span class="copy-badge" data-i18n="copied_ok">Copied</span>
+                            </button>
+                        </div>
                         <div class="card channel">
                             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
                             <span><small data-i18n="ch_location">Based in</small><span data-i18n="ch_location_v">Istanbul, Türkiye</span></span>
@@ -950,6 +970,7 @@
                         <li><a href="mailto:hello@devnaji.com" class="ltr" data-contact="email" data-contact-text="email">hello@devnaji.com</a></li>
                         <li><a href="https://wa.me/905355255446" class="ltr" target="_blank" rel="noopener noreferrer" data-contact="whatsapp" data-contact-text="whatsapp">+90 535 525 54 46</a></li>
                         <li data-i18n="ch_location_v">Istanbul, Türkiye</li>
+                        <li class="footer-cv"><span data-i18n="cv_footer">CV (PDF)</span>: <a href="cv/Ahmed_Al-Ghanmi_CV_AR.pdf" download="Ahmed_Al-Ghanmi_CV_AR.pdf" lang="ar">AR</a> · <a href="cv/Ahmed_Al-Ghanmi_CV_EN.pdf" download="Ahmed_Al-Ghanmi_CV_EN.pdf" lang="en">EN</a> · <a href="cv/Ahmed_Al-Ghanmi_CV_TR.pdf" download="Ahmed_Al-Ghanmi_CV_TR.pdf" lang="tr">TR</a></li>
                     </ul>
                 </div>
             </div>
@@ -1068,9 +1089,9 @@
         </form>
     </dialog>
 
-    <script src="js/translations.js?v=7.5" defer></script>
-    <script src="js/project-details.js?v=7.5" defer></script>
-    <script type="module" src="js/site.js?v=7.5"></script>
+    <script src="js/translations.js?v=7.6" defer></script>
+    <script src="js/project-details.js?v=7.6" defer></script>
+    <script type="module" src="js/site.js?v=7.6"></script>
 </body>
 
 </html>

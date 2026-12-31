@@ -9,6 +9,7 @@
 - [Homepage](https://devnaji.com/): [Arabic](https://devnaji.com/?lang=ar) | [English](https://devnaji.com/?lang=en) | [Turkish](https://devnaji.com/?lang=tr)
 - [About](https://devnaji.com/#about), [Skills](https://devnaji.com/#skills), [Projects](https://devnaji.com/#work), [What he builds](https://devnaji.com/#services), [FAQ](https://devnaji.com/#faq)
 - [Contact](https://devnaji.com/#contact): form, email (`hello@devnaji.com`) and WhatsApp (`+905355255446`)
+- **Official CV (PDF):** [Arabic](https://devnaji.com/cv/Ahmed_Al-Ghanmi_CV_AR.pdf) | [English](https://devnaji.com/cv/Ahmed_Al-Ghanmi_CV_EN.pdf) | [Turkish](https://devnaji.com/cv/Ahmed_Al-Ghanmi_CV_TR.pdf)
 - [Terms of Service](https://devnaji.com/terms.html), [Privacy Policy](https://devnaji.com/privacy.html)
 
 ## Skills
